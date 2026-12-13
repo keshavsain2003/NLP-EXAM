@@ -84,3 +84,27 @@ English pages only; ~20 documents is small, so it shows the design rather than s
 - **"Why RRF and not your alpha fusion from class?"** BM25 scores range 0–25 and cosine 0–1, so the alpha result depends on normalisation choices (her notebook compared 4 normalisations). RRF avoids that and handles 3 retrievers.
 - **"How did you choose the router weights?"** By what each query type needs. The ablation (router vs fixed hybrid) measures whether it actually helps; if it doesn't, we say so.
 - **"Is the third retriever really a retriever?"** Yes: it ranks chunks by a score from structured features (attribute match, year, group, organisation), independent of wording.
+
+---
+
+## 4. Transformer components (`src/intent_model.py`, `src/nli.py`, `notebooks/03_transformers.ipynb`)
+
+| Decision | Why | Why not | Limitation |
+|---|---|---|---|
+| Tasks: intent classification (fine-tuned), NLI, contradiction detection (+ NER, semantic similarity) | Each one is used by the pipeline: router, verifier, conflict module | Sentiment / summarisation: not needed for the problem | |
+| **Fine-tune DistilBERT for intent** (encoder + linear head on [CLS], all layers, 3 epochs, AdamW 5e-5) | Same recipe as `BertSentiment` in class; short queries; trains in minutes on a laptop | BERT-base: 40% larger and slower for little gain on short texts. LLM prompting: slow, non-deterministic, not a trained component | Over-confident (probabilities ≈ 1.0) |
+| Generated training data: 12 templates × 20 topics × 5 intents = 1,200 queries | No public dataset for this domain's query types | Hand-labelling 1,000 real queries: no time, no real users yet | Template data is cleaner than real questions; AI-assisted, declared |
+| **Split by template** (train 35 / val 10 / test 15 templates) + 20 hand-written natural queries | A random split leaks: the same sentence pattern would appear in train and test | Random split: inflated accuracy | Natural test set is small (1 query = 5%) |
+| Baselines: rules, TF-IDF + LogReg, frozen [CLS] + LogReg | Shows what fine-tuning adds over cheaper options | | |
+| **Result (honest):** frozen [CLS] ≈ 0.94 vs fine-tuned ≈ 0.91 on unseen templates; fine-tuned 20/20 vs 19/20 on natural queries | Fine-tuning gives at most a small gain; kept because it is best on natural wording, costs the same at inference, and the exam asks for a trained component | | Effect on retrieval measured in the router ablation |
+| **NLI: `cross-encoder/nli-deberta-v3-xsmall`** (pretrained on SNLI + MNLI) | A cross-encoder reads claim and evidence together (full attention between them), which suits fine-grained judgements | Bi-encoder similarity (MiniLM): measures topic similarity, cannot detect negation or contradiction | Not fine-tuned on our domain |
+| xsmall instead of small | Same accuracy after the numeric rule (0.80 vs 0.77), ~2× faster (15 vs 25 ms per pair) | | |
+| **Hybrid: numeric rule + NLI** | Measured: plain NLI says 120 days *entails* 140 days, and €11,904 *contradicts* 11,904 euros. Numbers are compared by rules (value + unit), meaning by NLI. 0.60 → 0.80 accuracy | NLI alone: 0.60. Rules alone: cannot handle negations or permissions | Group / entity is not checked by this rule (p22: €4,500 is for EU students) → handled in Part E |
+| NLI test set: 30 hand-labelled pairs from real corpus sentences | Measures the real failure modes in our domain | Using SNLI test data: says nothing about numbers in administrative text | Small; shows the direction, not a precise accuracy |
+
+### Likely questions
+
+- **"Why did fine-tuning not clearly win?"** The template training data is clean and repetitive, so frozen pretrained features plus a linear classifier already separate it well. Fine-tuning overfits the templates (loss → 0 after one epoch). It helps on natural wording, but 20 queries are too few to prove a difference. Real proof would need real user queries.
+- **"Explain how fine-tuning works."** Add a Linear(768 → 5) layer on the [CLS] output, compute cross-entropy on the labels, backpropagate through **all** 6 transformer layers with a small learning rate (5e-5) so the pretrained knowledge is adjusted, not destroyed.
+- **"Why is the NLI model bad at numbers?"** It was trained on SNLI / MNLI, where contradictions come from words (not, never, different subjects), rarely from different numbers. Tokenisation also splits numbers into pieces ("11", ",", "904"), so it does not compare quantities.
+- **"Is your hybrid rule cheating?"** No. It is a documented, tested design decision; NLI still decides every pair without comparable numbers and every negation case.

@@ -1,0 +1,31 @@
+pair_id,premise,hypothesis,label,has_number
+p01,"International students from other countries are allowed to work 140 full days or 280 half days per year.","Non-EU students may work 140 full days per year.",entailment,1
+p02,"International students from other countries are allowed to work 140 full days or 280 half days per year.","Non-EU students may work 120 full days per year.",contradiction,1
+p03,"International students from other countries are allowed to work 140 full days or 280 half days per year.","Students must pay taxes on all their income.",neutral,0
+p04,"During the lecture period, only a job of up to 20 hours per week may be carried out.","During the semester students can work at most 20 hours a week.",entailment,1
+p05,"During the lecture period, only a job of up to 20 hours per week may be carried out.","Students may work 30 hours per week during the lecture period.",contradiction,1
+p06,"During the lecture period, only a job of up to 20 hours per week may be carried out.","Students may work 140 days per year.",neutral,1
+p07,"In 2026, visa-seeking students must pay 11,904 euros into the blocked bank account.","The blocked account requires €11,904 in 2026.",entailment,1
+p08,"In 2026, visa-seeking students must pay 11,904 euros into the blocked bank account.","The blocked account requires €11,208 in 2026.",contradiction,1
+p09,"In 2026, visa-seeking students must pay 11,904 euros into the blocked bank account.","Blocked accounts can be opened online.",neutral,0
+p10,"In 2026, visa-seeking students must pay 11,904 euros into the blocked bank account. This is equal to 992 euros per month.","The monthly amount is €992.",entailment,1
+p11,"In 2026, visa-seeking students must pay 11,904 euros into the blocked bank account. This is equal to 992 euros per month.","The monthly amount is €934.",contradiction,1
+p12,"Insurance for students currently costs about €110 per month.","Student health insurance costs around 110 euros monthly.",entailment,1
+p13,"Insurance for students currently costs about €110 per month.","Health insurance is free for students in Germany.",contradiction,0
+p14,"Without a visa: Apply for your residence permit within the first 90 days after arrival.","Students who entered without a visa must apply for a residence permit within 90 days of arriving.",entailment,1
+p15,"Without a visa: Apply for your residence permit within the first 90 days after arrival.","Students who entered without a visa must apply for a residence permit within 30 days of arriving.",contradiction,1
+p16,"Self-employed work or freelancing is only possible if permitted by the Ausländerbehörde.","Freelancing requires permission from the foreigners' office.",entailment,0
+p17,"Self-employed work or freelancing is only possible if permitted by the Ausländerbehörde.","International students can freelance without any permission.",contradiction,0
+p18,"Students can hold a minijob and earn up to 556 EUR per month without having to pay taxes.","A minijob of up to 556 euros a month is tax-free for students.",entailment,1
+p19,"Students can hold a minijob and earn up to 556 EUR per month without having to pay taxes.","A minijob is tax-free only up to 450 euros per month.",contradiction,1
+p20,"Students can hold a minijob and earn up to 556 EUR per month without having to pay taxes.","Minijobs are only available in Munich.",neutral,0
+p21,"Enrolment fee - 250€. EU/EWR students - 4500€ per semester. Non-EU students - 5500€ per semester.","The enrolment fee is 250 euros.",entailment,1
+p22,"Enrolment fee - 250€. EU/EWR students - 4500€ per semester. Non-EU students - 5500€ per semester.","Non-EU students pay 4500€ per semester.",contradiction,1
+p23,"Yes, you can stay in the Schengen states for up to 90 days within a period of 180 days, but this only applies to tourist visits.","With a residence permit you may travel in other Schengen countries for up to 90 days as a tourist.",entailment,1
+p24,"Yes, you can stay in the Schengen states for up to 90 days within a period of 180 days, but this only applies to tourist visits.","With a residence permit you may work in other Schengen countries.",contradiction,0
+p25,"Students holding a residence permit for study purposes (§16b) are permitted to undertake dependent employment for up to 140 full days or 280 half days per year.","Students must register their address within two weeks of arrival.",neutral,1
+p26,"Student part-time jobs (Hiwi or SHK jobs) are permitted and can be taken up independently or even in addition to the 140 days.","Working as a student assistant does not count towards the 140 days.",entailment,1
+p27,"Student part-time jobs (Hiwi or SHK jobs) are permitted and can be taken up independently or even in addition to the 140 days.","Student assistant jobs count towards the 140-day limit.",contradiction,1
+p28,"Germany introduced a minimum wage in 2015. Since January 2026 it stands at 13.90 EUR per hour.","Students must work at least 10 hours per week.",neutral,1
+p29,"Germany introduced a minimum wage in 2015. Since January 2026 it stands at 13.90 EUR per hour.","The minimum wage in 2026 is €13.90 per hour.",entailment,1
+p30,"Germany introduced a minimum wage in 2015. Since January 2026 it stands at 13.90 EUR per hour.","The minimum wage in 2026 is 12.41 euros per hour.",contradiction,1

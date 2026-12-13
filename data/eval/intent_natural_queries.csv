@@ -1,0 +1,21 @@
+query,intent
+What is the ESMV notification?,exact
+Where does it say 208.80€?,exact
+§ 13 Exmatriculation rules,exact
+"What is a ""Sperrkonto""?",exact
+How do I find a part-time job as a student?,semantic
+What should I bring to my enrolment appointment?,semantic
+Who pays my doctor visits in Germany?,semantic
+Why do I need a blocked account?,semantic
+Is the 120-day work limit still valid?,temporal
+What is the blocked account amount for 2027 applicants?,temporal
+Did the minimum wage go up this year?,temporal
+Which rules changed in March 2024 for working students?,temporal
+Why does the SRH page say 120 days when DAAD says 140?,relationship
+Do EU and non-EU students pay the same fee at SRH?,relationship
+Is Expatrio's figure the same as the embassy's?,relationship
+Which website gives the wrong blocked account amount?,relationship
+"I'm from India and want to work as a waiter during the semester, how many hours can I work and do I need permission?",multi_hop
+"If my blocked account has €11,208, can I still get a visa in 2026?",multi_hop
+"What do I have to do in my first 90 days in Heidelberg, and what documents do I need?",multi_hop
+Can I do a voluntary internship and a minijob in the same year without exceeding my limit?,multi_hop
