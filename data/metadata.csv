@@ -1,0 +1,26 @@
+source_id,url,organisation,source_type,topic,format,fetched_at,status,n_characters
+srh_getting_started,https://www.srh-university.de/en/extra-pages/ex-io-hidden-pages/ex-heidelberg/study-in-germany/coming-to-germany-and-getting-started/,SRH University,university,visa;enrolment;residence_permit,html,2026-12-13 11:49 UTC,ok,3421
+srh_how_to_enrol,https://www.srh-hochschule-heidelberg.de/en/landingpage/how-to-get-enrolled/,SRH University,university,enrolment;health_insurance,html,2026-12-13 11:49 UTC,ok,1423
+srh_incoming,https://www.hochschule-heidelberg.de/en/international/incoming-students/,SRH University,university,enrolment;registration,html,2026-12-13 11:49 UTC,http_404,0
+srh_semester_abroad,https://www.srh-university.de/en/your-studies/international-office/semester-abroad-at-srh-university/,SRH University,university,fees;exchange,html,2026-12-13 11:49 UTC,ok,10178
+srh_admission_ibm,https://www.srh-university.de/en/bachelor/international-business-administration/international-business-administration-admission-requirements-in-detail,SRH University,university,admission,html,2026-12-13 11:49 UTC,ok,4078
+srh_admission_im,https://www.srh-university.de/en/master/international-management/international-management-admission-requirements-in-detail/,SRH University,university,admission;language,html,2026-12-13 11:50 UTC,ok,968
+srh_enrolment_regulations,https://campus.hochschule-heidelberg.de/External/ServicesBekanntmachung/Admission-and-Enrolment-Regulations-SRH-University-Heidelberg.pdf,SRH University,regulation,admission;enrolment,pdf,2026-12-13 11:50 UTC,ok,36345
+aa_blocked_account,https://www.auswaertiges-amt.de/en/sperrkonto/388600,Federal Foreign Office,government,blocked_account;visa,html,2026-12-13 11:50 UTC,http_400,0
+miig_study_work,https://www.make-it-in-germany.com/en/study-vocational-training/studying-in-germany/work,Make it in Germany,government,work,html,2026-12-13 11:50 UTC,too_little_text,93
+miig_study_work_print,https://www.make-it-in-germany.com/en/study-vocational-training/studying-in-germany/work/print,Make it in Germany,government,work,html,2026-12-13 11:50 UTC,too_little_text,93
+miig_employers_students,https://www.make-it-in-germany.com/en/looking-for-foreign-professionals/entering/admission-labour-market/students/print,Make it in Germany,government,work,html,2026-12-13 11:50 UTC,too_little_text,93
+daad_side_jobs,https://www.daad.de/en/studying-in-germany/work-career/side-jobs/,DAAD,government,work,html,2026-12-13 11:50 UTC,ok,4772
+sig_health_insurance,https://www.study-in-germany.de/en/plan-your-studies/requirements/health-insurance/,Study in Germany (DAAD),government,health_insurance,html,2026-12-13 11:50 UTC,ok,640
+uhd_jobs,https://www.uni-heidelberg.de/en/international-students-jobs-and-internships-while-studying,Heidelberg University,university,work,html,2026-12-13 11:50 UTC,ok,5914
+uhd_enrolment_req,https://uni-heidelberg.de/en/study/application-enrolment/requirements-for-enrolment,Heidelberg University,university,enrolment;visa,html,2026-12-13 11:50 UTC,ok,4375
+marburg_work_old,https://www.uni-marburg.de/en/studying/life-at-umr/work-1,University of Marburg,university,work,html,2026-12-13 11:50 UTC,ok,3226
+marburg_work,https://www.uni-marburg.de/en/studying/consultation-services/career-service/work-and-residency,University of Marburg,university,work,html,2026-12-13 11:50 UTC,ok,10114
+lmu_working,https://www.lmu.de/en/workspace-for-students/international-student-guide/working-in-germany/index.html,LMU Munich,university,work,html,2026-12-13 11:50 UTC,ok,3329
+kempten_working,https://www.hs-kempten.de/en/international/incoming/international-regular-students/funding-and-costs/working-in-germany,HS Kempten,university,work,html,2026-12-13 11:50 UTC,ok,2011
+cbs_blocked_account,https://cbs.de/en/blog/opening-german-blocked-account,CBS International Business School,university_blog,blocked_account,html,2026-12-13 11:50 UTC,ok,16698
+cbs_working,https://cbs.de/en/international/international-students/working-as-a-student-in-germany,CBS International Business School,university_blog,work,html,2026-12-13 11:50 UTC,ok,16684
+expatrio_blocked,https://www.expatrio.com/about-germany/blocked-amount-2025,Expatrio,commercial,blocked_account,html,2026-12-13 11:50 UTC,ok,8586
+studyeu_blocked,https://www.study.eu/article/germany-blocked-bank-accounts-for-students-guide,study.eu,commercial,blocked_account,html,2026-12-13 11:50 UTC,ok,5774
+applyboard_blocked,https://assist.applyboard.com/hc/en-us/articles/32833954417933-Germany-Blocked-Account-2026-Amount-How-to-Open-One,ApplyBoard,commercial,blocked_account,html,2026-12-13 11:50 UTC,http_403,0
+expatica_blocked,https://www.expatica.com/de/moving/visas/blocked-account-germany-2174942/,Expatica,commercial,blocked_account;visa,html,2026-12-13 11:50 UTC,ok,15377

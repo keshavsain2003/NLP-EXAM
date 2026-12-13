@@ -1,0 +1,32 @@
+# Core
+numpy
+pandas
+matplotlib
+scikit-learn
+ipykernel
+
+# Data collection and parsing
+requests
+beautifulsoup4
+lxml
+trafilatura
+pypdf
+
+# Classic NLP (as in lectures 2-4)
+nltk
+spacy
+Levenshtein
+gensim
+
+# Retrieval (BM25 / dense / vector store)
+rank_bm25
+sentence-transformers
+chromadb
+
+# Transformers (BERT fine-tuning, NLI, Qwen)
+torch
+transformers
+accelerate
+
+# Demo app
+streamlit

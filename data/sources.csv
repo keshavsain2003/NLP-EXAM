@@ -1,0 +1,26 @@
+source_id,url,organisation,source_type,topic,format
+srh_getting_started,https://www.srh-university.de/en/extra-pages/ex-io-hidden-pages/ex-heidelberg/study-in-germany/coming-to-germany-and-getting-started/,SRH University,university,visa;enrolment;residence_permit,html
+srh_how_to_enrol,https://www.srh-hochschule-heidelberg.de/en/landingpage/how-to-get-enrolled/,SRH University,university,enrolment;health_insurance,html
+srh_incoming,https://www.hochschule-heidelberg.de/en/international/incoming-students/,SRH University,university,enrolment;registration,html
+srh_semester_abroad,https://www.srh-university.de/en/your-studies/international-office/semester-abroad-at-srh-university/,SRH University,university,fees;exchange,html
+srh_admission_ibm,https://www.srh-university.de/en/bachelor/international-business-administration/international-business-administration-admission-requirements-in-detail,SRH University,university,admission,html
+srh_admission_im,https://www.srh-university.de/en/master/international-management/international-management-admission-requirements-in-detail/,SRH University,university,admission;language,html
+srh_enrolment_regulations,https://campus.hochschule-heidelberg.de/External/ServicesBekanntmachung/Admission-and-Enrolment-Regulations-SRH-University-Heidelberg.pdf,SRH University,regulation,admission;enrolment,pdf
+aa_blocked_account,https://www.auswaertiges-amt.de/en/sperrkonto/388600,Federal Foreign Office,government,blocked_account;visa,html
+miig_study_work,https://www.make-it-in-germany.com/en/study-vocational-training/studying-in-germany/work,Make it in Germany,government,work,html
+miig_study_work_print,https://www.make-it-in-germany.com/en/study-vocational-training/studying-in-germany/work/print,Make it in Germany,government,work,html
+miig_employers_students,https://www.make-it-in-germany.com/en/looking-for-foreign-professionals/entering/admission-labour-market/students/print,Make it in Germany,government,work,html
+daad_side_jobs,https://www.daad.de/en/studying-in-germany/work-career/side-jobs/,DAAD,government,work,html
+sig_health_insurance,https://www.study-in-germany.de/en/plan-your-studies/requirements/health-insurance/,Study in Germany (DAAD),government,health_insurance,html
+uhd_jobs,https://www.uni-heidelberg.de/en/international-students-jobs-and-internships-while-studying,Heidelberg University,university,work,html
+uhd_enrolment_req,https://uni-heidelberg.de/en/study/application-enrolment/requirements-for-enrolment,Heidelberg University,university,enrolment;visa,html
+marburg_work_old,https://www.uni-marburg.de/en/studying/life-at-umr/work-1,University of Marburg,university,work,html
+marburg_work,https://www.uni-marburg.de/en/studying/consultation-services/career-service/work-and-residency,University of Marburg,university,work,html
+lmu_working,https://www.lmu.de/en/workspace-for-students/international-student-guide/working-in-germany/index.html,LMU Munich,university,work,html
+kempten_working,https://www.hs-kempten.de/en/international/incoming/international-regular-students/funding-and-costs/working-in-germany,HS Kempten,university,work,html
+cbs_blocked_account,https://cbs.de/en/blog/opening-german-blocked-account,CBS International Business School,university_blog,blocked_account,html
+cbs_working,https://cbs.de/en/international/international-students/working-as-a-student-in-germany,CBS International Business School,university_blog,work,html
+expatrio_blocked,https://www.expatrio.com/about-germany/blocked-amount-2025,Expatrio,commercial,blocked_account,html
+studyeu_blocked,https://www.study.eu/article/germany-blocked-bank-accounts-for-students-guide,study.eu,commercial,blocked_account,html
+applyboard_blocked,https://assist.applyboard.com/hc/en-us/articles/32833954417933-Germany-Blocked-Account-2026-Amount-How-to-Open-One,ApplyBoard,commercial,blocked_account,html
+expatica_blocked,https://www.expatica.com/de/moving/visas/blocked-account-germany-2174942/,Expatica,commercial,blocked_account;visa,html

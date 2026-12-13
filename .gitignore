@@ -1,0 +1,14 @@
+# Python environment (reinstall with: uv venv --python 3.11 && uv pip install -r requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Large generated files (rebuilt by the pipeline)
+models/
+indexes/
+chroma_db/
+
+# macOS / editor
+.DS_Store
+.vscode/
