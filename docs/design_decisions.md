@@ -60,3 +60,27 @@ English pages only; ~20 documents is small, so it shows the design rather than s
 - **"Why not remove stopwords?"** The chunks also feed MiniLM and NLI, which need full sentences; negations are stopwords.
 - **"Is the classifier good?"** It beats the majority baseline clearly, but with 19 documents the estimate is uncertain and the official class fails. Stated as a limitation.
 - **"How is this not just a chatbot?"** Ingestion already extracts structured, dated, group-specific facts; that is what lets the system detect and explain conflicts later.
+
+---
+
+## 3. Retrieval (`src/retrieval.py`, `notebooks/02_retrieval.ipynb`)
+
+| Decision | Why | Why not | Limitation |
+|---|---|---|---|
+| **BM25 written from scratch** (k1 = 1.5, b = 0.75, Lucene IDF) | Exam: one algorithm from scratch. BM25 = TF-IDF + term saturation + length normalisation; strong for exact terms, numbers and § references | Writing dense retrieval from scratch: meaningless (we'd still use a pretrained model) | Standard k1/b values, tuned only lightly (Part G) |
+| Verified against `rank_bm25` (okapi mode, `np.allclose` = True) | Proves the from-scratch code is correct, like `bert2.ipynb` checking the hand-built layer against BERT | | |
+| Lucene IDF `ln((N−df+0.5)/(df+0.5)+1)` | Classic Okapi IDF becomes **negative** for terms in > 50% of chunks ("student"), which would punish matching chunks | Okapi + epsilon floor (rank_bm25): a patch, not a fix | |
+| BM25 tokenizer: lowercase, number normalisation (11,904 → 11904), stopwords removed **except negations**, Snowball stemmer | `lower().split()` (class) leaves "days;" ≠ "day", "€11,904" as one token | Lemmatiser (spaCy): slower, almost no gain for retrieval | English stemming only |
+| **Dense: MiniLM** (`all-MiniLM-L6-v2`, 384-d, normalised, exact dot product) | Same model as in class; small, fast on a laptop; handles paraphrases ("part-time job" ↔ "work") | Larger models (mpnet, e5): compared in Part G; slower | Reads only ~256 word-pieces per chunk (hence 120-word chunks) |
+| **Third retriever: structured** (relations, years, groups, organisations from Part A) | Temporal ("current", "2026") and relationship ("SRH vs DAAD") questions need metadata, not wording | Graph database (Neo4j): overkill for ~250 chunks. Learned sparse (SPLADE) / ColBERT: heavy, and they still don't know years or organisations | Only as good as Part A's rule-based extraction |
+| **Router**: intent → weights per retriever | Different question types need different evidence (exam requirement) | One fixed hybrid for everything: measured as a baseline (`hybrid_rrf`) | Weights set by reasoning, not learned; their effect is measured in the ablation |
+| **Weighted RRF** (k = 60) for fusion | Uses ranks only, so no score normalisation is needed; extends to 3 retrievers; robust to one extreme score | Min-max + alpha (class): kept as the `hybrid_minmax` strategy for comparison; sensitive to outliers and to the score distributions | |
+| Incremental index update | Exam requirement; an upload during the demo is searchable immediately | Rebuilding all indexes per upload | IDF recomputed lazily on the next query (one pass over the vocabulary) |
+
+### Likely questions
+
+- **"Explain BM25."** Use the formula table in Notebook 02: tf saturation (k1), length normalisation (b), IDF rewards rare terms. Example: "eu" has IDF 2.19, "student" only 0.49.
+- **"Why is BM25 still useful if you have MiniLM?"** "§16b AufenthG" or "€11,904": dense models blur exact identifiers; BM25 matches them exactly. Notebook 02 shows one query where each wins.
+- **"Why RRF and not your alpha fusion from class?"** BM25 scores range 0–25 and cosine 0–1, so the alpha result depends on normalisation choices (her notebook compared 4 normalisations). RRF avoids that and handles 3 retrievers.
+- **"How did you choose the router weights?"** By what each query type needs. The ablation (router vs fixed hybrid) measures whether it actually helps; if it doesn't, we say so.
+- **"Is the third retriever really a retriever?"** Yes: it ranks chunks by a score from structured features (attribute match, year, group, organisation), independent of wording.
