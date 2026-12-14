@@ -1,7 +1,7 @@
 # Technical Report: International Student Rules Investigator
 
 **NLP Examination WS 2026 · SRH University Heidelberg · Keshav Sain · December 2026**
-Repository: `https://github.com/keshavsain2003/<repository-name>`
+Repository: `https://github.com/keshavsain2003/NLP-EXAM`
 
 ---
 
@@ -321,7 +321,7 @@ Patterns:
 - **Snapshot**: rules change; the system shows dates and sources, but the collection must be re-scraped. Not legal advice.
 - Iteration 2 was informed by the test set; a fresh held-out set would be needed for an unbiased estimate.
 
-## 9. Conclusion
+## 9. Conclusion and final recommendations
 
 The system answers questions about studying in Germany from 41 heterogeneous sources and, unlike a plain RAG
 pipeline, **explains disagreements between sources** (outdated values, different years, different student groups,
@@ -333,3 +333,42 @@ limits: the fine-tuned router does not beat simple rules on realistic questions,
 for a 1.5B generator, and an extractive answer is almost as accurate at a fraction of the cost. The most valuable
 next steps are real user questions for evaluation, German-language sources, and a stronger (or better-prompted)
 generator for multi-hop answers.
+
+**Final recommendations** (what I would tell someone who builds on this system, based on the measurements):
+
+1. **Keep verification and abstention, even at the cost of speed.** It is the component that separates this system
+   from basic RAG: about one second more per question buys 7/7 correct abstentions and no outdated value presented as
+   current (basic RAG: 5/7 and 3).
+2. **Use a fixed hybrid (BM25 + MiniLM with RRF) as the default retriever.** The adaptive router only helps on
+   conflict and relationship questions; overall it is not better (MRR 0.735 vs 0.755). Router training data should be
+   real student questions, not templates (intent accuracy 0.62 vs rules 0.63).
+3. **Rank competing values by an explicit recent date, then by the number of independent sources, then by authority.**
+   Ranking by the year a document mentions anywhere made an old page win (7 vs 14 days for address registration).
+4. **Invest in the generator before anything else for multi-hop questions.** Eleven of 22 errors happen after
+   retrieval found the right evidence. A stronger model, or a prompt that lists the sub-answers explicitly, is the next
+   step. On 12 questions Qwen 0.5B and 1.5B scored the same, so a full comparison on all 76 questions comes first.
+5. **Re-scrape regularly and add German sources.** Rules change (the work limit changed in 2024, the blocked account
+   every year), and many local rules exist only in German.
+6. **For deployment, show the conflicts to the user instead of hiding them.** In the demo, "€110 at SRH vs €148 at
+   The Local, nothing in the sources decides it" is more useful to a student than one confident number.
+
+## 10. References and external resources
+
+**Models (Hugging Face):** `sentence-transformers/all-MiniLM-L6-v2` (Reimers & Gurevych, Sentence-BERT, 2019) ·
+`distilbert-base-uncased` (Sanh et al., 2019) · `cross-encoder/nli-deberta-v3-xsmall` (He et al., DeBERTa-v3, 2021;
+trained on SNLI / MultiNLI) · `Qwen/Qwen2.5-1.5B-Instruct` and `Qwen/Qwen2.5-0.5B-Instruct` (Qwen team, Alibaba, 2024) ·
+spaCy `en_core_web_sm` (Explosion).
+
+**Methods:** BM25: Robertson & Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond* (2009); Lucene IDF
+variant. Reciprocal Rank Fusion: Cormack, Clarke & Büttcher (SIGIR 2009). Word2Vec: Mikolov et al. (2013). Course
+notebooks of the NLP lecture WS 2026 (BM25, MiniLM, hybrid retrieval, BERT fine-tuning, Qwen, ChromaDB, spaCy, TF-IDF,
+Word2Vec), which this project builds on.
+
+**Libraries:** PyTorch, Hugging Face Transformers, sentence-transformers, scikit-learn, gensim, spaCy, rank_bm25 (only
+to check my own BM25), ChromaDB, trafilatura, pypdf, BeautifulSoup, pandas, NumPy, matplotlib, Streamlit, Jupyter.
+
+**Data:** 48 public web pages listed with URL, organisation and retrieval date in `data/sources.csv` and
+`data/metadata.csv` (collected 13–14 Dec 2026). They are the property of their publishers; copies are kept only to
+reproduce the results. Not legal advice.
+
+**AI assistance:** Claude (Anthropic) was used as a programming and writing assistant; see `docs/ai_usage.md`.
