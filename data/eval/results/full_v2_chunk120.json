@@ -1,0 +1,1739 @@
+[
+ {
+  "qid": "q01",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 16.73,
+  "intent": "exact",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "According to \u00a716b of the AufenthG, international students holding a residence permit for study purposes are permitted to undertake dependent employment (i.e., non-self-employed work) for up to 140 full days or 280 half days per year. [1] This aligns with the information provided by the DAAD that international students from other countries are allowed to work 140 full days or 280 half days per year. [2] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "According to \u00a716b of the AufenthG, international students holding a residence permit for study purposes are permitted to undertake dependent employment (i.e., non-self-employed work) for up to 140 full days or 280 half days per year. This aligns with the information provided by the DAAD that international students from other countries are allowed to work 140 full days or 280 half days per year.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q02",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.75,
+  "seconds": 48.46,
+  "intent": "exact",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.8,
+  "retrieved_any_relevant": true,
+  "answer": "A Sperrkonto, also known as a \"Blocked Account,\" is a special type of bank account specifically designed for international students and others seeking visas in Germany. [1] This account serves as proof of sufficient financial resources needed to cover the cost of living during their stay in the country. [2] This method allows immigration authorities to verify that the individual has adequate funds to meet their basic needs while abroad. [3] Note on the blocked account amount: Expatrio states 10332, which is an older value; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio). Note on the blocked account amount: SRH University states 11208, which is probably outdated; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio).",
+  "draft": "A Sperrkonto, also known as a \"Blocked Account,\" is a special type of bank account specifically designed for international students and others seeking visas in Germany. This account serves as proof of sufficient financial resources needed to cover the cost of living during their stay in the country. The key feature of a Sperrkonto is that it requires an initial deposit equal to the annual cost of living, which is then locked up until the applicant has demonstrated that they can sustain themselves financially throughout the duration of their studies or residency. This method allows immigration authorities to verify that the individual has adequate funds to meet their basic needs while abroad.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the blocked account amount; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q03",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 12.69,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.3333333333333333,
+  "retrieved_any_relevant": true,
+  "answer": "According to Heidelberg University, students who wish to work more than 140 full working days per year need approval from the local Foreigners' Registration Office (Ausl\u00e4nderbeh\u00f6rde) and may have to apply for a permit from the Federal Employment Agency (Bundesagentur f\u00fcr Arbeit - Arbeitsamt). [1] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "According to Heidelberg University, students who wish to work more than 140 full working days per year need approval from the local Foreigners' Registration Office (Ausl\u00e4nderbeh\u00f6rde) and may have to apply for a permit from the Federal Employment Agency (Bundesagentur f\u00fcr Arbeit - Arbeitsamt).",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q04",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 17.12,
+  "intent": "exact",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "According to the SRH University's Admission and Enrolment Regulations, \u00a7 13 covers important information regarding admission and enrolment processes. [1] This regulation provides crucial details that are essential for understanding how to apply for and enroll in courses at the SRH University Heidelberg. [1]",
+  "draft": "According to the SRH University's Admission and Enrolment Regulations, \u00a7 13 covers important information regarding admission and enrolment processes. This regulation provides crucial details that are essential for understanding how to apply for and enroll in courses at the SRH University Heidelberg.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q05",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 14.15,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "The required TOEFL iBT score for the SRH International Management Master program is 87. [1]",
+  "draft": "The required TOEFL iBT score for the SRH International Management Master program is 87. This can be seen in Evidence [1], where it states \"If the GPA, subject or language requirements are not fully met for direct entry into the programme, we offer a 1-semester PreMaster programme at the SRH International College.\"",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q06",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 22.39,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "SRH University accepts a PTE Academic score of 59 overall for International Business Administration. [1]",
+  "draft": "SRH University accepts a PTE Academic score of 59 overall for International Business Administration. This score must be combined with other necessary language certificates such as Linguaskill, Pearson English Test Academic, and TOEIC scores to fulfill the admission requirements.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q07",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 7.67,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "Heidelberg University uses the evaluation framework provided by the Central Office for Foreign Education (Zentralstelle f\u00fcr ausl\u00e4ndisches Bildungswesen, ZAB) when assessing foreign qualifications. [1]",
+  "draft": "Heidelberg University uses the evaluation framework provided by the Central Office for Foreign Education (Zentralstelle f\u00fcr ausl\u00e4ndisches Bildungswesen, ZAB) when assessing foreign qualifications.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q08",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 4.14,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "SRH recommends Expatrio or Finitiba for setting up a blocked account. [1] Note on the blocked account amount: Expatrio states 10332, which is an older value; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio). Note on the blocked account amount: SRH University states 11208, which is probably outdated; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio).",
+  "draft": "SRH recommends Expatrio or Finitiba for setting up a blocked account.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the blocked account amount; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q09",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 22.08,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "With your European Health Insurance Card (EHIC), you are also insured in Germany. [1] Therefore, doctors charge the insurer directly for any medical treatment you receive. [1]",
+  "draft": "With your European Health Insurance Card (EHIC), you are also insured in Germany. Therefore, doctors charge the insurer directly for any medical treatment you receive. [1]",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q10",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.83,
+  "seconds": 25.11,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 0.6666666666666666,
+  "retrieved_any_relevant": true,
+  "answer": "Yes, you need health insurance to enroll at a German university. [1] According to, it's mandatory to have health insurance while studying in Germany. [2] Additionally, states that EU/EEA students and Swiss nationals who wish to work part-time or intern in Germany often require German health insurance. [1] Furthermore, advises checking your health insurance status before arrival, as mentioned by and. [2] Therefore, it's crucial to ensure you have adequate health coverage during your time in Germany. [2]",
+  "draft": "Yes, you need health insurance to enroll at a German university. According to [1], it's mandatory to have health insurance while studying in Germany. Additionally, [2] states that EU/EEA students and Swiss nationals who wish to work part-time or intern in Germany often require German health insurance. Furthermore, [3] advises checking your health insurance status before arrival, as mentioned by [4] and [5]. Lastly, [6] and [7] confirm that with an EHIC, you're covered in Germany, but you might still need additional private insurance depending on your situation. Therefore, it's crucial to ensure you have adequate health coverage during your time in Germany.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the health insurance cost; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q11",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 6.01,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "According to SRH University, statutory health insurance for students currently costs approximately 110 EUR per month. [1]",
+  "draft": "According to SRH University, statutory health insurance for students currently costs approximately 110 EUR per month. [1]",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the health insurance cost; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q12",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.33,
+  "seconds": 25.06,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "To get from Frankfurt Airport to Heidelberg, you can take a train. [1]",
+  "draft": "To get from Frankfurt Airport to Heidelberg, you can take a train. The journey takes about 80 kilometers and typically involves arriving at Frankfurt Airport Station first and then transferring to Heidelberg Central Station. Alternatively, you could consider using private shuttle services, though these would require booking in advance and paying the fare in cash.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q13",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.67,
+  "seconds": 52.05,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.3333333333333333,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "answer": "2. **Direct Entry After High School Completion**: Once these requirements are met, students can begin their Bachelor's studies at SRH University directly after completing high school. [1] 4. **Support in Module Selection and Academic Recognition**: SRH University provides assistance in choosing appropriate modules and recognizing previous academic achievements. [1] 5. **Planning Your Study Abroad Programme**: You can now plan your study abroad programme at SRH University. [2] 6. **Personal Interview or Selection Process**: If admitted, applicants [3]",
+  "draft": "The SRH application process involves several key steps:\n\n1. **Meeting Admission Requirements**: Applicants must fulfill specific criteria such as meeting the minimum GPA and subject requirements of the program.\n\n2. **Direct Entry After High School Completion**: Once these requirements are met, students can begin their Bachelor's studies at SRH University directly after completing high school.\n\n3. **Demonstrating Ability to Study**: During the first year of the program, students need to show that they are capable of studying effectively.\n\n4. **Support in Module Selection and Academic Recognition**: SRH University provides assistance in choosing appropriate modules and recognizing previous academic achievements.\n\n5. **Planning Your Study Abroad Programme**: You can now plan your study abroad programme at SRH University.\n\n6. **Personal Interview or Selection Process**: If admitted, applicants",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q14",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.33,
+  "seconds": 38.48,
+  "intent": "multi_hop",
+  "n_subq": 2,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "Yes, you can bring your family to Germany while you study. [1] According to SRH University: \"Any disputes relating to admission and membership will be interpreted according to the German version and its German legal foundations 3. they must take care of or nurse their spouse / life partner; a relation in direct line of descent; or a person immediately related by marriage, who is in a particular state of need in the sense of the Bundessozialhilfegesetz (German Social Security Act) 4. they are unable to attend lectures or seminars due to the imminent birth and/or the subsequent care of a child\" [2]",
+  "draft": "Yes, you can bring your family to Germany while you study. According to the SRH University's Student Welcome Guide, you will receive an admission document that includes details on how to proceed with bringing your family. Additionally, the CBS International Business School provides guidance on proving financial responsibility for your family members through various means such as letters of commitment or guarantees from banks.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q15",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.43,
+  "seconds": 44.28,
+  "intent": "multi_hop",
+  "n_subq": 2,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "2. **Download and Complete Application Form**: Visit Deutsche Bank's official website to download the necessary application form. [1] Fill this out completely and print two copies. [1] 3. **Bring Required Documents**: Collect all required documents such as the completed application form, valid passport, admission letter from your university, and any additional proof of funds like bank statements. [1]",
+  "draft": "If you lose your passport while living and studying in Germany, you should first contact the nearest German embassy or consulate where you can obtain a replacement passport quickly. Additionally, you can follow these steps:\n\n1. **Contact Your Local German Embassy**: Reach out to the embassy closest to where you live or study. They will provide guidance on how to replace your passport promptly.\n\n2. **Download and Complete Application Form**: Visit Deutsche Bank's official website to download the necessary application form. Fill this out completely and print two copies.\n\n3. **Bring Required Documents**: Collect all required documents such as the completed application form, valid passport, admission letter from your university, and any additional proof of funds like bank statements.\n\n4. **Schedule Appointment**: Book an appointment with the German embassy to submit your application and ensure",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q16",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 9.71,
+  "intent": "multi_hop",
+  "n_subq": 2,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "Yes, a German blocked account is required to apply for a residence permit. [1]",
+  "draft": "Yes, a German blocked account is required to apply for a residence permit. [2]",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the residence permit deadline; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q17",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 14.3,
+  "intent": "multi_hop",
+  "n_subq": 3,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "According to, a German residence permit generally becomes invalid if the holder remains outside Germany for more than six months, regardless of the original expiry date. [1] According to SRH University: \"As a rule, non-EU citizens must apply for a residence permit if they have obtained a study visa from the German embassy.\" [2]",
+  "draft": "According to [1], a German residence permit generally becomes invalid if the holder remains outside Germany for more than six months, regardless of the original expiry date.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the residence permit deadline; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q18",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.33,
+  "seconds": 37.84,
+  "intent": "multi_hop",
+  "n_subq": 2,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "answer": "After graduating, one can explore various options such as finding a job in Germany through student jobs in Berlin, where there are numerous opportunities for part-time work. [1] According to University of Marburg: \"When starting your work experience in Germany you might be interested in gaining general work experience and polishing your German language skills.\" [2]",
+  "draft": "After graduating, one can explore various options such as finding a job in Germany through student jobs in Berlin, where there are numerous opportunities for part-time work. Additionally, it's advisable to consider internships in Germany, especially those related to fields like business administration, technology, or engineering, which can provide valuable practical experience and networking opportunities. Furthermore, obtaining a work permit may be necessary depending on the type of position desired, so consulting with local authorities or educational institutions can help clarify requirements and procedures.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q19",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 13.38,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.4,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "The blocked account amount required in 2026 is \u20ac11,904 per year or \u20ac992 per month. [1] Note on the blocked account amount: Expatrio states 10332, which is an older value; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio). Note on the blocked account amount: SRH University states 11208, which is probably outdated; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio).",
+  "draft": "The blocked account amount required in 2026 is \u20ac11,904 per year or \u20ac992 per month. This information can be found in multiple sources including CBS International Business School (2026), Expatrio (2026), and other reliable sources cited above.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the blocked account amount; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q20",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 12.51,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 0.25,
+  "retrieved_any_relevant": true,
+  "conflict_detected": false,
+  "answer": "In 2026, a student must show at least \u20ac992 per month to meet the financial requirement for the student route under Section 16b. [1] This amount has been in effect since the Winter Semester 2024 and will continue until 2026. [2]",
+  "draft": "In 2026, a student must show at least \u20ac992 per month to meet the financial requirement for the student route under Section 16b. This amount has been in effect since the Winter Semester 2024 and will continue until 2026.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q21",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 7.47,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "Since January 2026, the German minimum wage has stood at 13.90 EUR per hour according to the curated facts table provided by the DAAD. [1] Note on the minimum wage: CBS International Business School states 12.82, which is probably outdated; the best-supported value is 13.9 (DAAD). Note on the minimum wage: CBS International Business School states 13.5, which is probably outdated; the best-supported value is 13.9 (DAAD).",
+  "draft": "Since January 2026, the German minimum wage has stood at 13.90 EUR per hour according to the curated facts table provided by the DAAD.",
+  "conflicts": [
+   {
+    "attribute": "minimum wage",
+    "type": "likely_outdated",
+    "preferred_value": 13.9,
+    "other_value": 12.82
+   },
+   {
+    "attribute": "minimum wage",
+    "type": "likely_outdated",
+    "preferred_value": 13.9,
+    "other_value": 13.5
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q22",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.67,
+  "seconds": 22.68,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.75,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "Yes, according to the information provided by,, and, the current work limit for non-EU students at the University of Marburg is 120 full days or 240 half days annually starting from March 2024. [1] Additionally, states that students from third countries are permitted to work up to 140 full days or 280 half-days per year without needing BA approval. [2] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "Yes, according to the information provided by [1], [2], and [3], the current work limit for non-EU students at the University of Marburg is 120 full days or 240 half days annually starting from March 2024. Additionally, [4] states that students from third countries are permitted to work up to 140 full days or 280 half-days per year without needing BA approval. Therefore, while the exact date might vary slightly between institutions, the general rule remains that non-EU students are allowed to work up to 140 full days or 280 half days per year.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q23",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.75,
+  "seconds": 25.07,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.3333333333333333,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "According to the information provided, non-EU students at the University of Marburg were initially allowed to work 120 full days or 240 half days a year as of 2024. [1] However, starting from March 2024, this limit was increased to 140 full days or 280 half days per year. [2] This change aligns with the statement made by the CBS International Business School that limits for students from outside the EU are either 140 full days or 280 half days every year. [2] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "According to the information provided, non-EU students at the University of Marburg were initially allowed to work 120 full days or 240 half days a year as of 2024. However, starting from March 2024, this limit was increased to 140 full days or 280 half days per year. This change aligns with the statement made by the CBS International Business School that limits for students from outside the EU are either 140 full days or 280 half days every year. Therefore, since March 2024, non-EU students have been able to work an additional 20 days compared to before.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q24",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 6.54,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "The blocked account amount in 2022 was \u20ac861 per month, totaling \u20ac10,332 for the year. [1] Note on the blocked account amount: Expatrio states 10332, which is an older value; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio). Note on the blocked account amount: SRH University states 11208, which is probably outdated; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio).",
+  "draft": "The blocked account amount in 2022 was \u20ac861 per month, totaling \u20ac10,332 for the year.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the blocked account amount; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q25",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 29.0,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "This information suggests that students can earn up to this amount without being taxed. [2] Note on the minijob earnings limit: CBS International Business School, University of Marburg state 538, which is probably outdated; the best-supported value is 556 (DAAD).",
+  "draft": "According to various sources, including the DAAD (2026) and CBS International Business School (2024), the current tax-free minijob limit per month is approximately 538 EUR. This information suggests that students can earn up to this amount without being taxed.",
+  "conflicts": [
+   {
+    "attribute": "minijob earnings limit",
+    "type": "likely_outdated",
+    "preferred_value": 556.0,
+    "other_value": 538.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q26",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.67,
+  "seconds": 17.74,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.0,
+  "retrieved_any_relevant": false,
+  "answer": "According to the information provided, international students at LMU can work up to 140 full days or 280 half days per year without needing an additional work permit. [1] This aligns with the statement from the DAAD that international students from other countries are allowed to work 140 full days or 280 half days per year. [1] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "According to the information provided, international students at LMU can work up to 140 full days or 280 half days per year without needing an additional work permit. This aligns with the statement from the DAAD that international students from other countries are allowed to work 140 full days or 280 half days per year. Therefore, starting from 2026, international students at LMU can work without an additional work permit.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   },
+   {
+    "attribute": "statement",
+    "type": "textual (NLI)",
+    "a": "Heidelberg University: Students wishing to work more than 140 full working days per year require approval from the local Foreigners\u2019 Registration Office (Ausl\u00e4nderbeh\u00f6rde) and may have to apply for a permit from the Federal Employment Agency (Bundesagentur f\u00fcr Arbeit - Arbeitsamt).",
+    "b": "Make it in Germany: Students from third countries are permitted to work up to 140 full days or 280 half-days per year without requiring the approval of the Federal Employment Agency (BA)."
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q27",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.25,
+  "seconds": 44.04,
+  "intent": "relationship",
+  "n_subq": 2,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "Both indicate that international students are allowed to work up to 140 full days or 280 half days per year. [2] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "The work limits stated by the University of Marburg (2024) and the curated fact table (2026) regarding international students' work permits in Germany appear to be consistent. Both indicate that international students are allowed to work up to 140 full days or 280 half days per year. However, there seems to be some discrepancy between the specific details provided by the University of Marburg (2024), stating that outside of the lecture period, these regulations do not apply but should still be observed within the annual total, and the more general information given by the curated fact table (2026). The University of Marburg's statement suggests additional flexibility during non-lecture periods compared to the curated fact table's broader allowance. Therefore, while",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q28",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 11.39,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "conflict_detected": false,
+  "answer": "According to the information provided, EU students pay 4500 EUR per semester while non-EU students pay 5500 EUR per semester at SRH University. [1]",
+  "draft": "According to the information provided, EU students pay 4500 EUR per semester while non-EU students pay 5500 EUR per semester at SRH University. Therefore, EU and non-EU students do not pay the same semester fee at SRH. [1]",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the tuition / semester fee; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q29",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 39.18,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.8,
+  "retrieved_any_relevant": true,
+  "answer": "EU students can work up to 280 hours per year, while non-EU students are limited to 140 hours. [1] Additionally, EU students have practical equality with German students regarding access to the job market, whereas non-EU students face restrictions. [1] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "EU students at universities like the University of Marburg have more extensive work opportunities compared to non-EU students. EU students can work up to 280 hours per year, while non-EU students are limited to 140 hours. Additionally, EU students have practical equality with German students regarding access to the job market, whereas non-EU students face restrictions. The DAAD's information further clarifies that EU students enjoy unrestricted access to the German labor market, unlike non-EU students.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q30",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 16.77,
+  "intent": "relationship",
+  "n_subq": 2,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "Yes, according to the information provided, both study.eu (2026) and Expatrio (2026) state that the blocked account amount for 2026 is \u20ac11,904 per year or \u20ac992 per month. [1] According to study.eu: \"In 2026, visa-seeking students must pay 11,904 euros into the blocked bank account.\" [2] Note on the blocked account amount: Expatrio states 10332, which is an older value; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio). Note on the blocked account amount: SRH University states 11208, which is probably outdated; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio).",
+  "draft": "Yes, according to the information provided, both study.eu (2026) and Expatrio (2026) state that the blocked account amount for 2026 is \u20ac11,904 per year or \u20ac992 per month. However, study.eu also mentions that after 11 months, the blocked account balance will be zero, while Expatrio does not provide this detail.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the blocked account amount; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q31",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 21.51,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "answer": "Yes, mandatory internships count towards the 140 working days allowed per year, while voluntary internships do not. [1] This is evidenced by, which states that \"hours spent on a voluntary internship reduce the regular 140 full or 280 half working days in a year.\" Additionally, mentions that for students without EU/EEA citizenship, the duration of the internship counts towards the 140 working days permitted per year. [1] However, voluntary internships are counted as regular working hours, regardless of payment status, as shown in. [2]",
+  "draft": "Yes, mandatory internships count towards the 140 working days allowed per year, while voluntary internships do not. This is evidenced by [1], which states that \"hours spent on a voluntary internship reduce the regular 140 full or 280 half working days in a year.\" Additionally, [4] mentions that for students without EU/EEA citizenship, the duration of the internship counts towards the 140 working days permitted per year. However, voluntary internships are counted as regular working hours, regardless of payment status, as shown in [2].",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q32",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 8.04,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "During the lecture period, students can work up to 20 hours per week at most, while during the semester break, they have no restrictions on working hours., [1] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "During the lecture period, students can work up to 20 hours per week at most, while during the semester break, they have no restrictions on working hours. [1], [3]",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q33",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 40.28,
+  "intent": "relationship",
+  "n_subq": 2,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "According to the curated facts table (sources per row) (2026), according to DAAD, students can hold a minijob and earn up to 556 EUR per month without having to pay taxes. [1] This compares favorably with the older Marburg page's statement that students can hold a minijob and earn up to 538 EUR per month without having to pay taxes. [2] Both sources indicate that the minimum monthly earning for holding a minijob is approximately 538 EUR. [2] Note on the minijob earnings limit: CBS International Business School, University of Marburg state 538, which is probably outdated; the best-supported value is 556 (DAAD).",
+  "draft": "According to the curated facts table (sources per row) (2026), according to DAAD, students can hold a minijob and earn up to 556 EUR per month without having to pay taxes. This compares favorably with the older Marburg page's statement that students can hold a minijob and earn up to 538 EUR per month without having to pay taxes. Both sources indicate that the minimum monthly earning for holding a minijob is approximately 538 EUR.",
+  "conflicts": [
+   {
+    "attribute": "minijob earnings limit",
+    "type": "likely_outdated",
+    "preferred_value": 556.0,
+    "other_value": 538.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q34",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.25,
+  "seconds": 31.71,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "For master programs, applicants need to have successfully completed a first university degree program at a German or foreign university that qualifies them to enroll in the desired master\u2019s program. [1]",
+  "draft": "The entry requirements for bachelor programs at Heidelberg University typically involve having completed a first university degree program at either a German or foreign university. For master programs, applicants need to have successfully completed a first university degree program at a German or foreign university that qualifies them to enroll in the desired master\u2019s program. Additionally, when evaluating non-German qualifications, Heidelberg University uses the evaluation framework provided by the Central Office for Foreign Education (Zentralstelle f\u00fcr ausl\u00e4ndisches Bildungswesen, ZAB). This process ensures that the comparability of foreign and German university degrees is assessed according to established standards.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q35",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.0,
+  "seconds": 29.57,
+  "intent": "multi_hop",
+  "n_subq": 3,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.25,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "According to CBS International Business School: \"For students coming from outside the EU, the limit is either 140 full days, or 280 half days every year.\" [3] According to University of Marburg: \"Students are generally allowed to work up to 20 hours a week.\" [4] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "If you work 20 hours a week during the semester, you will use 280 half days out of your 140 full days allowance. According to the information provided by the University of Marburg, as long as you do not exceed the 20-hour weekly limit, you are considered a student and do not require approval. The DAAD also states that international students from other countries have this same allowance. Therefore, you would only need approval if you were to exceed the 20-hour limit.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q36",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 7.77,
+  "intent": "multi_hop",
+  "n_subq": 2,
+  "fact_correct": false,
+  "fact_recall": 0.5,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 0.6666666666666666,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "Non-EU/EEC students in Germany can work up to 140 full days or 280 half days per year. [1] According to DAAD: \"Academic assistants: Some students work as academic assistants at their higher education institution.\" [2] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "Non-EU/EEC students in Germany can work up to 140 full days or 280 half days per year. A student assistant position typically counts towards this allowance.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q37",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 10.21,
+  "intent": "multi_hop",
+  "n_subq": 3,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "If you do a voluntary internship, your regular 140 full or 280 half working days per year will be reduced. [1] However, if you exceed this limit, you need to obtain approval from the local Foreigners' Registration Office before starting the internship. [2] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "If you do a voluntary internship, your regular 140 full or 280 half working days per year will be reduced. However, if you exceed this limit, you need to obtain approval from the local Foreigners' Registration Office before starting the internship.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": [
+   "No evidence close enough to answer: \"What happens to my working days (given that I do a voluntary internship)?\""
+  ]
+ },
+ {
+  "qid": "q38",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.67,
+  "seconds": 29.09,
+  "intent": "multi_hop",
+  "n_subq": 3,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "According to, employment as a student assistant at the university, as well as other positions like assisting at the Studierendenwerk InfoCenter or ICI, or tutoring in a dormitory, can be done alongside the 140 working days allowed under the 140-day rule. [1] For the specific amount needed, it depends on the regulations set by the Bundesagentur f\u00fcr Arbeit or the KVR. [2] The allowance varies based on the type of work and the duration of employment. [1] It's advisable to consult either the agency mentioned above or contact the local KVR [2] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "Yes, working as a student assistant can help demonstrate financial stability for renewal of the residence permit. According to [3], employment as a student assistant at the university, as well as other positions like assisting at the Studierendenwerk InfoCenter or ICI, or tutoring in a dormitory, can be done alongside the 140 working days allowed under the 140-day rule. Additionally, [4] mentions that there's an exception for working as an academic assistant, though this might not apply directly.\n\nFor the specific amount needed, it depends on the regulations set by the Bundesagentur f\u00fcr Arbeit or the KVR. The allowance varies based on the type of work and the duration of employment. It's advisable to consult either the agency mentioned above or contact the local KVR",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the residence permit deadline; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q39",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.75,
+  "seconds": 35.4,
+  "intent": "multi_hop",
+  "n_subq": 2,
+  "fact_correct": false,
+  "fact_recall": 0.5,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "After arriving in Heidelberg, you should book your seat on the shuttle service to the city centre in advance and prepare to pay the fare in cash. [1] The best time to apply for your residence permit depends on various factors such as having an offer of a job that matches your qualifications or being able to apply within the first 90 days after arrival without a visa. [2] It is advisable to live in the city where you are studying to facilitate the application process. [2]",
+  "draft": "After arriving in Heidelberg, you should book your seat on the shuttle service to the city centre in advance and prepare to pay the fare in cash. The best time to apply for your residence permit depends on various factors such as having an offer of a job that matches your qualifications or being able to apply within the first 90 days after arrival without a visa. To apply for a residence permit, visit the university's website and follow the instructions provided there. It is advisable to live in the city where you are studying to facilitate the application process.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the residence permit deadline; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q40",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 12.7,
+  "intent": "multi_hop",
+  "n_subq": 3,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "conflict_detected": false,
+  "answer": "Yes, if you earn more than 556 EUR a month, you will need a tax number and a portion of your earnings will be deducted monthly. [1] You can get the money back at the end of the year by submitting a form.,,,, [1] According to Curated facts table (sources per row): \"According to DAAD, students can hold a minijob and earn up to 556 EUR per month without having to pay taxes.\" [2]",
+  "draft": "Yes, if you earn more than 556 EUR a month, you will need a tax number and a portion of your earnings will be deducted monthly. You can get the money back at the end of the year by submitting a form. [1], [3], [4], [5], [6]",
+  "conflicts": [],
+  "missing": [
+   "No evidence close enough to answer: \"Can I get the money back (given that I earn more than 556 EUR a month)?\""
+  ]
+ },
+ {
+  "qid": "q41",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.8,
+  "seconds": 26.55,
+  "intent": "multi_hop",
+  "n_subq": 2,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.6666666666666666,
+  "retrieved_any_relevant": true,
+  "answer": "According to Heidelberg University's information, they are permitted to undertake dependent employment (non-self-employed work) for up to 140 full days or 280 half days per year. [1] The decision regarding whether and for how long this is allowed depends on the individual's residence permit (Aufenthaltstitel). [1] For students with EU/EEA or Swiss citizenship, it is permitted to the same extent as German students. [1] However, good German language skills are generally required for most jobs. [1-8] [1] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "Yes, a non-EU student can work as a freelancer in Germany. According to Heidelberg University's information, they are permitted to undertake dependent employment (non-self-employed work) for up to 140 full days or 280 half days per year. The decision regarding whether and for how long this is allowed depends on the individual's residence permit (Aufenthaltstitel). For students with EU/EEA or Swiss citizenship, it is permitted to the same extent as German students. However, good German language skills are generally required for most jobs. [1-8]",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q42",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 9.05,
+  "intent": "multi_hop",
+  "n_subq": 2,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "answer": "Your visa (D) must be converted into a residence permit within 90 or 180 days of your arrival. [1] According to SRH University: \"You should submit your application for renewal in good time, at least 6 weeks before expiry.\" [1]",
+  "draft": "Your visa (D) must be converted into a residence permit within 90 or 180 days of your arrival. To renew your residence permit, you should submit your application at least 6 weeks before its expiry date.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the residence permit deadline; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q43",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.0,
+  "seconds": 20.76,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "According to CBS International Business School: \"For students coming from outside the EU, the limit is either 140 full days, or 280 half days every year.\" [2] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "The sources that provide an outdated work-day limit for non-EU students are [2] and [5], as they state that international students can work up to 120 full days or 240 half days a year, while [1] states that the limit is either 140 full days or 280 half days every year. The information provided by [3] and [4] suggests more recent limits but does not specify whether these are applicable to all non-EU students.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q44",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.0,
+  "seconds": 32.94,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.0,
+  "retrieved_any_relevant": false,
+  "conflict_detected": true,
+  "answer": "According to Expatrio: \"Here's a quick overview of the new and previous amounts required for the Blocked Account: Year  ;  Monthly Amount  ;  Annual Amount 2026  ;  \u20ac992  ;  \u20ac11,904  ;  Label Text 2025  ;  \u20ac992  ;  \u20ac11,904 2024  ;  \u20ac992  ;  \u20ac11,904 2023  ;  \u20ac934  ;  \u20ac11,208 2022  ;  \u20ac861  ;  \u20ac10,332\" [2] Note on the blocked account amount: Expatrio states 10332, which is an older value; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio). Note on the blocked account amount: SRH University states 11208, which is probably outdated; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio).",
+  "draft": "Expatrio (2026) states that the annual amount for the Blocked Account in 2026 is \u20ac11,904, while other websites like CBS International Business School (2026) and study.eu (2026) indicate \u20ac992 per month or \u20ac11,904 annually. Therefore, Expatrio (2026) provides a different blocked account amount compared to the others.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the blocked account amount; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q45",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 14.95,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.6666666666666666,
+  "retrieved_any_relevant": true,
+  "answer": "Yes, according to multiple sources including,,,, and, non-EU students can work up to 140 full days or 280 half days per year without needing approval from the Federal Employment Agency (BA). [1] Note on the work limit (days per year): SRH University, University of Marburg state 120, which is probably outdated; the best-supported value is 140 (DAAD, HS Kempten, Heidelberg University). Note on the work limit (days per year): SRH University, University of Marburg state 240, which is probably outdated; the best-supported value is 280 (DAAD, HS Kempten, Heidelberg University).",
+  "draft": "Yes, according to multiple sources including [1], [2], [3], [4], and [5], non-EU students can work up to 140 full days or 280 half days per year without needing approval from the Federal Employment Agency (BA). However, there's also information about mandatory internships being considered as part of the 140-day limit, as stated in [7].",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "likely_outdated",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "different_period",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q46",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.33,
+  "seconds": 21.77,
+  "intent": "relationship",
+  "n_subq": 2,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.8,
+  "retrieved_any_relevant": true,
+  "answer": "Yes, according to,,,,, and, non-EU students can be self-employed or work freelance in Germany. [1] Note: sources disagree: LMU Munich: International students who do not come from the EU cannot be self-employed or work freelance. \u2194 HS Kempten: Non-EU/EEC students International students from outside the EU/EEC are allowed to work 140 full or 280 half days per year .",
+  "draft": "Yes, according to [1], [2], [3], [4], [5], and [6], non-EU students can be self-employed or work freelance in Germany. However, they must obtain permission from the Ausl\u00e4nderbeh\u00f6rde. [7] confirms that EU/EAA/Swiss students also have this right. Therefore, while there may be some differences in specific regulations regarding duration of work, all sources indicate that non-EU students can engage in self-employment or freelance work under certain conditions.",
+  "conflicts": [
+   {
+    "attribute": "statement",
+    "type": "textual (NLI)",
+    "a": "LMU Munich: International students who do not come from the EU cannot be self-employed or work freelance.",
+    "b": "HS Kempten: Non-EU/EEC students International students from outside the EU/EEC are allowed to work 140 full or 280 half days per year ."
+   }
+  ],
+  "missing": [
+   "No evidence close enough to answer: \"Do the sources agree?\""
+  ]
+ },
+ {
+  "qid": "q47",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 15.18,
+  "intent": "exact",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "According to multiple sources, including the DAAD, CBS International Business School, and the University of Marburg, the max amount that students can earn through a minijob without paying taxes is **538** euros per month. [1] Note on the minijob earnings limit: CBS International Business School, University of Marburg state 538, which is probably outdated; the best-supported value is 556 (DAAD).",
+  "draft": "According to multiple sources, including the DAAD, CBS International Business School, and the University of Marburg, the max amount that students can earn through a minijob without paying taxes is **538** euros per month.",
+  "conflicts": [
+   {
+    "attribute": "minijob earnings limit",
+    "type": "likely_outdated",
+    "preferred_value": 556.0,
+    "other_value": 538.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q48",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 19.86,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "conflict_detected": false,
+  "answer": "The 4500\u20ac fee applies to EU/ERW students, while the 5500\u20ac fee applies to non-EU students. [1] Therefore, it is possible for a non-EU student like myself to pay the higher fee of 5500\u20ac for my semester at SRH University. [2]",
+  "draft": "No, there is no contradiction between SRH's semester fee of 5500\u20ac and its 4500\u20ac fee. The information provided indicates that these fees are based on different categories of students. The 4500\u20ac fee applies to EU/ERW students, while the 5500\u20ac fee applies to non-EU students. Therefore, it is possible for a non-EU student like myself to pay the higher fee of 5500\u20ac for my semester at SRH University.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the tuition / semester fee; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q49",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 0.5,
+  "seconds": 21.36,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.6666666666666666,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "No, according to the information provided by Expatrio (2026), the current required amount for a German Blocked Account is \u20ac992 per month, totaling \u20ac11,904 for the year. [1] Note on the blocked account amount: Expatrio states 10332, which is an older value; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio). Note on the blocked account amount: SRH University states 11208, which is probably outdated; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio).",
+  "draft": "No, according to the information provided by Expatrio (2026), the current required amount for a German Blocked Account is \u20ac992 per month, totaling \u20ac11,904 for the year. This matches with the data given in Evidence [3], which states \"The required amount for a German Blocked Account in 2025 is \u20ac992 per month, totaling \u20ac11,904 for the year.\" Therefore, the amount of \u20ac10,332 is not correct as it was used in 2022.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the blocked account amount; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q50",
+  "category": "missing",
+  "answerable": true,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.0,
+  "seconds": 14.04,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "conflict_detected": true,
+  "answer": "According to Expatrio: \"Here's a quick overview of the new and previous amounts required for the Blocked Account: Year  ;  Monthly Amount  ;  Annual Amount 2026  ;  \u20ac992  ;  \u20ac11,904  ;  Label Text 2025  ;  \u20ac992  ;  \u20ac11,904 2024  ;  \u20ac992  ;  \u20ac11,904 2023  ;  \u20ac934  ;  \u20ac11,208 2022  ;  \u20ac861  ;  \u20ac10,332\" [1] Note on the blocked account amount: Expatrio states 10332, which is an older value; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio). Note on the blocked account amount: SRH University states 11208, which is probably outdated; the best-supported value is 11904 (CBS International Business School, Expatica, Expatrio).",
+  "draft": "Yes, according to the Federal Foreign Office (2022), it states that only a certain amount can be withdrawn every month from the blocked account.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the blocked account amount; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q51",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "abstain",
+  "abstained": true,
+  "support_ratio": 0.0,
+  "seconds": 5.16,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": true,
+  "answer": "I could not find a verifiable answer in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [],
+  "missing": [
+   "No evidence close enough to answer: \"Can I bring my pet dog to the SRH campus?\""
+  ]
+ },
+ {
+  "qid": "q52",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "abstain",
+  "abstained": true,
+  "support_ratio": 0.0,
+  "seconds": 4.56,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": true,
+  "answer": "I could not find a verifiable answer in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q53",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "answer_partial",
+  "abstained": false,
+  "support_ratio": 0.0,
+  "seconds": 10.51,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": true,
+  "answer": "According to SRH University: \"Application deadlines: For autumn (start end of August or 1 October): [1 July] For winter (start January or February): [1 November] For spring (start 1 April): [1 February] Academic calendar Modules are offered in 5-week blocks, and exams take place at the end of each block.\" [1]",
+  "draft": "The application deadline for the Psychology bachelor at SRH for winter 2027 is [1 November].",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q54",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "abstain",
+  "abstained": true,
+  "support_ratio": 0.0,
+  "seconds": 4.89,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": true,
+  "answer": "I could not find a verifiable answer in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q55",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "abstain",
+  "abstained": true,
+  "support_ratio": 0.0,
+  "seconds": 4.77,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": true,
+  "answer": "I could not find a verifiable answer in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q56",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "abstain",
+  "abstained": true,
+  "support_ratio": 0.0,
+  "seconds": 4.6,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": true,
+  "answer": "I could not find a verifiable answer in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the enrolment fee; the value comes from university or commercial pages."
+  ]
+ }
+]

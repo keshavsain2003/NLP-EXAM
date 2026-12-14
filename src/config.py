@@ -19,9 +19,11 @@ RELATIONS_FILE = PROCESSED_DIR / "relations.csv"
 DUPLICATES_FILE = PROCESSED_DIR / "duplicates.csv"
 DOC_CLASSIFIER_FILE = PROCESSED_DIR / "doc_type_classifier.joblib"
 
-# Chunking: MiniLM reads at most ~256 word-pieces, about 180 English words.
-# 120 words leaves room for word-piece splitting. Tested in Part G (80 / 120 / 200 words).
-CHUNK_WORDS = 120
+# Chunking. First choice was 120 words (MiniLM reads at most ~256 word-pieces, about 180 English words).
+# Part G (Notebook 06) measured 80 / 120 / 200 words: 200 gave the best adaptive retrieval
+# (MRR 0.830 vs 0.759 for 120), because facts stay together with their context ("for non-EU students ...").
+# Final setting chosen from that measurement:
+CHUNK_WORDS = 200
 CHUNK_OVERLAP_SENTENCES = 1
 
 # Two chunks with TF-IDF cosine >= this value count as near-duplicates.

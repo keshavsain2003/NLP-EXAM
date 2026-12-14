@@ -112,10 +112,18 @@ def main():
     with open(SOURCES, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
-    print(f"Sources to download: {len(rows)}\n")
-    meta_rows = []
+    # INCREMENTAL: sources already downloaded successfully are kept as they are (same text, same fetch date)
+    previous = {}
+    if META_FILE.exists():
+        with open(META_FILE, newline="", encoding="utf-8") as f:
+            previous = {r["source_id"]: r for r in csv.DictReader(f)}
 
-    for i, row in enumerate(rows, start=1):
+    todo = [r for r in rows if not (previous.get(r["source_id"], {}).get("status") == "ok"
+                                    and (TEXT_DIR / f"{r['source_id']}.txt").exists())]
+    print(f"Sources in list: {len(rows)}  |  already downloaded: {len(rows) - len(todo)}  |  to download now: {len(todo)}\n")
+    meta_rows = [previous[r["source_id"]] for r in rows if r not in todo]
+
+    for i, row in enumerate(todo, start=1):
         status, fmt, text = fetch(row)
         fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
@@ -133,7 +141,7 @@ def main():
             "status": status,
             "n_characters": len(text),
         })
-        print(f"[{i:2d}/{len(rows)}] {status:<18} {len(text):>7} chars  {row['source_id']}")
+        print(f"[{i:2d}/{len(todo)}] {status:<18} {len(text):>7} chars  {row['source_id']}")
         time.sleep(DELAY_SECONDS)
 
     with open(META_FILE, "w", newline="", encoding="utf-8") as f:
@@ -141,6 +149,8 @@ def main():
         writer.writeheader()
         writer.writerows(meta_rows)
 
+    order = {r["source_id"]: i for i, r in enumerate(rows)}
+    meta_rows.sort(key=lambda r: order[r["source_id"]])
     ok = sum(r["status"] == "ok" for r in meta_rows)
     print(f"\nDone: {ok}/{len(rows)} sources OK. Metadata saved to {META_FILE.relative_to(ROOT)}")
     failed = [r["source_id"] for r in meta_rows if r["status"] != "ok"]

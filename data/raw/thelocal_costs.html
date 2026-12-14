@@ -1,0 +1,3200 @@
+<!doctype html>
+<html lang="en" data-edition="de">
+<head>
+    <script>
+(function (window) {
+    var contract = {"contract_version":1,"authoritative_vendor":"inmobi_choice","authoritative_source":"native_app","required_timing":"Consent must be provided before consent-dependent web scripts initialize.","statuses":["applied","missing","invalid","refresh_required"],"required_fields":["cmp_vendor","consent_source","consent_available","tc_string","addtl_consent","consent_collected_at","consent_required"],"optional_fields":["gpp_string","us_privacy_string","cmp_version","contract_version"],"stale_conditions":["contract_version_mismatch","consent_required_without_available_signal"],"globals":{"contract":"__TLConsentHandoverContract","bootstrap":"__TLConsentHandover","state":"__TLConsentHandoverState","preload_payload":"__TL_NATIVE_CONSENT__","apply_function":"__TLApplyNativeConsent"},"events":{"state":"tl:consent-handover:state"},"transports":[{"name":"preload_global","mode":"script_injection","description":"Native sets window.__TL_NATIVE_CONSENT__ before WebView article scripts execute."},{"name":"apply_function","mode":"javascript_bridge","description":"Native calls window.__TLApplyNativeConsent(payload) as soon as the bridge is ready."}]};
+    var globalNames = contract.globals || {};
+    var contractGlobalName = globalNames.contract || '__TLConsentHandoverContract';
+    var bootstrapGlobalName = globalNames.bootstrap || '__TLConsentHandover';
+    var stateGlobalName = globalNames.state || '__TLConsentHandoverState';
+    var preloadGlobalName = globalNames.preload_payload || '__TL_NATIVE_CONSENT__';
+    var applyFunctionName = globalNames.apply_function || '__TLApplyNativeConsent';
+    var stateEventName = contract.events && contract.events.state ? contract.events.state : 'tl:consent-handover:state';
+
+    window[contractGlobalName] = contract;
+
+    var clone = function (value) {
+        try {
+            return JSON.parse(JSON.stringify(value));
+        } catch (error) {
+            return value;
+        }
+    };
+
+    var dispatchState = function () {
+        if (typeof window.dispatchEvent !== 'function' || typeof window.CustomEvent !== 'function') {
+            return;
+        }
+
+        window.dispatchEvent(new CustomEvent(stateEventName, {
+            detail: clone(window[stateGlobalName]),
+        }));
+    };
+
+    var normalizeString = function (value) {
+        if (typeof value !== 'string') {
+            return null;
+        }
+
+        var normalized = value.trim();
+
+        return normalized === '' ? '' : normalized;
+    };
+
+    var parseTimestamp = function (value) {
+        if (typeof value !== 'string') {
+            return null;
+        }
+
+        var trimmed = value.trim();
+        if (trimmed === '') {
+            return null;
+        }
+
+        var timestamp = Date.parse(trimmed);
+
+        if (Number.isNaN(timestamp)) {
+            return null;
+        }
+
+        return new Date(timestamp).toISOString();
+    };
+
+    var evaluatePayload = function (payload) {
+        if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+            return {
+                status: 'missing',
+                ready: false,
+                errors: ['payload_missing'],
+                payload: null,
+            };
+        }
+
+        var normalizedPayload = {
+            cmp_vendor: normalizeString(payload.cmp_vendor),
+            consent_source: normalizeString(payload.consent_source),
+            consent_available: typeof payload.consent_available === 'boolean' ? payload.consent_available : null,
+            tc_string: normalizeString(payload.tc_string),
+            addtl_consent: normalizeString(payload.addtl_consent),
+            gpp_string: normalizeString(payload.gpp_string),
+            us_privacy_string: normalizeString(payload.us_privacy_string),
+            consent_collected_at: parseTimestamp(payload.consent_collected_at),
+            cmp_version: normalizeString(payload.cmp_version),
+            consent_required: typeof payload.consent_required === 'boolean' ? payload.consent_required : null,
+            contract_version: Number.isInteger(payload.contract_version) ? payload.contract_version : contract.contract_version,
+        };
+
+        var errors = [];
+        if (normalizedPayload.cmp_vendor !== contract.authoritative_vendor) {
+            errors.push('unsupported_cmp_vendor');
+        }
+        if (normalizedPayload.consent_source !== contract.authoritative_source) {
+            errors.push('unsupported_consent_source');
+        }
+        if (normalizedPayload.consent_available === null) {
+            errors.push('consent_available_missing');
+        }
+        if (normalizedPayload.consent_required === null) {
+            errors.push('consent_required_missing');
+        }
+        if (normalizedPayload.consent_collected_at === null) {
+            errors.push('consent_collected_at_invalid');
+        }
+        if (normalizedPayload.addtl_consent === null) {
+            errors.push('addtl_consent_missing');
+        }
+
+        if (normalizedPayload.contract_version !== contract.contract_version) {
+            return {
+                status: 'refresh_required',
+                ready: true,
+                errors: ['contract_version_mismatch'],
+                payload: normalizedPayload,
+            };
+        }
+
+        if (normalizedPayload.consent_required === true && normalizedPayload.consent_available === false) {
+            return {
+                status: 'refresh_required',
+                ready: true,
+                errors: ['consent_refresh_required'],
+                payload: normalizedPayload,
+            };
+        }
+
+        if (normalizedPayload.consent_available === true && normalizedPayload.tc_string === '') {
+            errors.push('tc_string_missing');
+        }
+
+        if (errors.length > 0) {
+            return {
+                status: 'invalid',
+                ready: true,
+                errors: errors,
+                payload: normalizedPayload,
+            };
+        }
+
+        return {
+            status: 'applied',
+            ready: true,
+            errors: [],
+            payload: normalizedPayload,
+        };
+    };
+
+    var updateState = function (nextState) {
+        window[stateGlobalName] = {
+            contract_version: contract.contract_version,
+            status: nextState.status,
+            ready: nextState.ready,
+            errors: nextState.errors || [],
+            payload: nextState.payload || null,
+            transport: nextState.transport || null,
+            updated_at: new Date().toISOString(),
+        };
+
+        dispatchState();
+
+        return clone(window[stateGlobalName]);
+    };
+
+    if (!window[stateGlobalName]) {
+        window[stateGlobalName] = {
+            contract_version: contract.contract_version,
+            status: 'missing',
+            ready: false,
+            errors: [],
+            payload: null,
+            transport: null,
+            updated_at: null,
+        };
+    }
+
+    window[bootstrapGlobalName] = window[bootstrapGlobalName] || {
+        version: contract.contract_version,
+        statuses: contract.statuses,
+        requiredTiming: contract.required_timing,
+        getContract: function () {
+            return clone(contract);
+        },
+        getState: function () {
+            return clone(window[stateGlobalName]);
+        },
+        applyPayload: function (payload, metadata) {
+            var evaluated = evaluatePayload(payload);
+
+            return updateState({
+                status: evaluated.status,
+                ready: evaluated.ready,
+                errors: evaluated.errors,
+                payload: evaluated.payload,
+                transport: metadata && metadata.transport ? metadata.transport : 'javascript_bridge',
+            });
+        },
+        markMissing: function (metadata) {
+            return updateState({
+                status: 'missing',
+                ready: true,
+                errors: ['payload_missing'],
+                payload: null,
+                transport: metadata && metadata.transport ? metadata.transport : 'missing',
+            });
+        },
+        onStateChange: function (callback) {
+            if (typeof callback !== 'function' || typeof window.addEventListener !== 'function') {
+                return function () {
+                };
+            }
+
+            var listener = function (event) {
+                callback(event.detail);
+            };
+
+            window.addEventListener(stateEventName, listener);
+
+            return function () {
+                if (typeof window.removeEventListener === 'function') {
+                    window.removeEventListener(stateEventName, listener);
+                }
+            };
+        },
+    };
+
+    window[applyFunctionName] = function (payload) {
+        return window[bootstrapGlobalName].applyPayload(payload, {
+            transport: 'javascript_bridge',
+        });
+    };
+
+    if (
+        Object.prototype.hasOwnProperty.call(window, preloadGlobalName)
+        && window[preloadGlobalName]
+    ) {
+        window[bootstrapGlobalName].applyPayload(window[preloadGlobalName], {
+            transport: 'script_injection',
+        });
+    } else {
+        dispatchState();
+    }
+})(window);
+</script><script>
+(function (window) {
+    var legacyCookieNames = [
+        'OptanonConsent',
+        'OptanonAlertBoxClosed',
+        'OnetrustActiveGroups',
+        'cmapi_cookie_privacy',
+        'cmapi_cookie_privacy_custom',
+        'cmapi_gtm_bl',
+        'cmapi_gtm_privacy',
+    ];
+    var legacyCookiePrefixes = ['__cmp', 'cmapi_'];
+    var legacyGlobalNames = [
+        '__cmp',
+        '__dsa',
+        '__gpp',
+        '__tcfapi',
+        '__dsaLocator',
+        '__gppLocator',
+        '__tcfapiLocator',
+        'Optanon',
+        'OptanonWrapper',
+        'cmp_addFrame',
+        'cmp_dsastub',
+        'cmp_gpp_ping',
+        'cmp_gppstub',
+        'cmp_msghandler',
+        'cmp_rc',
+        'cmp_setGppStub',
+        'cmp_setStub',
+        'cmp_stub',
+    ];
+    var legacyStorageKeys = [
+        'OptanonConsent',
+        'OptanonAlertBoxClosed',
+        'OnetrustActiveGroups',
+    ];
+
+    var clearCookieAcrossScopes = function (cookieName) {
+        if (typeof cookieName !== 'string' || cookieName === '') {
+            return;
+        }
+
+        var hostname = window.location.hostname || '';
+        var parts = hostname.split('.').filter(Boolean);
+        var domains = [''];
+
+        if (parts.length > 2) {
+            domains.push('.' + parts.slice(1).join('.'));
+        }
+
+        domains.forEach(function (domain) {
+            var domainPart = domain ? ';domain=' + domain : '';
+            window.document.cookie = cookieName + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + domainPart;
+        });
+    };
+
+    var clearStorageValue = function (storage, key) {
+        try {
+            if (storage && typeof storage.removeItem === 'function') {
+                storage.removeItem(key);
+            }
+        } catch (error) {
+        }
+    };
+
+    var clearPrefixedCookies = function () {
+        var cookies = window.document.cookie ? window.document.cookie.split(';') : [];
+
+        cookies.forEach(function (rawCookie) {
+            var separatorIndex = rawCookie.indexOf('=');
+            var cookieName = (separatorIndex >= 0 ? rawCookie.slice(0, separatorIndex) : rawCookie).trim();
+
+            if (!cookieName) {
+                return;
+            }
+
+            if (!legacyCookiePrefixes.some(function (prefix) {
+                return cookieName.indexOf(prefix) === 0;
+            })) {
+                return;
+            }
+
+            clearCookieAcrossScopes(cookieName);
+        });
+    };
+
+    window.__TLClearLegacyConsentArtifacts = window.__TLClearLegacyConsentArtifacts || function () {
+        legacyCookieNames.forEach(function (cookieName) {
+            clearCookieAcrossScopes(cookieName);
+        });
+
+        clearPrefixedCookies();
+
+        legacyStorageKeys.forEach(function (storageKey) {
+            clearStorageValue(window.localStorage, storageKey);
+            clearStorageValue(window.sessionStorage, storageKey);
+        });
+
+        legacyGlobalNames.forEach(function (globalName) {
+            try {
+                if (Object.prototype.hasOwnProperty.call(window, globalName)) {
+                    delete window[globalName];
+                    return;
+                }
+            } catch (error) {
+            }
+
+            try {
+                window[globalName] = undefined;
+            } catch (error) {
+            }
+        });
+    };
+
+    window.__TLClearLegacyConsentArtifacts();
+})(window);
+</script><script>
+(function (window) {
+    var contract = window.__TLConsentHandoverContract || {};
+    var bootstrap = window.__TLConsentHandover || null;
+    var stateGlobalName = '__TLArticleConsentBootstrapState';
+    var diagnosticsGlobalName = '__TLArticleConsentDiagnosticsState';
+    var preloadGlobalName = '__TL_NATIVE_CONSENT__';
+    var applyFunctionName = '__TLApplyNativeConsent';
+    var stateEventName = 'tl:article-consent-bootstrap:state';
+    var diagnosticsEventName = 'tl:consent-handover:diagnostics';
+    var bootstrapTimeoutMs = 250;
+    var timeoutId = null;
+    var tcfEventListeners = [];
+    var gppEventListeners = [];
+
+    var clone = function (value) {
+        try {
+            return JSON.parse(JSON.stringify(value));
+        } catch (error) {
+            return value;
+        }
+    };
+
+    var hasOwn = function (object, key) {
+        return !!object && Object.prototype.hasOwnProperty.call(object, key);
+    };
+
+    var safeStateSnapshot = function (state) {
+        var currentState = state || {};
+        var payload = currentState.payload || {};
+
+        return {
+            status: typeof currentState.status === 'string' ? currentState.status : 'missing',
+            ready: currentState.ready === true,
+            transport: typeof currentState.transport === 'string' ? currentState.transport : null,
+            errors: Array.isArray(currentState.errors) ? currentState.errors.slice() : [],
+            payload_present: !!currentState.payload,
+            payload_summary: {
+                consent_available: typeof payload.consent_available === 'boolean',
+                consent_required: typeof payload.consent_required === 'boolean',
+                tc_string_present: typeof payload.tc_string === 'string' && payload.tc_string !== '',
+                gpp_string_present: typeof payload.gpp_string === 'string' && payload.gpp_string !== '',
+                us_privacy_string_present: typeof payload.us_privacy_string === 'string' && payload.us_privacy_string !== '',
+            },
+            updated_at: typeof currentState.updated_at === 'string' ? currentState.updated_at : null,
+        };
+    };
+
+    var buildDiagnosticsDecision = function (decision) {
+        var currentDecision = decision || {};
+
+        return {
+            surface: typeof currentDecision.surface === 'string' && currentDecision.surface !== ''
+                ? currentDecision.surface
+                : null,
+            consumer: typeof currentDecision.consumer === 'string' && currentDecision.consumer !== ''
+                ? currentDecision.consumer
+                : null,
+            allowed: typeof currentDecision.allowed === 'boolean' ? currentDecision.allowed : null,
+            reason: typeof currentDecision.reason === 'string' && currentDecision.reason !== ''
+                ? currentDecision.reason
+                : null,
+            event: typeof currentDecision.event === 'string' && currentDecision.event !== ''
+                ? currentDecision.event
+                : null,
+        };
+    };
+
+    var buildDiagnosticsSnapshot = function (decision) {
+        return {
+            contract_version: contract.contract_version || 1,
+            handover: safeStateSnapshot(window.__TLConsentHandoverState || null),
+            bootstrap: safeStateSnapshot(window[stateGlobalName] || null),
+            preload_present: hasOwn(window, preloadGlobalName) && !!window[preloadGlobalName],
+            decision: buildDiagnosticsDecision(decision),
+            updated_at: new Date().toISOString(),
+        };
+    };
+
+    var dispatchDiagnostics = function () {
+        if (typeof window.dispatchEvent !== 'function' || typeof window.CustomEvent !== 'function') {
+            return;
+        }
+
+        window.dispatchEvent(new CustomEvent(diagnosticsEventName, {
+            detail: clone(window[diagnosticsGlobalName]),
+        }));
+    };
+
+    var publishDiagnostics = function (decision) {
+        window[diagnosticsGlobalName] = buildDiagnosticsSnapshot(decision);
+        dispatchDiagnostics();
+
+        return clone(window[diagnosticsGlobalName]);
+    };
+
+    if (typeof window.__TLClearLegacyConsentArtifacts === 'function') {
+        window.__TLClearLegacyConsentArtifacts();
+    }
+
+    window[diagnosticsGlobalName] = window[diagnosticsGlobalName] || buildDiagnosticsSnapshot({
+        surface: 'bootstrap',
+        consumer: 'article_bootstrap',
+        allowed: false,
+        reason: 'awaiting_consent',
+        event: 'initial_state',
+    });
+
+    var dispatchState = function () {
+        if (typeof window.dispatchEvent !== 'function' || typeof window.CustomEvent !== 'function') {
+            return;
+        }
+
+        window.dispatchEvent(new CustomEvent(stateEventName, {
+            detail: clone(window[stateGlobalName]),
+        }));
+    };
+
+    var publishState = function (nextState) {
+        window[stateGlobalName] = {
+            contract_version: contract.contract_version || 1,
+            status: nextState.status || 'missing',
+            ready: !!nextState.ready,
+            errors: Array.isArray(nextState.errors) ? nextState.errors.slice() : [],
+            payload: nextState.payload || null,
+            transport: nextState.transport || null,
+            updated_at: new Date().toISOString(),
+        };
+
+        dispatchState();
+        publishDiagnostics({
+            surface: 'bootstrap',
+            consumer: 'article_bootstrap',
+            allowed: window[stateGlobalName].status === 'applied',
+            reason: window[stateGlobalName].status === 'applied'
+                ? 'consent_applied'
+                : window[stateGlobalName].status,
+            event: 'state_update',
+        });
+
+        return clone(window[stateGlobalName]);
+    };
+
+    var buildTcfData = function () {
+        var state = window[stateGlobalName] || {};
+        var payload = state.payload || {};
+        var consentGranted = state.status === 'applied' && state.ready === true;
+        var tcString = typeof payload.tc_string === 'string' ? payload.tc_string : '';
+        var gppString = typeof payload.gpp_string === 'string' ? payload.gpp_string : '';
+        var usPrivacyString = typeof payload.us_privacy_string === 'string' ? payload.us_privacy_string : '';
+        var eventStatus = consentGranted ? 'tcloaded' : 'cmpuishown';
+
+        return {
+            gdprApplies: consentGranted,
+            tcString: tcString,
+            eventStatus: eventStatus,
+            cmpStatus: consentGranted ? 'loaded' : 'stub',
+            cmpLoaded: consentGranted,
+            listenerId: 0,
+            purpose: {
+                consents: {
+                    1: consentGranted,
+                },
+            },
+            tcData: {
+                tcString: tcString,
+                gppString: gppString,
+                usPrivacyString: usPrivacyString,
+            },
+        };
+    };
+
+    var notifyListeners = function () {
+        var tcfData = buildTcfData();
+
+        tcfEventListeners.slice().forEach(function (listener) {
+            try {
+                listener(tcfData, true);
+            } catch (error) {
+            }
+        });
+
+        gppEventListeners.slice().forEach(function (listener) {
+            try {
+                listener(tcfData, true);
+            } catch (error) {
+            }
+        });
+    };
+
+    var installConsentApis = function () {
+        if (typeof window.__tcfapi !== 'function') {
+            window.__tcfapi = function (command, version, callback, parameter) {
+                var tcfData = buildTcfData();
+
+                if (command === 'ping') {
+                    if (typeof callback === 'function') {
+                        callback({
+                            gdprApplies: tcfData.gdprApplies,
+                            cmpLoaded: tcfData.cmpLoaded,
+                            cmpStatus: tcfData.cmpStatus,
+                        }, true);
+                    }
+
+                    return;
+                }
+
+                if (command === 'addEventListener' && typeof callback === 'function') {
+                    tcfEventListeners.push(callback);
+                    callback(tcfData, true);
+                    return tcfEventListeners.length;
+                }
+
+                if (command === 'removeEventListener') {
+                    tcfEventListeners = tcfEventListeners.filter(function (listener) {
+                        return listener !== callback;
+                    });
+
+                    if (typeof callback === 'function') {
+                        callback(true, true);
+                    }
+
+                    return true;
+                }
+
+                if (command === 'getTCData' && typeof callback === 'function') {
+                    callback(tcfData, true);
+                    return;
+                }
+
+                if (command === 'displayConsentUi' && typeof callback === 'function') {
+                    callback(true, true);
+                    return;
+                }
+
+                if (typeof callback === 'function') {
+                    callback(tcfData, true);
+                }
+            };
+        }
+
+        if (typeof window.__gpp !== 'function') {
+            window.__gpp = function (command, callback, parameter, version) {
+                var tcfData = buildTcfData();
+
+                if (command === 'ping') {
+                    if (typeof callback === 'function') {
+                        callback({
+                            gppVersion: '1.1',
+                            cmpStatus: tcfData.cmpStatus,
+                            cmpDisplayStatus: tcfData.gdprApplies ? 'visible' : 'hidden',
+                            signalStatus: tcfData.gdprApplies ? 'ready' : 'not ready',
+                            supportedAPIs: ['2:tcfeuv2', '6:uspv1', '7:usnatv1'],
+                            cmpId: 10,
+                            sectionList: [],
+                            applicableSections: [-1],
+                            gppString: tcfData.tcData.gppString,
+                            parsedSections: {},
+                        }, true);
+                    }
+
+                    return;
+                }
+
+                if (command === 'addEventListener' && typeof callback === 'function') {
+                    gppEventListeners.push(callback);
+                    callback({
+                        eventName: 'listenerRegistered',
+                        listenerId: gppEventListeners.length,
+                        data: true,
+                        pingData: {
+                            gppVersion: '1.1',
+                            cmpStatus: tcfData.cmpStatus,
+                            cmpDisplayStatus: tcfData.gdprApplies ? 'visible' : 'hidden',
+                            signalStatus: tcfData.gdprApplies ? 'ready' : 'not ready',
+                            supportedAPIs: ['2:tcfeuv2', '6:uspv1', '7:usnatv1'],
+                            cmpId: 10,
+                            sectionList: [],
+                            applicableSections: [-1],
+                            gppString: tcfData.tcData.gppString,
+                            parsedSections: {},
+                        },
+                    }, true);
+                    return gppEventListeners.length;
+                }
+
+                if (command === 'removeEventListener' && typeof callback === 'function') {
+                    gppEventListeners = gppEventListeners.filter(function (listener) {
+                        return listener !== callback;
+                    });
+
+                    callback({
+                        eventName: 'listenerRemoved',
+                        listenerId: parameter,
+                        data: true,
+                    }, true);
+                    return true;
+                }
+
+                if (typeof callback === 'function') {
+                    callback(tcfData, true);
+                }
+            };
+        }
+    };
+
+    var mirrorContractState = function () {
+        if (!window.__TLConsentHandoverState) {
+            return null;
+        }
+
+        return publishState(window.__TLConsentHandoverState);
+    };
+
+    var clearBootstrapTimeout = function () {
+        if (timeoutId) {
+            window.clearTimeout(timeoutId);
+            timeoutId = null;
+        }
+    };
+
+    var settleMissing = function () {
+        var currentState = window.__TLConsentHandoverState || {};
+
+        if (currentState.ready && currentState.status !== 'missing') {
+            clearBootstrapTimeout();
+            return mirrorContractState();
+        }
+
+        if (!bootstrap || typeof bootstrap.markMissing !== 'function') {
+            clearBootstrapTimeout();
+            publishDiagnostics({
+                surface: 'bootstrap',
+                consumer: 'article_bootstrap',
+                allowed: false,
+                reason: 'consent_missing',
+                event: 'timeout_missing',
+            });
+            return mirrorContractState();
+        }
+
+        clearBootstrapTimeout();
+
+        var nextState = publishState(bootstrap.markMissing({
+            transport: 'article_bootstrap',
+        }));
+
+        publishDiagnostics({
+            surface: 'bootstrap',
+            consumer: 'article_bootstrap',
+            allowed: false,
+            reason: nextState.status === 'missing' ? 'consent_missing' : nextState.status,
+            event: 'timeout_missing',
+        });
+
+        return nextState;
+    };
+
+    var syncNativeConsent = function () {
+        if (!bootstrap) {
+            return false;
+        }
+
+        if (
+            Object.prototype.hasOwnProperty.call(window, preloadGlobalName)
+            && window[preloadGlobalName]
+            && typeof window[applyFunctionName] === 'function'
+        ) {
+            clearBootstrapTimeout();
+            publishState(window[applyFunctionName](window[preloadGlobalName]));
+            return true;
+        }
+
+        if (window.__TLConsentHandoverState && window.__TLConsentHandoverState.ready) {
+            clearBootstrapTimeout();
+            mirrorContractState();
+            return true;
+        }
+
+        return false;
+    };
+
+    window[stateGlobalName] = window[stateGlobalName] || {
+        contract_version: contract.contract_version || 1,
+        status: 'missing',
+        ready: false,
+        errors: [],
+        payload: null,
+        transport: null,
+        updated_at: null,
+    };
+
+    window.__TLArticleConsentBootstrap = window.__TLArticleConsentBootstrap || {
+        version: contract.contract_version || 1,
+        getState: function () {
+            return clone(window[stateGlobalName]);
+        },
+        shouldSuppressWebCmp: function () {
+            var state = window[stateGlobalName] || {};
+
+            return state.ready === true && state.status === 'applied';
+        },
+        refresh: function () {
+            return syncNativeConsent();
+        },
+    };
+
+    window.__TLArticleConsentDiagnostics = window.__TLArticleConsentDiagnostics || {
+        version: contract.contract_version || 1,
+        getState: function () {
+            return clone(window[diagnosticsGlobalName]);
+        },
+        record: function (decision) {
+            return publishDiagnostics(decision);
+        },
+    };
+
+    window.__TLRecordArticleConsentDiagnostics = window.__TLRecordArticleConsentDiagnostics || function (decision) {
+        return publishDiagnostics(decision);
+    };
+
+    if (!bootstrap || typeof bootstrap.onStateChange !== 'function') {
+        syncNativeConsent();
+        timeoutId = window.setTimeout(settleMissing, bootstrapTimeoutMs);
+        return;
+    }
+
+    bootstrap.onStateChange(function (state) {
+        if (!state) {
+            return;
+        }
+
+        if (state.ready && state.status !== 'missing') {
+            clearBootstrapTimeout();
+            if (state.status === 'applied') {
+                installConsentApis();
+                notifyListeners();
+            }
+        }
+
+        publishState(state);
+    });
+
+    if (!syncNativeConsent()) {
+        timeoutId = window.setTimeout(settleMissing, bootstrapTimeoutMs);
+    } else if (window[stateGlobalName] && window[stateGlobalName].status === 'applied') {
+        installConsentApis();
+        notifyListeners();
+    }
+
+    window.addEventListener('pagehide', function () {
+        if (timeoutId) {
+            window.clearTimeout(timeoutId);
+        }
+    }, { once: true });
+})(window);
+</script><script>
+(function (window) {
+    var eventName = 'tl:article-consent-bootstrap:state';
+    var diagnosticsFunctionName = '__TLRecordArticleConsentDiagnostics';
+    var diagnosticsDefaultSurface = 'consent_gate';
+
+    var recordDiagnostics = function (state, metadata, allowed, reason) {
+        var diagnostics = typeof window[diagnosticsFunctionName] === 'function'
+            ? window[diagnosticsFunctionName]
+            : null;
+
+        if (!diagnostics) {
+            return;
+        }
+
+        diagnostics({
+            surface: metadata && typeof metadata.surface === 'string' && metadata.surface !== ''
+                ? metadata.surface
+                : diagnosticsDefaultSurface,
+            consumer: metadata && typeof metadata.consumer === 'string' && metadata.consumer !== ''
+                ? metadata.consumer
+                : null,
+            allowed: typeof allowed === 'boolean' ? allowed : null,
+            reason: typeof reason === 'string' && reason !== ''
+                ? reason
+                : null,
+            event: 'consent_gate',
+            state: state && typeof state.status === 'string' ? state.status : null,
+        });
+    };
+
+    var reasonFromState = function (currentState) {
+        if (!currentState) {
+            return 'consent_missing';
+        }
+
+        if (currentState.status === 'applied') {
+            return 'consent_applied';
+        }
+
+        if (currentState.status === 'refresh_required') {
+            return 'consent_refresh_required';
+        }
+
+        if (currentState.status === 'invalid') {
+            return 'consent_invalid';
+        }
+
+        if (currentState.status === 'missing') {
+            return 'consent_missing';
+        }
+
+        return 'awaiting_consent';
+    };
+
+    window.__TLExecuteWhenArticleConsentReady = window.__TLExecuteWhenArticleConsentReady || function (callback, metadata) {
+        var bootstrap = window.__TLArticleConsentBootstrap || null;
+        var state = bootstrap && typeof bootstrap.getState === 'function'
+            ? bootstrap.getState()
+            : window.__TLArticleConsentBootstrapState || null;
+
+        var canRun = function (currentState) {
+            return !!currentState && currentState.ready === true && currentState.status === 'applied';
+        };
+
+        var isSettled = function (currentState) {
+            return !!currentState && currentState.ready === true;
+        };
+
+        if (typeof callback !== 'function') {
+            return false;
+        }
+
+        if (canRun(state)) {
+            recordDiagnostics(state, metadata, true, 'consent_applied');
+            callback(state);
+            return true;
+        }
+
+        if (isSettled(state)) {
+            recordDiagnostics(state, metadata, false, reasonFromState(state));
+            return false;
+        }
+
+        recordDiagnostics(state, metadata, null, 'awaiting_consent');
+        var listener = function (event) {
+            var nextState = event && event.detail ? event.detail : null;
+
+            if (!isSettled(nextState)) {
+                return;
+            }
+
+            window.removeEventListener(eventName, listener);
+
+            if (canRun(nextState)) {
+                recordDiagnostics(nextState, metadata, true, 'consent_applied');
+                callback(nextState);
+            } else {
+                recordDiagnostics(nextState, metadata, false, reasonFromState(nextState));
+            }
+        };
+
+        window.addEventListener(eventName, listener);
+
+        return null;
+    };
+})(window);
+</script><!-- InMobi Choice. Consent Manager Tag v3.0 (for TCF 2.3) -->
+<link rel="preload" as="script" href="https://cmp.inmobi.com/choice/Uznnx7uFLxujG/www.thelocal.de/choice.js?tag_version=V3">
+<script type="text/javascript">
+(function() {
+window.__TLWebCmpOwner = 'application';
+var articleConsentBootstrap = window.__TLArticleConsentBootstrap || null;
+
+if (articleConsentBootstrap && typeof articleConsentBootstrap.shouldSuppressWebCmp === 'function' && articleConsentBootstrap.shouldSuppressWebCmp()) {
+    return;
+}
+
+var uspTries = 0;
+var uspTriesLimit = 3;
+
+function makeStub() {
+var TCF_LOCATOR_NAME = '__tcfapiLocator';
+var queue = [];
+var win = window;
+var cmpFrame;
+
+function addFrame() {
+var doc = win.document;
+var otherCMP = !!(win.frames[TCF_LOCATOR_NAME]);
+
+if (!otherCMP) {
+if (doc.body) {
+var iframe = doc.createElement('iframe');
+
+iframe.style.cssText = 'display:none';
+iframe.name = TCF_LOCATOR_NAME;
+doc.body.appendChild(iframe);
+} else {
+setTimeout(addFrame, 5);
+}
+}
+return !otherCMP;
+}
+
+function tcfAPIHandler() {
+var gdprApplies;
+var args = arguments;
+
+if (!args.length) {
+return queue;
+} else if (args[0] === 'setGdprApplies') {
+if (
+args.length > 3 &&
+args[2] === 2 &&
+typeof args[3] === 'boolean'
+) {
+gdprApplies = args[3];
+if (typeof args[2] === 'function') {
+args[2]('set', true);
+}
+}
+} else if (args[0] === 'ping') {
+var retr = {
+gdprApplies: gdprApplies,
+cmpLoaded: false,
+cmpStatus: 'stub'
+};
+
+if (typeof args[2] === 'function') {
+args[2](retr);
+}
+} else {
+if (args[0] === 'init' && typeof args[3] === 'object') {
+args[3] = Object.assign(args[3], { tag_version: 'V3' });
+}
+queue.push(args);
+}
+}
+
+function postMessageEventHandler(event) {
+var msgIsString = typeof event.data === 'string';
+var json = {};
+
+try {
+if (msgIsString) {
+json = JSON.parse(event.data);
+} else {
+json = event.data;
+}
+} catch (ignore) {}
+
+var payload = json.__tcfapiCall;
+
+if (payload) {
+window.__tcfapi(
+payload.command,
+payload.version,
+function(retValue, success) {
+var returnMsg = {
+  __tcfapiReturn: {
+    returnValue: retValue,
+    success: success,
+    callId: payload.callId
+  }
+};
+if (msgIsString) {
+  returnMsg = JSON.stringify(returnMsg);
+}
+if (event && event.source && event.source.postMessage) {
+  event.source.postMessage(returnMsg, '*');
+}
+},
+payload.parameter
+);
+}
+}
+
+while (win) {
+try {
+if (win.frames[TCF_LOCATOR_NAME]) {
+cmpFrame = win;
+break;
+}
+} catch (ignore) {}
+
+if (win === window.top) {
+break;
+}
+win = win.parent;
+}
+if (!cmpFrame) {
+addFrame();
+win.__tcfapi = tcfAPIHandler;
+win.addEventListener('message', postMessageEventHandler, false);
+}
+}
+
+makeStub();
+
+function makeGppStub() {
+const CMP_ID = 10;
+const SUPPORTED_APIS = [
+'2:tcfeuv2',
+'6:uspv1',
+'7:usnatv1',
+'8:usca',
+'9:usvav1',
+'10:uscov1',
+'11:usutv1',
+'12:usctv1'
+];
+
+window.__gpp_addFrame = function (n) {
+if (!window.frames[n]) {
+if (document.body) {
+var i = document.createElement('iframe');
+i.style.cssText = 'display:none';
+i.name = n;
+document.body.appendChild(i);
+} else {
+window.setTimeout(window.__gpp_addFrame, 10, n);
+}
+}
+};
+window.__gpp_stub = function () {
+var b = arguments;
+__gpp.queue = __gpp.queue || [];
+__gpp.events = __gpp.events || [];
+
+if (!b.length || (b.length == 1 && b[0] == 'queue')) {
+return __gpp.queue;
+}
+
+if (b.length == 1 && b[0] == 'events') {
+return __gpp.events;
+}
+
+var cmd = b[0];
+var clb = b.length > 1 ? b[1] : null;
+var par = b.length > 2 ? b[2] : null;
+if (cmd === 'ping') {
+clb(
+{
+gppVersion: '1.1',
+cmpStatus: 'stub',
+cmpDisplayStatus: 'hidden',
+signalStatus: 'not ready',
+supportedAPIs: SUPPORTED_APIS,
+cmpId: CMP_ID,
+sectionList: [],
+applicableSections: [-1],
+gppString: '',
+parsedSections: {},
+},
+true
+);
+} else if (cmd === 'addEventListener') {
+if (!('lastId' in __gpp)) {
+__gpp.lastId = 0;
+}
+__gpp.lastId++;
+var lnr = __gpp.lastId;
+__gpp.events.push({
+id: lnr,
+callback: clb,
+parameter: par,
+});
+clb(
+{
+eventName: 'listenerRegistered',
+listenerId: lnr,
+data: true,
+pingData: {
+  gppVersion: '1.1',
+  cmpStatus: 'stub',
+  cmpDisplayStatus: 'hidden',
+  signalStatus: 'not ready',
+  supportedAPIs: SUPPORTED_APIS,
+  cmpId: CMP_ID,
+  sectionList: [],
+  applicableSections: [-1],
+  gppString: '',
+  parsedSections: {},
+},
+},
+true
+);
+} else if (cmd === 'removeEventListener') {
+var success = false;
+for (var i = 0; i < __gpp.events.length; i++) {
+if (__gpp.events[i].id == par) {
+__gpp.events.splice(i, 1);
+success = true;
+break;
+}
+}
+clb(
+{
+eventName: 'listenerRemoved',
+listenerId: par,
+data: success,
+pingData: {
+  gppVersion: '1.1',
+  cmpStatus: 'stub',
+  cmpDisplayStatus: 'hidden',
+  signalStatus: 'not ready',
+  supportedAPIs: SUPPORTED_APIS,
+  cmpId: CMP_ID,
+  sectionList: [],
+  applicableSections: [-1],
+  gppString: '',
+  parsedSections: {},
+},
+},
+true
+);
+} else if (cmd === 'hasSection') {
+clb(false, true);
+} else if (cmd === 'getSection' || cmd === 'getField') {
+clb(null, true);
+} else {
+__gpp.queue.push([].slice.apply(b));
+}
+};
+window.__gpp_msghandler = function (event) {
+var msgIsString = typeof event.data === 'string';
+try {
+var json = msgIsString ? JSON.parse(event.data) : event.data;
+} catch (e) {
+var json = null;
+}
+if (typeof json === 'object' && json !== null && '__gppCall' in json) {
+var i = json.__gppCall;
+window.__gpp(
+i.command,
+function(retValue, success) {
+var returnMsg = {
+  __gppReturn: {
+    returnValue: retValue,
+    success: success,
+    callId: i.callId,
+  },
+};
+event.source.postMessage(msgIsString ? JSON.stringify(returnMsg) : returnMsg, '*');
+},
+'parameter' in i ? i.parameter : null,
+'version' in i ? i.version : '1.1'
+);
+}
+};
+if (!('__gpp' in window) || typeof window.__gpp !== 'function') {
+window.__gpp = window.__gpp_stub;
+window.addEventListener('message', window.__gpp_msghandler, false);
+window.__gpp_addFrame('__gppLocator');
+}
+}
+
+makeGppStub();
+
+var uspStubFunction = function() {
+var arg = arguments;
+if (typeof window.__uspapi !== uspStubFunction) {
+setTimeout(function() {
+if (typeof window.__uspapi !== 'undefined') {
+window.__uspapi.apply(window.__uspapi, arg);
+}
+}, 500);
+}
+};
+
+var checkIfUspIsReady = function() {
+uspTries++;
+if (window.__uspapi === uspStubFunction && uspTries < uspTriesLimit) {
+console.warn('USP is not accessible');
+} else {
+clearInterval(uspInterval);
+}
+};
+
+if (typeof window.__uspapi === 'undefined') {
+window.__uspapi = uspStubFunction;
+var uspInterval = setInterval(checkIfUspIsReady, 6000);
+}
+})();
+</script>
+<script async type="text/javascript" src="https://cmp.inmobi.com/choice/Uznnx7uFLxujG/www.thelocal.de/choice.js?tag_version=V3" fetchpriority="high"></script>
+<!-- End InMobi Choice. Consent Manager Tag v3.0 -->
+<script async src="https://functions.adnami.io/api/macro/adsm.macro.thelocal.de.js"></script>
+    <script>
+        !(function(n){function t(e){n.addEventListener(e,B)}function o(e){n.removeEventListener(e,B)}function u(e,n,t){L?C(e,n):(t||u.lazy&&void 0===t?q:S).push(e,n)}function c(e){k.head.appendChild(e)}function i(e,n){z.call(e.attributes)[y](n)}function r(e,n,t,o){return o=(n?k.getElementById(n):o)||k.createElement(e),n&&(o.id=n),t&&(o.onload=t),o}function s(e,n,t){(t=e.src)&&((n=r(m)).rel="preload",n.as=h,n.href=t,(t=e[g](w))&&n[b](w,t),(t=e[g](x))&&n[b](x,t),c(n))}function a(e,n){return z.call((n||k).querySelectorAll(e))}function f(e,n){e.parentNode.replaceChild(n,e)}function l(t,e){a("source,img",t)[y](l),i(t,function(e,n){(n=/^data-(.+)/.exec(e.name))&&t[b](n[1],e.value)}),"string"==typeof e&&e&&(t.className+=" "+e),p in t&&t[p]()}function e(e,n,t){u(function(t){(t=a(e||N))[y](s),(function o(e,n){(e=t[E]())&&((n=r(e.nodeName)).text=e.text,i(e,function(e){"type"!=e.name&&n[b](e.name,e.value)}),n.src&&!n[g]("async")?(n.onload=n.onerror=o,f(e,n)):(f(e,n),o()))})()},n,t)}var d="Defer",m="link",h="script",p="load",v="pageshow",y="forEach",g="getAttribute",b="setAttribute",E="shift",w="crossorigin",x="integrity",A=["mousemove","keydown","touchstart","wheel"],I="on"+v in n?v:p,N=h+"[type=deferjs]",j=n.IntersectionObserver,k=n.document||n,C=n.setTimeout,L=/p/.test(k.readyState),S=[],q=[],z=S.slice,B=function(e,n){for(n=I==e.type?(o(I),L=u,A[y](t),S):(A[y](o),q);n[0];)C(n[E](),n[E]())};e(),u.all=e,u.dom=function(e,n,i,c,r){u(function(t){function o(e){c&&!1===c(e)||l(e,i)}t=!!j&&new j(function(e){e[y](function(e,n){e.isIntersecting&&(t.unobserve(n=e.target),o(n))})},r),a(e||"[data-src]")[y](function(e){e[d]!=u&&(e[d]=u,t?t.observe(e):o(e))})},n,!1)},u.css=function(n,t,e,o,i){u(function(e){(e=r(m,t,o)).rel="stylesheet",e.href=n,c(e)},e,i)},u.js=function(n,t,e,o,i){u(function(e){(e=r(h,t,o)).src=n,c(e)},e,i)},u.reveal=l,n[d]=u,L||t(I)})(this);
+    </script>
+    <link rel="dns-prefetch" href="//cmp.inmobi.com">
+    <link rel="dns-prefetch" href="//experience.piano.io">
+    <link rel="preconnect" href="https://cmp.inmobi.com" crossorigin>
+    <link rel="preconnect" href="https://experience.piano.io" crossorigin>
+        <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+            <link rel="dns-prefetch" href="//assets.thelocal.com">
+    <link rel="preconnect" href="https://assets.thelocal.com" crossorigin>
+    
+            <style>
+        .article-card__media {
+            width: 100%;
+            height: auto;
+            overflow: hidden;
+            aspect-ratio: var(--article-card-media-ratio, 300 / 190);
+        }
+
+        .article-card--hero .article-card__media {
+            max-height: 390px;
+        }
+
+        .article-card--regular .article-card__media,
+        .article-card--center .article-card__media {
+            max-height: 190px;
+        }
+
+        @media (max-width: 576px) {
+            .hp-new__container .hp-new__article {
+                min-width: 0;
+            }
+
+            .hp-new__container .hp-new__article--mobileRight .article-card,
+            .hp-new__container .hp-new__article--mobileRight .article-card__content {
+                min-width: 0;
+            }
+
+            .article-card--hero .article-card__media {
+                max-height: 230px;
+            }
+        }
+    </style>
+    
+        <link
+        rel="preload"
+        as="image"
+        href="https://assets.thelocal.com/cdn-cgi/rs:fit:1200/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp"
+                imagesrcset="https://assets.thelocal.com/cdn-cgi/rs:fit:480/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp 480w, https://assets.thelocal.com/cdn-cgi/rs:fit:800/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp 800w, https://assets.thelocal.com/cdn-cgi/rs:fit:960/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp 960w, https://assets.thelocal.com/cdn-cgi/rs:fit:1024/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp 1024w, https://assets.thelocal.com/cdn-cgi/rs:fit:1200/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp 1200w"
+                imagesizes="(max-width: 576px) 92vw, (max-width: 1200px) 80vw, 850px"
+        fetchpriority="high"
+    >
+    
+    
+    
+        <script type="tl-js">
+            document.cookie = "__adblocker=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+            var setNptTechAdblockerCookie = function(adblocker) {
+                var d = new Date();
+                d.setTime(d.getTime() + 60 * 5 * 1000);
+                document.cookie = "__adblocker=" + (adblocker ? "true" : "false") + "; expires=" + d.toUTCString() + "; path=/";
+            };
+            var script = document.createElement("script");
+            script.setAttribute("async", true);
+            script.setAttribute("src", "//www.npttech.com/advertising.js");
+            script.setAttribute("onerror", "setNptTechAdblockerCookie(true);");
+            document.getElementsByTagName("head")[0].appendChild(script);
+        </script>
+        
+    <meta name="csrf-token" content="jLLVpbSLRmCTJceRn3zQM4jwQbdJLoI9SX5RbLGB">
+    <meta charset="utf-8">
+    <meta name="referrer" content="origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name='robots' content='max-image-preview:large'/>
+    <meta name="robots" content="max-snippet:-1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-itunes-app" content="app-id=1078564301">
+    <meta name="p:domain_verify" content="8948a77d334a5a512e1a94f7df2371e4"/>
+    <meta property="fb:pages" content="214435206012" />
+    <meta property="fb:app_id" content="236757570081124" />
+    <link rel="profile" href="https://gmpg.org/xfn/11">
+    <link rel="icon" href="/images/favicons/de.ico" type="image/x-icon"/>
+    <link rel="shortcut icon" href="/images/favicons/de.ico"/>
+    <link rel="apple-touch-icon" sizes="120x120" href="/images/de/image/apple-touch-icon/120.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/images/de/image/apple-touch-icon/152.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="/images/de/image/apple-touch-icon/167.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/de/image/apple-touch-icon/180.png">
+    <meta name="theme-color" content="#EF6C00"/>
+
+ 
+    <title>EXPLAINED: How much does it cost to study in Germany in 2026?</title>
+    <meta property="news_keywords" content="studying-in-germany"/>
+    <meta property="article:published_time" content="2026-04-24T18:22:32+02:00" />
+    <meta property="article:modified_time" content="2026-05-06T19:04:45+02:00"/>
+    <meta name="cXenseParse:articleid" content="264747"/>
+            <meta property="cXenseParse:image" content="https://assets.thelocal.com/cdn-cgi/rs:fill:1200:675/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp"/>
+        <meta property="cXenseParse:url" content="https://www.thelocal.de/20260424/explained-how-much-does-it-cost-to-study-in-germany-in-2026"/>
+    <meta property="og:article:author" content="Lana O&#039;Sullivan"/>
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="article"/>
+    <meta property="og:url" content="https://www.thelocal.de/20260424/explained-how-much-does-it-cost-to-study-in-germany-in-2026"/>
+    <meta property="og:title" content="EXPLAINED: How much does it cost to study in Germany in 2026?"/>
+    <meta property="og:description" content="While Germany is famous for its &#039;tuition-free&#039; universities, international students often find that the costs add up. Here’s the breakdown of what you’ll need to budget before you start your university course in Germany."/>
+            <meta property="og:image" content="https://assets.thelocal.com/cdn-cgi/rs:fill:1200:675/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/watermarks-logo-maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp"/>
+        <meta property="og:image:type" content="image/webp">
+        <meta property="og:site_name" content="The Local Germany" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@thelocalgermany" />
+    <meta name="twitter:title" content="EXPLAINED: How much does it cost to study in Germany in 2026?" />
+    <meta name="twitter:description" content="While Germany is famous for its &#039;tuition-free&#039; universities, international students often find that the costs add up. Here’s the breakdown of what you’ll need to budget before you start your university course in Germany." />
+            <meta name="twitter:image" content="https://assets.thelocal.com/cdn-cgi/rs:fill:1200:675/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/watermarks-logo-maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp" />
+        <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Lana O&#039;Sullivan">
+    <meta name="description" content="While Germany is famous for its &#039;tuition-free&#039; universities, international students often find that the costs add up. Here’s the breakdown of what you’ll need to budget before you start your university course in Germany." />
+        <link rel="canonical" href="https://www.thelocal.de/20260424/explained-how-much-does-it-cost-to-study-in-germany-in-2026" />
+                <meta name="googlebot" content="index">
+                    <meta property="article:content_tier" content="locked" />
+                <link rel="alternate" type="application/rss+xml" href="https://feeds.thelocal.com/rss/de/premium">
+    
+    
+    
+    <!-- Styles -->
+        <link href="/css/app.css?id=1639b747b6ba51d19ba55186c1759613" rel="stylesheet">
+    <noscript><link rel="stylesheet" href="/css/app.css?id=1639b747b6ba51d19ba55186c1759613"></noscript>
+        <script>
+        // All web analytics events enter GTM through this application-owned bridge.
+        window.__TL_ANALYTICS__ = window.__TL_ANALYTICS__ || {
+            push: function (event) {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push(event);
+            },
+        };
+    </script>
+            <script>
+            window.__TL_ANALYTICS__.push({
+                'event': 'Pageview',
+                'pagePath': 'https://www.thelocal.de/20260424/explained-how-much-does-it-cost-to-study-in-germany-in-2026',
+                'pageTitle': 'EXPLAINED: How much does it cost to study in Germany in 2026?',
+                'pageId': '859486',
+                'pageTags': 'premiumarticle, studying-in-germany',
+                'visitorType': 'free',
+                'UID': '',
+            });
+            
+            if(document.referrer !== '') {
+                let prevUrl = new URL(document.referrer);
+                if(prevUrl.pathname === '/') {
+                    window.__TL_ANALYTICS__.push({ ecommerce: null });
+                    window.__TL_ANALYTICS__.push({
+                        event: 'select_promotion',
+                        ecommerce: {
+                            promotion_name: 'Homepage',
+                            items: [
+                                {
+                                    item_id: '859486',
+                                    item_name: 'EXPLAINED: How much does it cost to study in Germany in 2026?',
+                                    item_category: 'Studying in Germany'
+                                }
+                            ]
+                        }
+                    });
+                }
+            }
+            </script>
+        <script>
+            (function(w,d,s,l,i){
+                var loadTagManager = function() {
+                    if (w.__TLGtmLoading) {
+                        return;
+                    }
+                    w.__TLGtmLoading = true;
+
+                    if (w.__TLPerfMarks && typeof w.__TLPerfMarks.mark === 'function') {
+                        w.__TLPerfMarks.mark('tl:thirdparty:gtm:start');
+                    }
+                    w[l]=w[l]||[];
+                    w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+                    var f=d.getElementsByTagName(s)[0];
+                    var j=d.createElement(s);
+                    var dl=l!='dataLayer' ? '&l='+l : '';
+                    j.async=true;
+                    j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+                    f.parentNode.insertBefore(j,f);
+
+                    if (w.__TLPerfMarks && typeof w.__TLPerfMarks.measure === 'function') {
+                        w.__TLPerfMarks.mark('tl:thirdparty:gtm:end');
+                        w.__TLPerfMarks.measure('tl:thirdparty:gtm', 'tl:thirdparty:gtm:start', 'tl:thirdparty:gtm:end');
+                    }
+                };
+
+                var installCmpDuplicateGuard = function() {
+                    // The application owns InMobi; GTM must not bootstrap another CMP.
+                    if (w.__TLCmpDuplicateGuardInstalled || !w.Node || !w.Node.prototype) {
+                        return;
+                    }
+
+                    var originalAppendChild = w.Node.prototype.appendChild;
+                    var originalInsertBefore = w.Node.prototype.insertBefore;
+                    var isDuplicateCmpNode = function(node) {
+                        if (w.__TLWebCmpOwner !== 'application' || !node) {
+                            return false;
+                        }
+
+                        if (
+                            node.tagName === 'SCRIPT'
+                            && typeof node.src === 'string'
+                            && node.src.indexOf('https://cmp.inmobi.com/choice/') === 0
+                        ) {
+                            return true;
+                        }
+
+                        return node.tagName === 'IFRAME'
+                            && node.name === '__tcfapiLocator'
+                            && d.querySelector('iframe[name=__tcfapiLocator]') !== null;
+                    };
+
+                    w.Node.prototype.appendChild = function(node) {
+                        if (isDuplicateCmpNode(node)) {
+                            w.__TLCmpDuplicateBlocks = (w.__TLCmpDuplicateBlocks || 0) + 1;
+                            return node;
+                        }
+
+                        return originalAppendChild.call(this, node);
+                    };
+
+                    w.Node.prototype.insertBefore = function(node, referenceNode) {
+                        if (isDuplicateCmpNode(node)) {
+                            w.__TLCmpDuplicateBlocks = (w.__TLCmpDuplicateBlocks || 0) + 1;
+                            return node;
+                        }
+
+                        return originalInsertBefore.call(this, node, referenceNode);
+                    };
+
+                    w.__TLCmpDuplicateGuardInstalled = true;
+                };
+
+                var protectCmpApi = function() {
+                    if (w.__TLCmpApiProtected || typeof w.__tcfapi !== 'function') {
+                        return;
+                    }
+
+                    var canonicalTcfApi = w.__tcfapi;
+                    Object.defineProperty(w, '__tcfapi', {
+                        configurable: true,
+                        get: function() {
+                            return canonicalTcfApi;
+                        },
+                        set: function() {
+                            w.__TLCmpDuplicateBlocks = (w.__TLCmpDuplicateBlocks || 0) + 1;
+                        }
+                    });
+                    w.__TLCmpApiProtected = true;
+                };
+
+                installCmpDuplicateGuard();
+
+                var waitForCmpConsentState = function() {
+                    var consentStateSettled = false;
+                    var consentStateTimeout = null;
+                    var settleConsentState = function() {
+                        if (consentStateSettled) {
+                            return;
+                        }
+
+                        consentStateSettled = true;
+                        if (consentStateTimeout) {
+                            w.clearTimeout(consentStateTimeout);
+                        }
+
+                        // Let the CMP complete its current callback and publish its consent update.
+                        w.setTimeout(loadTagManager, 0);
+                    };
+
+                    consentStateTimeout = w.setTimeout(settleConsentState, 500);
+
+                    try {
+                        w.__tcfapi('addEventListener', 2, function(tcData, success) {
+                            if (success === false || !tcData) {
+                                return;
+                            }
+
+                            if (['tcloaded', 'cmpuishown', 'useractioncomplete'].indexOf(tcData.eventStatus) !== -1) {
+                                settleConsentState();
+                            }
+                        });
+                    } catch (error) {
+                        settleConsentState();
+                    }
+                };
+
+                var cmpWaitStartedAt = Date.now();
+                var waitForCmpBootstrap = function() {
+                    if (Date.now() - cmpWaitStartedAt >= 10000) {
+                        loadTagManager();
+                        return;
+                    }
+
+                    if (typeof w.__tcfapi !== 'function') {
+                        w.setTimeout(waitForCmpBootstrap, 25);
+                        return;
+                    }
+
+                    var pingCompleted = false;
+                    var retry = function() {
+                        if (pingCompleted) {
+                            return;
+                        }
+
+                        pingCompleted = true;
+                        w.setTimeout(waitForCmpBootstrap, 25);
+                    };
+
+                    try {
+                        w.__tcfapi('ping', 2, function(pingData, success) {
+                            if (pingCompleted) {
+                                return;
+                            }
+
+                            pingCompleted = true;
+                            if (success !== false && pingData && pingData.cmpLoaded === true) {
+                                protectCmpApi();
+                                waitForCmpConsentState();
+                                return;
+                            }
+
+                            w.setTimeout(waitForCmpBootstrap, 25);
+                        });
+                        w.setTimeout(retry, 100);
+                    } catch (error) {
+                        retry();
+                    }
+                };
+
+                waitForCmpBootstrap();
+            })(window,document,'script','dataLayer','GTM-NMLDXPL');
+        </script>
+    <script>
+        try {
+            // Piano can leave __utp behind after a logout, so this optimistic member styling
+            // must not treat a leftover token as a session while a logout is still pending.
+            const loggedOutAt = Math.max(
+                Number(sessionStorage.getItem('tl-force-piano-logout-at') || 0),
+                Number(localStorage.getItem('tl-force-piano-logout-at') || 0)
+            );
+            const hasPendingLogout = loggedOutAt > 0 && (Date.now() - loggedOutAt) < 300000;
+
+            // Only the Piano access token proves a session. piano-uid is a cached identifier from
+            // an earlier experience execution: it survives clearing cookies and logging out, so
+            // trusting it hid the login button and showed member links to signed-out visitors.
+            const hasPianoAccessToken = document.cookie.includes('__utp=');
+
+            if (!hasPianoAccessToken) {
+                // The token is gone, so the cached uid is stale. Drop it before anything else
+                // treats it as an identity, such as the account subscription banner lookup.
+                localStorage.removeItem('piano-uid');
+                localStorage.removeItem('piano_uid');
+            }
+
+            if (hasPianoAccessToken && !hasPendingLogout) {
+                document.documentElement.classList.add('has-piano-session');
+            }
+        } catch (error) {
+            // Storage can be unavailable in private browsing mode.
+        }
+    </script>
+        <script type="application/javascript" async defer src="https://experience.piano.io/xbuilder/experience/load?aid=uhErnB6Jpu"></script><script type="application/javascript" async defer src="https://cdn.cxense.com/cx.cce.js" data-vendor="iab:412"></script><script type='application/javascript' data-vendor="iab:412">var cX = window.cX = window.cX || {}; cX.callQueue = cX.callQueue || []; cX.options = cX.options || { compat: { c1x: { wait: 3000 } } };cX.CCE = cX.CCE || {}; cX.CCE.callQueue = cX.CCE.callQueue || [];cX.callQueue.push(['setSiteId', '1127341995055146400']);</script>
+
+    <script>
+        (function () {
+            window.tp = window.tp || [];
+            const tp = window.tp;
+            const diagnosticsEnabled = false;
+
+            function recordPianoDiagnostic(name) {
+                if (!diagnosticsEnabled) {
+                    return;
+                }
+
+                const diagnostics = window.__TL_PIANO_DIAGNOSTICS__ = window.__TL_PIANO_DIAGNOSTICS__ || {
+                    pianoScriptLoads: 0,
+                    experienceInitializations: 0,
+                    pianoSyncRequests: 0,
+                    pianoSyncSuccesses: 0,
+                    pianoSyncFailures: 0,
+                    documentNavigations: 0,
+                    dataLayerEvents: {},
+                };
+
+                if (name.startsWith('dataLayer:')) {
+                    const eventName = name.slice('dataLayer:'.length);
+                    diagnostics.dataLayerEvents[eventName] = (diagnostics.dataLayerEvents[eventName] || 0) + 1;
+                    return;
+                }
+
+                diagnostics[name] = (diagnostics[name] || 0) + 1;
+            }
+
+            window.__TL_RECORD_PIANO_DIAGNOSTIC__ = recordPianoDiagnostic;
+
+            document.querySelectorAll('script[src*="experience.piano.io"]').forEach((script) => {
+                script.addEventListener('load', () => recordPianoDiagnostic('pianoScriptLoads'), { once: true });
+            });
+
+            function createPianoAnalyticsBridge() {
+                const emittedEventKeys = new Set();
+
+                function claim(eventName, identifier) {
+                    const eventKey = [eventName, identifier || window.location.pathname].join(':');
+                    if (emittedEventKeys.has(eventKey)) {
+                        return '';
+                    }
+
+                    emittedEventKeys.add(eventKey);
+
+                    return eventKey;
+                }
+
+                function track(eventName, parameters, identifier) {
+                    const eventKey = claim(eventName, identifier);
+                    if (!eventKey) {
+                        return false;
+                    }
+
+                    window.__TL_ANALYTICS__.push({
+                        event: eventName,
+                        edition: window.__EDITION__ || document.documentElement.dataset.edition || 'unknown',
+                        piano_event_key: eventKey,
+                        ...(parameters || {}),
+                    });
+                    recordPianoDiagnostic(`dataLayer:${eventName}`);
+
+                    return true;
+                }
+
+                return { claim, track };
+            }
+
+            // This bridge is created before Composer executes so every Piano event reaches GTM
+            // through one path. Composer's direct GA4 integration must remain disabled.
+            window.__TL_PIANO_ANALYTICS__ = window.__TL_PIANO_ANALYTICS__ || createPianoAnalyticsBridge();
+
+            const pianoSyncUrl = "https:\/\/www.thelocal.de\/piano-sync";
+            const pianoSyncStorageKey = 'tl-piano-sync-token';
+            let pianoLoginInProgress = false;
+
+            function getPianoAccessToken() {
+                const match = document.cookie.match(/(?:^|;\s*)__utp=([^;]+)/);
+
+                return match ? decodeURIComponent(match[1]) : '';
+            }
+
+            // The Vue layout recovers a missing Laravel session from the same token and reloads
+            // when it succeeds. Claim the token here so a login reload cannot be followed by a
+            // second recovery reload on the page it just loaded.
+            function markPianoSessionSynced(accessToken) {
+                if (!accessToken) {
+                    return;
+                }
+
+                try {
+                    window.sessionStorage.setItem(pianoSyncStorageKey, accessToken);
+                } catch (error) {
+                    // Storage can be unavailable in private browsing mode.
+                }
+            }
+
+            function createPianoWebSession(url, payload) {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+
+                return fetch(url, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken || '',
+                    },
+                    body: JSON.stringify(payload),
+                }).then((response) => response.json());
+            }
+
+            function shouldReloadAfterPianoLogin(loginEvent) {
+                const source = loginEvent && typeof loginEvent.source === 'string'
+                    ? loginEvent.source.toUpperCase()
+                    : '';
+
+                return source !== 'OFFER';
+            }
+
+            // This runs before Composer can display an offer. It must not wait for an async Vue
+            // chunk, otherwise a paywall login can finish without creating the Laravel session.
+            window.__TL_COMPLETE_PIANO_LOGIN__ = function (loginEvent, retrying = false) {
+                if (pianoLoginInProgress) {
+                    return;
+                }
+
+                pianoLoginInProgress = true;
+
+                const eventData = loginEvent && typeof loginEvent === 'object' ? loginEvent : {};
+                const accessToken = eventData.token || getPianoAccessToken();
+
+                const sessionRequest = accessToken
+                    ? createPianoWebSession(pianoSyncUrl, { token: accessToken })
+                    : null;
+
+                if (!sessionRequest) {
+                    if (!retrying) {
+                        // Composer can set __utp immediately after this callback. Retry once on
+                        // the next event-loop turn before treating the login event as incomplete.
+                        window.setTimeout(() => {
+                            pianoLoginInProgress = false;
+                            window.__TL_COMPLETE_PIANO_LOGIN__({
+                                ...eventData,
+                                token: getPianoAccessToken(),
+                            }, true);
+                        }, 0);
+                        return;
+                    }
+
+                    pianoLoginInProgress = false;
+                    return;
+                }
+
+                window.__TL_PIANO_ANALYTICS__.track('login', {}, 'login');
+                recordPianoDiagnostic('pianoSyncRequests');
+
+                sessionRequest
+                    .then((response) => {
+                        if (response && (response.message === 'Piano sync success' || response.message === 'User logged in successfully')) {
+                            recordPianoDiagnostic('pianoSyncSuccesses');
+                            markPianoSessionSynced(accessToken || getPianoAccessToken());
+
+                            // Authentication inside an offer must return control to Piano so the
+                            // checkout can advance from registration to payment. Direct Piano ID
+                            // login still needs a reload to apply the new PHP session to this page.
+                            if (!shouldReloadAfterPianoLogin(eventData)) {
+                                pianoLoginInProgress = false;
+                                return;
+                            }
+
+                            recordPianoDiagnostic('documentNavigations');
+                            window.location.reload();
+                            return;
+                        }
+
+                        pianoLoginInProgress = false;
+                        recordPianoDiagnostic('pianoSyncFailures');
+                    })
+                    .catch(() => {
+                        pianoLoginInProgress = false;
+                        recordPianoDiagnostic('pianoSyncFailures');
+                    });
+            };
+
+            tp.push([
+                'addHandler',
+                'loginSuccess',
+                function (event) {
+                    window.__TL_COMPLETE_PIANO_LOGIN__(event);
+                },
+            ]);
+
+            // Offers can render during the first experience execution, before Vue mounts.
+            // Register this handler before calling tp.experience.init() so that event is not lost.
+            tp.push([
+                'addHandler',
+                'showOffer',
+                function (event) {
+                    const offerId = event && event.offerId ? event.offerId : '';
+                    window.__TL_PIANO_ANALYTICS__.track('piano_offer_view', {
+                        piano_offer_id: offerId,
+                    }, offerId || 'offer');
+                },
+            ]);
+
+            // The first experience execution also happens before the Vue chunk registers its own
+            // callbacks, so the resolved uid was lost on a cold load. Persist it here and let the
+            // layout react through the window event; the layout still owns account rendering.
+            tp.push([
+                'addHandler',
+                'experienceExecute',
+                function (event) {
+                    const uid = event && event.user ? event.user.uid : '';
+                    if (uid && uid !== 'anon') {
+                        try {
+                            window.localStorage.setItem('piano-uid', uid);
+                        } catch (error) {
+                            // Storage can be unavailable in private browsing mode.
+                        }
+                    }
+
+                    window.__TL_PIANO_EXPERIENCE_EXECUTED__ = true;
+                    window.dispatchEvent(new CustomEvent('tl:piano-experience-execute', { detail: event }));
+                },
+            ]);
+
+            function hasPendingForcedPianoLogout() {
+                const key = 'tl-force-piano-logout-at';
+                const maxAgeMs = 5 * 60 * 1000;
+                const readTimestamp = (storage, storageKey) => {
+                    try {
+                        if (!storage || typeof storage.getItem !== 'function') {
+                            return 0;
+                        }
+
+                        return Number(storage.getItem(storageKey || key) || 0);
+                    } catch (error) {
+                        return 0;
+                    }
+                };
+
+                const lastMarkedAt = Math.max(
+                    readTimestamp(window.sessionStorage),
+                    readTimestamp(window.localStorage)
+                );
+
+                if (lastMarkedAt <= 0 || Date.now() - lastMarkedAt >= maxAgeMs) {
+                    return false;
+                }
+
+                // The logout attempt needs an initialized Piano, so deferring the experience for
+                // every load until the attempt succeeds could suppress Piano entirely. Defer once.
+                return Math.max(
+                    readTimestamp(window.sessionStorage, 'tl-force-piano-logout-ran'),
+                    readTimestamp(window.localStorage, 'tl-force-piano-logout-ran')
+                ) <= 0;
+            }
+
+            tp.push([
+                'init',
+                function () {
+                    if (window.__TL_PIANO_EXPERIENCE_STARTED__) {
+                        return;
+                    }
+
+                    if (hasPendingForcedPianoLogout()) {
+                        window.__TL_PIANO_EXPERIENCE_DEFERRED__ = true;
+                        return;
+                    }
+
+                    try {
+                        if (tp && tp.experience && typeof tp.experience.init === 'function') {
+                            window.__TL_PIANO_EXPERIENCE_STARTED__ = true;
+                            recordPianoDiagnostic('experienceInitializations');
+                            tp.experience.init();
+                        }
+                    } catch (error) {
+                        window.__TL_PIANO_EXPERIENCE_STARTED__ = false;
+                    }
+                },
+            ]);
+        })();
+    </script>
+            <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.thelocal.de/20260424/explained-how-much-does-it-cost-to-study-in-germany-in-2026"},"headline":"EXPLAINED: How much does it cost to study in Germany in 2026?","datePublished":"2026-04-24T18:22:32+02:00","dateModified":"2026-05-06T19:04:45+02:00","description":"While Germany is famous for its 'tuition-free' universities, international students often find that the costs add up. Here’s the breakdown of what you’ll need to budget before you start your university course in Germany.","keywords":"Germany news, studying-in-germany","isAccessibleForFree":false,"author":{"@type":"Person","name":"Lana O'Sullivan","email":"lana.osullivan@thelocal.com","url":"https://www.thelocal.de/author/lana-osullivan"},"isPartOf":{"@type":["CreativeWork","Product"],"name":"The Local Germany","productID":"thelocal.de:member"},"publisher":{"@type":"NewsMediaOrganization","name":"The Local Germany","keywords":"Germany's news in English","logo":{"@type":"ImageObject","url":"https://www.thelocal.de/images/the-local-network-logo-300x60.png","width":300,"height":60}},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paywall"},"image":["https://assets.thelocal.com/cdn-cgi/rs:fill:1200:675/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp","https://assets.thelocal.com/cdn-cgi/rs:fill:1200:900/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp","https://assets.thelocal.com/cdn-cgi/rs:fill:1200:1200/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp"]}</script>
+        <script async type="tl-js" subscriptions-control="manual" src="https://news.google.com/swg/js/v1/swg.js"></script>
+            
+    
+            <script type='application/javascript'>
+    window.googletag = window.googletag || { cmd: [] };
+    googletag.cmd.push(function () {
+        googletag.pubads().setCentering(true);
+        googletag.pubads().setTargeting('pageType', "article");
+        googletag.pubads().setTargeting('pageTitle', "EXPLAINED: How much does it cost to study in Germany in 2026?");
+        googletag.pubads().setTargeting('pageCategory', "Studying in Germany");
+        googletag.pubads().setTargeting('pageAttributes', "studying-in-germany");
+        googletag.pubads().setTargeting('premium_user', "false");
+        googletag.pubads().setTargeting('paywall', "true");
+    });
+
+    function loadAds() {
+        window.relevantDigital = window.relevantDigital || {};
+        relevantDigital.cmd = relevantDigital.cmd || [];
+        relevantDigital.cmd.push(function () {
+            relevantDigital.loadPrebid({"configId":"69c291b2c02cfb765f16b485","manageAdserver":true,"collapseEmptyDivs":true,"collapseBeforeAdFetch":false,"allowedDivIds":null,"noGpt":true,"noSlotReload":true});
+        });
+    }
+</script><script type='application/javascript'>
+    window.googletag = window.googletag || { cmd: [] };
+    googletag.cmd.push(function () {
+        googletag.pubads().addEventListener('slotRenderEnded', function (event) {
+            var slotElement = document.getElementById(event.slot.getSlotElementId());
+            var container = slotElement && slotElement.closest ? slotElement.closest('[data-tl-ad-collapsible]') : null;
+            if (!container) {
+                return;
+            }
+
+            if (event.isEmpty) {
+                container.setAttribute('data-tl-ad-state', 'empty');
+                return;
+            }
+
+            container.setAttribute('data-tl-ad-state', 'filled');
+            container.style.removeProperty('display');
+
+            var creativeHeight = Array.isArray(event.size) ? Number(event.size[1]) : 0;
+            if (creativeHeight <= 1) {
+                return;
+            }
+
+            container.style.minHeight = '0px';
+            container.style.height = 'auto';
+            container.style.paddingTop = '12px';
+            container.style.paddingBottom = '12px';
+            slotElement.style.minHeight = creativeHeight + 'px';
+        });
+    });
+</script>
+        <script type='application/javascript' async='async' src='https://securepubads.g.doubleclick.net/tag/js/gpt.js'></script><script type='application/javascript' async='async' src='https://proad-cdn.relevant-digital.com/static/tags/69c2893cac4389ed3e5caea0.js'></script>
+        <script type="tl-js">
+    (function () {
+        var endpoint = "https://www.thelocal.de/beehiiv/article-embed-subscribe";
+        var messageTimeout;
+
+        function messageFromHtml(html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var message = doc.querySelector('.tl-embed-message__text');
+
+            return message ? message.textContent.trim() : '';
+        }
+
+        function setMessage(form, type, message) {
+            var container = form.closest('.tl-newsletter-form');
+            var target = container ? container.querySelector('[data-beehiiv-signup-message]') : null;
+
+            if (! target) {
+                if (typeof window.TheLocalNotify === 'function') {
+                    window.TheLocalNotify(type, message);
+                }
+
+                return;
+            }
+
+            target.textContent = message;
+            target.className = 'tl-newsletter-form__message tl-newsletter-form__message--' + type;
+            target.hidden = false;
+
+            return { container: container, target: target };
+        }
+
+        function showSuccessMessage(form, message) {
+            var messageElements = setMessage(form, 'success', message);
+            if (! messageElements) {
+                return;
+            }
+
+            window.clearTimeout(messageTimeout);
+
+            if (! form.querySelector('.tl-newsletter-form__input')) {
+                form.remove();
+                messageTimeout = window.setTimeout(function () {
+                    messageElements.container.remove();
+                }, 5000);
+
+                return;
+            }
+
+            messageTimeout = window.setTimeout(function () {
+                messageElements.target.hidden = true;
+            }, 5000);
+        }
+
+        document.addEventListener('submit', function (event) {
+            var form = event.target;
+
+            if (! form || ! form.matches || ! form.matches('[data-beehiiv-signup-form]')) {
+                return;
+            }
+
+            event.preventDefault();
+
+            var button = form.querySelector('button[type="submit"]');
+            if (button) {
+                button.disabled = true;
+            }
+
+            fetch(form.action || endpoint, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: {
+                    'Accept': 'text/html',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            }).then(function (response) {
+                return response.text().then(function (html) {
+                    var message = messageFromHtml(html);
+
+                    if (! response.ok || ! message) {
+                        throw new Error(message || 'We could not subscribe you right now. Please try again later.');
+                    }
+
+                    form.reset();
+                    showSuccessMessage(form, message || 'You have been subscribed successfully.');
+                });
+            }).catch(function (error) {
+                setMessage(form, 'error', error.message || 'We could not subscribe you right now. Please try again later.');
+            }).finally(function () {
+                if (button) {
+                    button.disabled = false;
+                }
+            });
+        });
+    })();
+</script>
+        <script>
+        window.__EDITION__ = "de";
+    </script>
+
+            <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css' type='text/css' media='(min-width: 769px)' />
+    
+    
+    
+                <script type="tl-js">
+                    window._taboola = window._taboola || [];
+                    _taboola.push({article:"auto"});
+                    _taboola.push({overrideConfig:{global:{
+                        "explore-more-triggers-enabled": false,
+                        "explore-more-publisher-suppress-guard": true,
+                        "explore-more-publisher-exempt-selectors": [".tp-modal", ".tp-backdrop"]
+                    }}});
+                    _taboola.push({exploreMoreSuppress: function () { return true; }});
+                    !function (e, f, u, i) {
+                        if (!document.getElementById(i)){
+                        e.async = 1;
+                        e.src = u;
+                        e.id = i;
+                        f.parentNode.insertBefore(e, f);
+                        }
+                    }(document.createElement("script"),
+                    document.getElementsByTagName("script")[0],
+                    "//cdn.taboola.com/libtrc/thelocal-network/loader.js",
+                    "tb_loader_script");
+                    if(window.performance && typeof window.performance.mark == "function")
+                        {window.performance.mark("tbl_ic");}
+                </script>
+                
+        </head>
+<body class="antialiased article-page article-page--regular" data-auth="false">
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMLDXPL" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <div id='outofpage' class='thelocal-ad-slot thelocal-ad-slot--outofpage' data-ad-unit-id='/14604472/thelocal_de/outofpage' data-collapse-empty-divs=''></div>
+        <div class="relative min-h-screen sm:pt-0" id="app" data-immediate-vue-mount="true">
+        <default-js :data="{&quot;login_route&quot;:&quot;https:\/\/www.thelocal.de\/login&quot;,&quot;register_route&quot;:&quot;https:\/\/www.thelocal.de\/register&quot;,&quot;logout_route&quot;:&quot;https:\/\/www.thelocal.de\/logout&quot;,&quot;piano_sync_route&quot;:&quot;https:\/\/www.thelocal.de\/piano-sync&quot;,&quot;account_route&quot;:&quot;https:\/\/www.thelocal.de\/members\/account&quot;,&quot;account_path&quot;:&quot;\/members\/account&quot;,&quot;piano_abandoned_cart_route&quot;:&quot;https:\/\/www.thelocal.de\/api\/v1\/piano\/abandoned-cart&quot;,&quot;home_route&quot;:&quot;https:\/\/www.thelocal.de&quot;,&quot;auth&quot;:false,&quot;auth_paid&quot;:false}"></default-js>
+                                                                            <div class='tl-ad-container' style='min-height: 328px; overflow: hidden; position: relative;'><h3 class='tl-ad-heading'>Advertisement</h3><div id='topbanner' class='thelocal-ad-slot' data-ad-unit-id='/14604472/thelocal_de/topbanner' data-collapse-empty-divs=''></div></div>
+                                        <header class="site-header">
+                <div class="container">
+    <nav class="navbar navbar--complex">
+        <div class="nav-spacer nav-spacer--toggler">
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBackdrop" aria-controls="offcanvasWithBackdrop" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+        <a class="navbar-brand" href="https://www.thelocal.de">
+            <img width="269" height="51" src="https://www.thelocal.de/images/logo-de.svg" alt="The Local">
+        </a>
+        <div class="nav-spacer nav-spacer--menu" role="navigation" aria-label="Quick Links">
+                            <div class="login-box tablet-login-box"></div>
+                                        <ul class="secondary-menu navbar-nav">
+                                            <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="GermanNewsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        German News
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="GermanNewsDropdown">
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/category/germany-news">Latest news</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/berlin">Berlin</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/munich">Munich</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/frankfurt">Frankfurt</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/hamburg">Hamburg</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/politics">Politics</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/travel-news">Travel news</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/opinion">Opinion and Analysis</a>
+                                            
+                            </li>
+                                            </ul>
+                </li>
+                                                                                                                                                                                                                                                                                            <li class="nav-item">
+                    <a href="https://www.thelocal.de/podcasts/germany-in-focus/" class="nav-link">Podcast</a>
+                </li>
+                                                            <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="PracticalhelpDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Practical help
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="PracticalhelpDropdown">
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/category/living-in-germany">Living in Germany</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/moving-to-germany">Moving to Germany</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/studying-in-germany">Studying in Germany</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="/study-in-germany">Study in Germany</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/german-citizenship">German citizenship</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/visas">Visas</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/residency-permits">Residency permits</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/taxes">Taxes</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/pensions">Pensions</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/family">Family</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/money">Cost of living</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/question">Reader questions</a>
+                                            
+                            </li>
+                                            </ul>
+                </li>
+                                                                                                                                                                                                                                                                                                                                                                                                            <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="LearnaboutGermanyDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Learn about Germany
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="LearnaboutGermanyDropdown">
+                                                    <li>
+                                                                        <a class="dropdown-item" href="/language-lessons">Language Lessons</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="/learning-german">Learning German</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/german-word-of-the-day">German Word of the Day</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/category/germany-explained">Germany Explained</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/discover-germany">Discover Germany</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/traditions">Traditions</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/history">History</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/german-habits">German habits</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/food-drink">German Cuisine</a>
+                                            
+                            </li>
+                                            </ul>
+                </li>
+                                                                                                                                                                                                                                                                                                                        <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="HomesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Homes
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="HomesDropdown">
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/property">Property</a>
+                                            
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/renting">Renting</a>
+                                            
+                            </li>
+                                            </ul>
+                </li>
+                                                                                                                    <li class="nav-item">
+                    <a href="https://www.thelocal.de/tag/working-in-germany" class="nav-link">Jobs</a>
+                </li>
+                                                            <li class="nav-item">
+                    <a href="/business-directory" class="nav-link">Local Directory</a>
+                </li>
+                                <li class="nav-item nav-item--btn login-box"></li>
+    </ul>
+                    </div>
+                <div class="search-nav-container">
+            <search-component-js :data='{"search_route":"\/search","api_search_route":"\/api\/search","api_popular_route":"\/api\/search\/popular","api_autocomplete_route":"\/api\/search\/autocomplete","api_click_route":"\/api\/search\/click","edition":"de","popular_searches":["germany","residence permit","jobs","brexit","tax"],"source":"header"}'></search-component-js>
+        </div>
+
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasWithBackdrop" aria-labelledby="offcanvasWithBackdropLabel">
+            <div class="offcanvas-header">
+                <a href="https://www.thelocal.de">
+                    <img width="200" height="51" src="https://www.thelocal.de/images/logo-de.svg" alt="The Local">
+                </a>
+
+                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                                    <div class="login-box"></div>
+                
+                                    <ul class="navbar-nav">
+    <h5>Topics</h5>
+                                            <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        German News
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/category/germany-news">Latest news</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/berlin">Berlin</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/munich">Munich</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/frankfurt">Frankfurt</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/hamburg">Hamburg</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/politics">Politics</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/travel-news">Travel news</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/opinion">Opinion and Analysis</a>
+                                                      
+                            </li>
+                                            </ul>
+                </li>
+                                                                                                                                                                                                                                                                                            <li class="nav-item indented">
+                    <a class="nav-link" href="https://www.thelocal.de/podcasts/germany-in-focus/">Podcast</a>
+                </li>
+                                                            <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Practical help
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/category/living-in-germany">Living in Germany</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/moving-to-germany">Moving to Germany</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/studying-in-germany">Studying in Germany</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="/study-in-germany">Study in Germany</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/german-citizenship">German citizenship</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/visas">Visas</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/residency-permits">Residency permits</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/taxes">Taxes</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/pensions">Pensions</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/family">Family</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/money">Cost of living</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/question">Reader questions</a>
+                                                      
+                            </li>
+                                            </ul>
+                </li>
+                                                                                                                                                                                                                                                                                                                                                                                                            <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Learn about Germany
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                                    <li>
+                                                                        <a class="dropdown-item" href="/language-lessons">Language Lessons</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="/learning-german">Learning German</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/german-word-of-the-day">German Word of the Day</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/category/germany-explained">Germany Explained</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/discover-germany">Discover Germany</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/traditions">Traditions</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/history">History</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/german-habits">German habits</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/food-drink">German Cuisine</a>
+                                                      
+                            </li>
+                                            </ul>
+                </li>
+                                                                                                                                                                                                                                                                                                                        <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Homes
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/property">Property</a>
+                                                      
+                            </li>
+                                                    <li>
+                                                                        <a class="dropdown-item" href="https://www.thelocal.de/tag/renting">Renting</a>
+                                                      
+                            </li>
+                                            </ul>
+                </li>
+                                                                                                                    <li class="nav-item indented">
+                    <a href="https://www.thelocal.de/tag/working-in-germany" class="nav-link">Jobs</a>
+                </li>
+                                                </ul>
+                                <ul class="navbar-nav">
+    <h5>Choose edition</h5>
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle editorial-select text-capitalize" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            germany
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li class="nav-item">
+                <a class="dropdown-item " aria-current="page" href="https://www.thelocal.com">All Editions</a>
+            </li>
+            <li class="nav-item">
+                <a class="dropdown-item " href="https://www.thelocal.at">
+                    <div class="fflag fflag-AT ff-sm" title="Austria AT"></div>
+                    Austria
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="dropdown-item " href="https://www.thelocal.dk">
+                    <div class="fflag fflag-DK ff-sm" title="Denmark DK"></div>
+                    Denmark
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="dropdown-item " href="https://www.thelocal.fr">
+                    <div class="fflag fflag-FR ff-sm" title="France FR"></div>
+                    France
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="dropdown-item active" href="https://www.thelocal.de">
+                    <div class="fflag fflag-DE ff-sm" title="Germany DE"></div>
+                    Germany
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="dropdown-item " href="https://www.thelocal.it">
+                    <div class="fflag fflag-IT ff-sm" title="Italy IT"></div>
+                    Italy
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="dropdown-item " href="https://www.thelocal.no">
+                    <div class="fflag fflag-NO ff-sm" title="Norway NO"></div>
+                    Norway
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="dropdown-item " href="https://www.thelocal.es">
+                    <div class="fflag fflag-ES ff-sm" title="Spain ES"></div>
+                    Spain
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="dropdown-item " href="https://www.thelocal.se">
+                    <div class="fflag fflag-SE ff-sm" title="Sweden SE"></div>
+                    Sweden
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="dropdown-item " href="https://www.thelocal.ch">
+                    <div class="fflag fflag-CH ff-sm" title="Switzerland CH"></div>
+                    Switzerland
+                </a>
+            </li>
+        </ul>
+    </li>
+</ul>                <ul class="navbar-nav">
+    <h5>Membership</h5>
+                                        <li class="nav-item">
+                    <a class="nav-link" href="/membership-offer?tpcc=de-menu">
+                        <i class="fas fa-user"></i> Become a member
+                    </a>
+                </li>
+                                                    <li class="nav-item">
+                    <a class="nav-link" href="https://www.thelocal.de/free-newsletter">
+                        <i class="far fa-envelope"></i> Newsletters
+                    </a>
+                </li>
+                                                                                            <li class="nav-item">
+                    <a class="nav-link" href="https://thelocalhelp.zendesk.com/hc/en-us">
+                        <i class="far fa-circle-question"></i> Help Centre
+                    </a>
+                </li>
+                                                    <li class="nav-item">
+                    <a class="nav-link" href="https://www.thelocal.de/gift-voucher">
+                        <i class="fas fa-gift"></i> Gift Vouchers
+                    </a>
+                </li>
+                                                    <li class="nav-item">
+                    <a class="nav-link" href="https://www.thelocal.de/membership-student">
+                        <i class="fas fa-user-graduate"></i> Educational Access
+                    </a>
+                </li>
+                                                    <li class="nav-item">
+                    <a class="nav-link" href="https://www.thelocal.de/corporate-membership">
+                        <i class="fas fa-shop"></i> Corporate Access
+                    </a>
+                </li>
+                        
+</ul>
+                <ul class="navbar-nav">
+    <h5>The Local</h5>
+                                    <li class="nav-item">
+                    <a class="nav-link " href="https://www.thelocal.de/aboutus">
+                        <svg width="19" height="21" viewBox="0 0 19 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.8308 0.140769C12.1981 0.11446 13.3947 0.545022 14.4697 1.31952C15.7353 2.23134 16.8409 3.33514 17.7224 4.66327C19.3268 7.08071 19.3926 9.64971 18.0746 12.1655C16.5195 15.1337 14.2777 17.4821 11.4716 19.1511C8.9412 20.6559 6.44941 20.4185 4.12068 18.5811C2.97483 17.677 1.98205 16.5975 1.17851 15.3519C-0.183885 13.2406 -0.384344 10.9492 0.677905 8.68117C2.32618 5.16019 4.89327 2.53048 8.21247 0.740604C9.03625 0.296567 9.94191 0.110995 10.8308 0.140769ZM5.89386 10.1305C5.89386 11.9832 5.89308 13.8359 5.89464 15.6885C5.89464 16.0886 5.96593 16.1658 6.34723 16.166C8.45369 16.1685 10.5604 16.1683 12.667 16.1663C13.06 16.166 13.1893 16.0309 13.1938 15.6164C13.1992 15.0853 13.199 14.5544 13.1938 14.0233C13.1896 13.6005 13.0926 13.4997 12.6988 13.4995C11.4213 13.4981 10.1436 13.4886 8.86679 13.5063C8.55971 13.5105 8.46343 13.4226 8.46575 13.0947C8.47902 11.2776 8.472 9.46015 8.472 7.64307C8.472 6.65168 8.47519 5.66056 8.46981 4.6693C8.46762 4.19074 8.36233 4.08564 7.91767 4.08422C7.42438 4.08255 6.93146 4.08306 6.43828 4.08397C5.93732 4.08474 5.89431 4.12876 5.89407 4.64325C5.89407 6.4724 5.89407 8.30142 5.89407 10.1304L5.89386 10.1305Z" fill="#666666"/>
+                            </svg> About Us
+                    </a>
+                </li>
+                                                    <li class="nav-item">
+                    <a class="nav-link " href="https://www.thelocal.de/contact">
+                        <i class="far fa-envelope"></i>Contact Us
+                    </a>
+                </li>
+                                                    <li class="nav-item">
+                    <a class="nav-link " href="https://www.thelocal.de/news-archive">
+                        <i class="fa-solid fa-box-archive"></i>News Archive
+                    </a>
+                </li>
+                                                    <li class="nav-item">
+                    <a class="nav-link " href="https://www.thelocal.de/search">
+                        <i class="fa-solid fa-magnifying-glass"></i>Search articles
+                    </a>
+                </li>
+                                                    <li class="nav-item">
+                    <a class="nav-link " href="https://www.thelocal.de/topics">
+                        <i class="fa-solid fa-newspaper"></i>All topics
+                    </a>
+                </li>
+                                                                                            <li class="nav-item">
+                    <a class="nav-link " href="https://www.thelocal.de/advertise-with-us">
+                        <i class="fas fa-tag"></i> Advertise with us
+                    </a>
+                </li>
+                                                    <li class="nav-item">
+                    <a class="nav-link " href="/business-directory">
+                        <i class="fas fa-briefcase"></i> Local Directory
+                    </a>
+                </li>
+                                                    <li class="nav-item">
+                    <a class="nav-link " href="https://jobs.thelocal.com/employers/">
+                        <i class="fa-solid fa-clipboard-list"></i> Post a job ad
+                    </a>
+                </li>
+                    </ul>                <ul class="navbar-nav">
+    <div class="footer-badges">
+        <h5>Get The Local App</h5>
+        <a href="https://apps.apple.com/app/the-local/id1078564301?ppid=6864b6b3-2124-4a78-a423-cc41f8f3b425" target="_blank">
+            <img class="lazyload" data-src="https://www.thelocal.de/images/App_Store_Badge__wht.svg" width="120" height="40" alt="App Store">
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=com.thelocal.app" target="_blank">
+            <img class="lazyload" data-src="https://www.thelocal.de/images/google-play-badge.webp" width="150" height="60" alt="Google Play Store">
+        </a>
+    </div>
+
+    <ul class="footer-socialLinks">
+                                                    <li>
+                        <a href="https://www.facebook.com/TheLocalGermany" target="_blank">
+                            <i class="fab fa-square-facebook"></i>
+                        </a>
+                    </li>
+                                                                        <li>
+                        <a href="https://bsky.app/profile/thelocalgermany.bsky.social" target="_blank">
+                            <i class="fab fa-square-bluesky"></i>
+                        </a>
+                    </li>
+                                                                        <li>
+                        <a href="https://instagram.com/TheLocalGermany" target="_blank">
+                            <i class="fab fa-square-instagram"></i>
+                        </a>
+                    </li>
+                                                                        <li>
+                        <a href="https://www.threads.net/@thelocalgermany" target="_blank">
+                            <i class="fab fa-square-threads"></i>
+                        </a>
+                    </li>
+                                                                        <li>
+                        <a href="https://www.linkedin.com/company/thelocaleurope/" target="_blank">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </li>
+                                </ul>
+</ul>
+                <div class="footer-column footer-column__general d-block d-md-none">
+                    <img width="211" height="40" src="https://www.thelocal.de/images/logo-de.svg" alt="The Local" class="footer-logo">
+                    <p class="footer-info">The Local Europe AB<br>Västmannagatan 43<br>113 25 Stockholm<br>Sweden</p>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</div>
+<script>
+    (function () {
+        if (!document.documentElement.classList.contains('has-piano-session')) {
+            return;
+        }
+
+        const newsletterUrl = "https:\/\/www.thelocal.de\/members\/newsletters";
+        const accountUrl = "https:\/\/www.thelocal.de\/members\/account";
+
+        document.querySelectorAll('.secondary-menu > .login-box').forEach((loginBox) => {
+            const accountLink = loginBox.cloneNode(false);
+            loginBox.classList.remove('login-box');
+            loginBox.classList.add('nav-item--member-link');
+            loginBox.innerHTML = `<a href="${newsletterUrl}" class="nav-link nav-link--member">Newsletters</a>`;
+            accountLink.classList.remove('login-box', 'nav-item--btn');
+            accountLink.classList.add('nav-item--member-link');
+            accountLink.innerHTML = `<a href="${accountUrl}" class="nav-link nav-link--member">My account</a>`;
+            loginBox.after(accountLink);
+        });
+
+        document.querySelectorAll('.login-box').forEach((loginBox) => {
+            const isOffcanvasNavigation = loginBox.closest('.offcanvas-body');
+            loginBox.classList.remove('login-box');
+            loginBox.classList.add('member-navigation');
+            loginBox.innerHTML = isOffcanvasNavigation
+                ? `<a href="${accountUrl}" class="nav-link">My Account</a><a href="${newsletterUrl}" class="nav-link">Newsletters</a>`
+                : `<a href="${newsletterUrl}" class="nav-link nav-link--member">Newsletters</a><a href="${accountUrl}" class="nav-link nav-link--member">My account</a>`;
+        });
+
+        document.querySelectorAll('.offcanvas-body a[href*="membership-offer"], .offcanvas-body a[href*="free-newsletter"]').forEach((link) => {
+            const isMembershipOffer = link.href.includes('membership-offer');
+            link.href = isMembershipOffer ? accountUrl : newsletterUrl;
+            link.innerHTML = isMembershipOffer
+                ? '<i class="fas fa-user"></i> My Account'
+                : '<i class="far fa-envelope"></i> Newsletters';
+        });
+    })();
+</script>
+            </header>
+                
+                <div id="pn-header" class="pn-header"></div>
+                <div id="main" class="site">
+            <article-js :data="{&quot;post_comment_route&quot;:&quot;https:\/\/www.thelocal.de\/comment\/save&quot;,&quot;comments_load_route&quot;:&quot;https:\/\/www.thelocal.de\/comment\/264747\/load&quot;,&quot;comments_load_token&quot;:&quot;eyJhcnRpY2xlX2lkIjoyNjQ3NDd9.11298c46d862e61bc3b3afc4c962a79f0368634312e5562b1f1e89fdd9287e68&quot;,&quot;comments_page_size&quot;:5,&quot;terms_url&quot;:&quot;https:\/\/www.thelocal.de\/terms-of-use&quot;,&quot;initExtendedAccess&quot;:&quot;&quot;,&quot;googleAuthorizationUrl&quot;:&quot;&quot;,&quot;loginUserFromGoogleSocialRedirectUrl&quot;:&quot;https:\/\/www.thelocal.de\/api\/v1\/extended-access\/login-user-from-google&quot;,&quot;extendedAccessData&quot;:[],&quot;currentEditorial&quot;:&quot;de&quot;,&quot;articleUrl&quot;:&quot;https:\/\/www.thelocal.de\/20260424\/explained-how-much-does-it-cost-to-study-in-germany-in-2026&quot;,&quot;isCommercial&quot;:false,&quot;updateUserRoute&quot;:&quot;https:\/\/www.thelocal.de\/api\/v1\/user\/update-piano-custom-fields&quot;,&quot;userPianoId&quot;:null,&quot;articleTypes&quot;:{&quot;for_members&quot;:true,&quot;partner_content&quot;:false,&quot;paywall_free&quot;:false,&quot;sponsored_elementor&quot;:false,&quot;css_classes&quot;:&quot;article--members &quot;}}"></article-js>
+<div class="article-single article-single--regular">
+    <div class="container-md">
+        <div class="row mb-3">
+            <div class="col-xl-8 mobile-full-width">
+                <main class="article-single__main article-single__main--featured article--members " data-url="https://www.thelocal.de/20260424/explained-how-much-does-it-cost-to-study-in-germany-in-2026">
+                    <div class="tag-wrapper">
+
+                                                                                    <a href="https://www.thelocal.de/tag/studying-in-germany" class="tag">Studying in Germany</a>
+                                                    
+                                                                            
+                                                    <span class="tag-access tag-access--members">Members only</span>
+                        
+                    </div>
+
+                    <h1>EXPLAINED: How much does it cost to study in Germany in 2026?</h1>
+                    <div class="meta">
+                        <div class="article-single__author">
+                                                                                                <img width="47" height="47" src="https://assets.thelocal.com/cdn-cgi/rs:fit:47/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2025/11/Me.jpeg@webp" class="rounded-circle" alt="Lana O&#039;Sullivan">
+                                                                                        <div>
+                                                                <span>
+                                                                        <strong><a href="/author/lana-osullivan">Lana O&#039;Sullivan</a></strong> - lana.osullivan@thelocal.com
+                                                                    </span>
+                                
+                                <div class="article__published">
+                                    <span>Published: 24 Apr, 2026 CET.</span>
+                                                                            <span>Updated: Wed 6 May 2026 17:04 CET</span>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                                                                        <div class="article-single__social">
+                            <div class="article-actions-bar">
+                               <button class="copy article-action article-action--share" type="button">Share</button>
+                                <ul class="social-sharers article-actions">
+                                    <li class="social-sharers__save article-actions__item">
+                                        <save-article-js :data="{&quot;currentEditorial&quot;:&quot;de&quot;,&quot;articleUrl&quot;:&quot;https:\/\/www.thelocal.de\/20260424\/explained-how-much-does-it-cost-to-study-in-germany-in-2026&quot;,&quot;isCommercial&quot;:false,&quot;save_article_route&quot;:&quot;https:\/\/www.thelocal.de\/api\/v1\/user\/save-article&quot;,&quot;saved_articles_route&quot;:&quot;https:\/\/www.thelocal.de\/members\/saved-articles&quot;,&quot;articleId&quot;:264747,&quot;userId&quot;:null,&quot;websitePlatform&quot;:&quot;web&quot;,&quot;isArticleSavedByUser&quot;:false,&quot;inSavedPage&quot;:false,&quot;isPaidUser&quot;:false}"></save-article-js>
+                                    </li>
+                                                                            <li class="article-actions__item article-actions__item--comments">
+                                            <a class="comments-link" href="#article-comments">
+                                                <svg class="tl-icon tl-icon--comment" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M512 240c0 114.9-114.6 208-256 208c-37.1 0-72.3-6.4-104.1-17.9c-11.9 8.7-31.3 20.6-54.3 30.6C73.6 471.1 44.7 480 16 480c-6.5 0-12.3-3.9-14.8-9.9c-2.5-6-1.1-12.8 3.4-17.4l.3-.3c.3-.3 .7-.7 1.3-1.4c1.1-1.2 2.8-3.1 4.9-5.7c4.1-5 9.6-12.4 15.2-21.6c10-16.6 19.5-38.4 21.4-62.9C17.7 326.8 0 285.1 0 240C0 125.1 114.6 32 256 32s256 93.1 256 208z" /></svg>
+                                                                                                <span>2 comments</span>
+                                                                                            </a>
+                                        </li>
+                                                                        <li>
+                                        <button class="social-share facebook" data-sharer="facebook" title="Facebook">
+                                            <svg class="tl-icon tl-icon--facebook-f" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z" /></svg>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="social-share twitter" data-sharer="twitter" data-tweet="EXPLAINED: How much does it cost to study in Germany in 2026?" title="Twitter">
+                                            <svg class="tl-icon tl-icon--twitter" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z" /></svg>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="social-share linkedin" data-sharer="linkedin" title="LinkedIn">
+                                            <svg class="tl-icon tl-icon--linkedin-in" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" /></svg>
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        aria-label="Get the app"
+                        data-label="Get the app"
+                        data-ios-url="https://apps.apple.com/app/the-local/id1078564301?ppid=6864b6b3-2124-4a78-a423-cc41f8f3b425"
+                        data-android-url="https://play.google.com/store/apps/details?id=com.thelocal.app"
+                        class="article-app-cta"
+                    ></button>
+                    <figure class="figure article-single__feature">
+                            <img
+                                width="1200"
+                                height="675"
+                                src="https://assets.thelocal.com/cdn-cgi/rs:fit:1200/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp"
+                                                                srcset="https://assets.thelocal.com/cdn-cgi/rs:fit:480/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp 480w, https://assets.thelocal.com/cdn-cgi/rs:fit:800/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp 800w, https://assets.thelocal.com/cdn-cgi/rs:fit:960/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp 960w, https://assets.thelocal.com/cdn-cgi/rs:fit:1024/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp 1024w, https://assets.thelocal.com/cdn-cgi/rs:fit:1200/quality:75/plain/https://apiwp.thelocal.com/wp-content/uploads/2026/04/maxence-pira-VnrTSfWmP1s-unsplash-1-1-scaled.jpg@webp 1200w"
+                                sizes="(max-width: 576px) 92vw, (max-width: 1200px) 80vw, 850px"
+                                                                fetchpriority="high"
+                                loading="eager"
+                                decoding="async"
+                                class="figure-img img-fluid"
+                                alt="EXPLAINED: How much does it cost to study in Germany in 2026?"
+                            >
+                            <figcaption class="figure-caption">Students study in the Jacob-und-Wilhelm-Grimm-Zentrum at Humboldt University, Berlin. (Photo by Maxence Pira on Unsplash)</figcaption>
+                    </figure>
+                                            <div class="article-preferred-source">
+                            <a
+        class="google-preferred-sources-link"
+        href="https://www.google.com/preferences/source?q=https%3A%2F%2Fwww.thelocal.de"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Add The Local as a preferred source in Google News and Discover"
+        title="Add The Local as a preferred source in Google News and Discover"
+    >
+        <svg aria-hidden="true" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#EA4335" d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.797 2.715v2.258h2.909c1.703-1.568 2.684-3.876 2.684-6.614Z"/>
+            <path fill="#4285F4" d="M9 18c2.43 0 4.468-.805 5.957-2.181l-2.909-2.258c-.805.54-1.835.859-3.048.859-2.344 0-4.328-1.584-5.037-3.71H.956v2.332A9 9 0 0 0 9 18Z"/>
+            <path fill="#FBBC05" d="M3.963 10.71A5.41 5.41 0 0 1 3.681 9c0-.594.102-1.172.282-1.71V4.959H.956A9 9 0 0 0 0 9c0 1.453.348 2.829.956 4.041l3.007-2.331Z"/>
+            <path fill="#34A853" d="M9 3.58c1.322 0 2.509.455 3.443 1.348l2.584-2.584C13.464.889 11.426 0 9 0A9 9 0 0 0 .956 4.959L3.963 7.29C4.672 5.164 6.656 3.58 9 3.58Z"/>
+        </svg>
+        <span>Add The Local as a preferred source</span>
+    </a>
+                        </div>
+                                        <p class="article-single__excerpt">
+                        While Germany is famous for its 'tuition-free' universities, international students often find that the costs add up. Here’s the breakdown of what you’ll need to budget before you start your university course in Germany.
+                    </p>
+                                                            <div id="articleAdContainer"></div>
+                    <div id="piano-account-promo"></div>
+                    <div id="articleBody"  class="article-single__content cXenseParse paywall"  style="display: none;" >
+                    <p><span style="font-weight: 400;">Ever since tuition fees were largely abolished in 2014 and with its constantly high-performing institutions, Germany is a global hotspot for international students. The idea of getting a world-class degree for "free" is a powerful draw for many, but it’s not exactly true. </span></p>
+<p><span style="font-weight: 400;">While the education itself is affordable, infamous German bureaucracy and a rising cost-of-living crisis mean you still need to have your financial ducks in a row before you pack your bags. Between rent, the </span><i><span style="font-weight: 400;">Semesterbeitrag</span></i><span style="font-weight: 400;">, and the rising requirements for your visa, here is the current reality of student life costs in Germany in 2026.</span></p>
+<div class="tl-newsletter-form">
+    <div class="tl-newsletter-form__inner">
+                    <h2 class="tl-newsletter-form__title">Don&#039;t miss our journalists&#039; daily news roundup from Germany</h2>
+                            <form class="tl-newsletter-form__form" method="POST" action="https://www.thelocal.de/beehiiv/article-embed-subscribe" data-beehiiv-signup-form>
+                <input type="hidden" name="_token" value="jLLVpbSLRmCTJceRn3zQM4jwQbdJLoI9SX5RbLGB" autocomplete="off">                                    <input type="hidden" name="embed_key" value="daily">
+                                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+                                    <input class="tl-newsletter-form__input" type="email" name="email" placeholder="Your email address" value="" required>
+                                <button class="tl-newsletter-form__button" type="submit">Sign up</button>
+            </form>
+            <p class="tl-newsletter-form__message" data-beehiiv-signup-message role="status" aria-live="polite" hidden></p>
+                    </div>
+</div>
+
+<p><b>Tuition fees</b></p>
+<p><span style="font-weight: 400;">If you’re lucky enough to snag a spot at a public university, you won’t pay "tuition fees" in the traditional sense. Instead, students at both undergrad and Master’s levels pay a semester contribution (</span><i><span style="font-weight: 400;">Semesterbeitrag</span></i><span style="font-weight: 400;">).</span></p>
+<p><span style="font-weight: 400;">For 2026, this typically ranges between less than €100 to around €400 every semester, which is roughly six months long. This fee covers all administrative fees and, in most cases, a Semesterticket – a public transport pass that allows you to zip across your city or region without buying extra tickets. So it’s really a bargain. </span></p>
+<p><b>READ ALSO: </b><a href="https://www.thelocal.de/20250929/how-international-students-in-germany-can-improve-their-finances"><b>How international students in Germany can improve their finances</b></a></p>
+<p><span style="font-weight: 400;">Private universities are a different story altogether. These institutions set their own fees, which can be anything from €5,000 to €20,000 per year. If you’re eyeing a specialised Master’s or an MBA, those costs can climb even higher – sometimes reaching €65,000 for a prestigious program.</span></p>
+
+                            <div class='tl-ad-container' data-tl-ad-collapsible='intext' style='min-height: 278px; overflow: hidden; position: relative;'><h3 class='tl-ad-heading'>Advertisement</h3><div id='intext_2' class='thelocal-ad-slot' data-ad-unit-id='/14604472/thelocal_de/intext' data-collapse-empty-divs=''></div></div>
+            <p><b>The 'blocked account'</b></p>
+<p><span style="font-weight: 400;">Before you even arrive, the German government needs to be sure you can survive on your own resources. For non-EU/EEA students, this means providing a Proof of Financial Resources (</span><i><span style="font-weight: 400;">Finanzierungsnachweis</span></i><span style="font-weight: 400;">). </span></p>
+<p><span style="font-weight: 400;">Most students do this by opening a blocked account (</span><a href="https://www.thelocal.de/20250828/sperrkonto-what-is-a-blocked-account-who-needs-one-to-come-to-germany"><i><span style="font-weight: 400;">Sperrkonto</span></i></a><span style="font-weight: 400;">). As of 2026, the required amount has risen to €11,904 per year. This money is "blocked", so you can only withdraw €992 per month to cover your expenses.</span></p>
+<p><i><span style="font-weight: 400;">Pro tip</span></i><span style="font-weight: 400;">: If you're from the US, Canada, or Australia, you </span><i><span style="font-weight: 400;">can</span></i><span style="font-weight: 400;"> theoretically wait until you’re in Germany to open this, but we wouldn’t recommend it. Bureaucratic delays are legendary here – open it from home with a provider like Expatrio, Fintiba or Coracle to avoid a stressful first month.</span></p>
+<p><b>RANKED:</b><a href="https://www.thelocal.de/20251120/ranked-germanys-top-rated-universities-in-2026"><b> Germany's top-rated universities in 2026</b></a><span style="font-weight: 400;"> </span></p>
+<p><b>Average monthly costs</b></p>
+<p><span style="font-weight: 400;">The German Academic Exchange Service (DAAD) estimates that students spend an average of €992-€1,200 per month. Here is how that actually splits up:</span></p>
+<ul>
+	<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Rent is by far your biggest monthly expense. According to DAAD, students in Germany pay an average of €489 per month on rent. However, in hubs like Munich, Frankfurt or Hamburg, even finding a room in a shared flat (</span><i><span style="font-weight: 400;">Wohngemeinschaft/WG) </span></i><span style="font-weight: 400;">at that price is increasingly like finding a four-leaf clover.</span></li>
+	<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Health insurance is mandatory. If you are under 30, expect to pay around €148 per month on a </span><a href="https://www.thelocal.de/20161110/what-you-should-know-about-german-health-care"><span style="font-weight: 400;">public health insurance</span></a><span style="font-weight: 400;"> system like TK. </span><a href="https://www.thelocal.de/20250623/explained-what-are-my-options-for-private-health-insurance-in-germany"><span style="font-weight: 400;">Private health insurance</span></a><span style="font-weight: 400;"> starts at around €300 per month and you will usually have to pay an excess. </span></li>
+	<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Groceries shouldn’t cost you more than €200-€250 per month, particularly if you have a Netto or Lidl nearby. Hit the university canteen (<em>Mensa</em>) for lunch. You’ll usually be able to pick up something hot and filling for between €2-4. </span></li>
+	<li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Misc costs can add up. Textbooks can be a shock (anywhere from €20 to €100), though digital versions and library copies are your best friends. Gym memberships can usually be secured for around €30 a month and phone contracts between €15-30. </span></li>
+</ul>
+
+                            <div class='tl-ad-container' data-tl-ad-collapsible='intext' style='min-height: 278px; overflow: hidden; position: relative;'><h3 class='tl-ad-heading'>Advertisement</h3><div id='intext_3' class='thelocal-ad-slot' data-ad-unit-id='/14604472/thelocal_de/intext' data-collapse-empty-divs=''></div></div>
+            <p><b>Scholarships and tax</b></p>
+<p><span style="font-weight: 400;">The good news? There is help available. The DAAD Scholarship Database remains the gold standard for finding financial awards, while the Deutschlandstipendium offers €300 per month to high-achieving students regardless of nationality.</span></p>
+<p><span style="font-weight: 400;">And here is a little-known win: If you stay and work in Germany after your Master’s, your study-related expenses (including that Semesterbeitrag and those expensive textbooks) may be tax-deductible. Keep every single receipt; you could be in for a significant tax rebate once you land your first "real" job.</span></p>
+<p><strong>READ ALSO: <a href="https://www.thelocal.de/20251230/everything-that-changes-for-international-students-in-germany-in-2026">Everything that changes for international students in Germany in 2026</a></strong></p>                    </div>
+                    <p id="articleBodyForbidden"  style="display: block;text-align: center;margin-top: 50px; font-size: 30px; font-weight: bold;" >Become a member or log in to continue reading</p>
+                    
+                    <div class="member-container"></div>
+                    
+                    <div class="article-single__tags">
+                        <h3 class="block-title border-0">More</h3>
+                        <div class="tags-block">
+                                                                                                <a href="https://www.thelocal.de/tag/studying-in-germany">#Studying in Germany</a>
+                                                                                    </div>
+                    </div>
+
+                                            <div class="article-single__comments" id="article-comments">
+    <div data-bs-toggle="collapse" data-bs-target="#comments-collapsible" role="button" aria-expanded="true" aria-controls="comments-collapsible" aria-label="Show comments" class="comments-title-block">
+        <h3 class="block-title mb-0">Comments (2)</h3>
+        <span><svg class="tl-icon tl-icon--chevron-down" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" /></svg>
+</span>
+    </div>
+    
+    <div class="comments-collapsible collapse show" id="comments-collapsible">
+        <div class="comment-wrapper comment-wrapper--intro">
+            <p>
+                <strong>Join the conversation in our comments section below.</strong> Share your own views and experience and if you have a question or suggestion for our journalists then email us at <a href="mailto:news@thelocal.de">news@thelocal.de</a>.<br/>
+                Please keep comments civil, constructive and on topic – and make sure to read our <a href="https://www.thelocal.de/terms-of-use">terms of use</a> before getting involved.
+            </p>
+        </div>
+                <div id="commentFormNotAuth">
+            <p>Please log in <a class="pn-login" href="javascript:void(0);" role="button" tabindex="-1">here</a> to leave a comment.</p>
+        </div>
+                            <div class="comments-toolbar">
+                <div class="comments-toolbar__count">
+                    <span class="comments-toolbar__label">All comments</span>
+                    <span class="comments-toolbar__total">2</span>
+                </div>
+                <div class="comments-sort" data-comments-sort-controls>
+                    <span class="comments-sort__label">Sort by</span>
+                    <div class="comments-sort__group" role="group" aria-label="Sort comments">
+                        <button
+                            type="button"
+                            class="comments-sort__button is-active"
+                            data-comments-sort-button
+                            data-sort="recent"
+                            aria-pressed="true"
+                        >Most recent</button>
+                        <button
+                            type="button"
+                            class="comments-sort__button"
+                            data-comments-sort-button
+                            data-sort="popular"
+                            aria-pressed="false"
+                        >Most popular</button>
+                    </div>
+                </div>
+            </div>
+                <div data-comments-pinned-slot>
+                    </div>
+        <div
+            class="comments-list"
+            id="comments-list"
+            data-comments-list
+            data-comments-visible-limit="5"
+            data-comments-next-cursor=""
+            data-comments-has-more="0"
+            data-comments-sort="recent"
+            data-comments-lazy="1"
+        >
+                    </div>
+                    <div class="comments-read-all">
+                <button
+                    type="button"
+                    class="tl-btn small"
+                    data-comments-read-all
+                    aria-controls="comments-list"
+                    aria-expanded="false"
+                     hidden                 >Load more comments</button>
+                <p class="comments-read-all__status" data-comments-load-status role="status" aria-live="polite"></p>
+            </div>
+            </div>
+</div>
+                    
+
+                    <div class="article-single__worth">
+                        
+                        <h3 class="block-title">See Also</h3>
+                        <div class="read-also-recs"></div>
+                    </div>
+
+                </main>
+            </div>
+            <div class="col-xl-4">
+                <aside class="article-single__side sticky sticky--sidebar">
+                    <div class="article-single__recommend">
+
+                    </div>
+                                                                <div class="article-single__sidebar-ad">
+                            <div class='tl-ad-container' style='min-height: 628px; overflow: hidden; position: relative;'><h3 class='tl-ad-heading'>Advertisement</h3><div id='tower_1' class='thelocal-ad-slot' data-ad-unit-id='/14604472/thelocal_de/tower' data-collapse-empty-divs=''></div></div>
+                        </div>
+                                    </aside>
+            </div>
+        </div>
+    </div>
+    <taboola-widget-js></taboola-widget-js>
+</div>
+
+<script type="application/javascript">
+	window.tp = window.tp || [];
+
+	var tp = window.tp;
+
+	tp.push(["setContentCreated", "2026-04-24T16:22:32+00:00"]);
+	tp.push(["setContentSection", "Germany: Latest news"]);
+	tp.push(["setTags", ["premiumarticle","studying-in-germany"]]);
+</script>
+        </div>
+                
+        <div id="pn-footer" class="pn-footer"><div id="pn-footer-show"></div></div>
+        <footer class="site-footer dark">
+            <div class="container">
+    <div class="footer-links">
+        <div class="row">
+            <div class="col-lg-3 d-none d-md-block">
+                <div class="footer-column footer-column__general">
+                    <img width="211" height="40"
+                        src="https://www.thelocal.de/images/logo-de.svg" alt="The Local"
+                        class="footer-logo">
+                    <p class="footer-info">The Local Europe AB<br>Västmannagatan 43<br>113 25 Stockholm<br>Sweden</p>
+                </div>
+                <div class="footer-badges">
+                    <a href="https://apps.apple.com/app/the-local/id1078564301?ppid=6864b6b3-2124-4a78-a423-cc41f8f3b425" target="_blank" aria-label="Apple App Store link">
+                        <img class="lazyload" data-src="https://www.thelocal.de/images/App_Store_Badge__wht.svg" width="120" height="40" alt="App Store">
+                    </a>
+
+                    <a href="https://play.google.com/store/apps/details?id=com.thelocal.app" target="_blank" aria-label="Google Play Store link">
+                        <img class="lazyload" data-src="https://www.thelocal.de/images/google-play-badge.webp" width="150" height="60" alt="Google Play Store">
+                    </a>
+                </div>
+                <ul class="footer-socialLinks">
+                    <li>
+                        <a href="https://www.facebook.com/TheLocalGermany" target="_blank" aria-label="The Local Facebook profile">
+                            <i class="fab fa-square-facebook"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://bsky.app/profile/thelocalgermany.bsky.social" target="_blank" aria-label="The Local X profile">
+                            <i class="fab fa-square-bluesky"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://instagram.com/TheLocalGermany" target="_blank" aria-label="The Local Instagram profile">
+                            <i class="fab fa-square-instagram"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.threads.net/@thelocalgermany" target="_blank" aria-label="The Local Threads profile">
+                            <i class="fab fa-square-threads"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/company/thelocaleurope/" target="_blank" aria-label="The Local LinkedIn profile">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-lg-2 d-none d-md-block">
+                <div class="footer-column">
+                    <h4>The Local</h4>
+                    <nav class="footer-nav">
+                        <a href="https://www.thelocal.de/aboutus">About us</a>
+                        <a href="https://www.thelocal.de/contact">Contact us</a>
+                        <a href="https://www.thelocal.de/news-archive">News Archive</a>
+                        <a href="https://www.thelocal.de/search">Search articles</a>
+                        <a href="https://www.thelocal.de/tag/working-in-germany">Find jobs in Germany</a>
+                                                <a href="https://www.thelocal.de/advertise-with-us">Advertise with us</a>
+                                                <a href="/business-directory">Local Directory</a>
+                                            </nav>
+                </div>
+            </div>
+            <div class="col-lg-2 d-none d-md-block">
+                <div class="footer-column">
+                    <h4>Membership</h4>
+                    <nav class="footer-nav">
+                        
+                                                <a class="pn-login" href="javascript:void(0);" role="button" tabindex="-1">Login</a>
+                            <a href="/membership-offer?tpcc=de-menu">Become a member</a>
+                                                        <a href="https://www.thelocal.de/free-newsletter">Newsletters</a>
+                                                                            <a href="https://thelocalhelp.zendesk.com/hc/en-us" target="_blank">Help Centre</a>
+                                                <a href="https://www.thelocal.de/gift-voucher">Gift Vouchers</a>
+                        <a href="https://www.thelocal.de/membership-student">Educational access</a>
+                                                <a href="https://www.thelocal.de/corporate-membership">Corporate access</a>
+                    </nav>
+                </div>
+            </div>
+            <div class="col-lg-2 d-none d-md-block">
+                <div class="footer-column">
+                    <h4>Popular Topics</h4>
+                    <nav class="footer-nav">
+    <a href="https://www.thelocal.de/category/germany-news">Latest News</a>
+    <a href="https://www.thelocal.de/tag/german-citizenship">German citizenship</a>
+    <a href="https://www.thelocal.de/tag/berlin">Berlin</a>
+    <a href="https://www.thelocal.de/tag/munich">Munich</a>
+    <a href="https://www.thelocal.de/tag/german-word-of-the-day">Word of the day</a>
+    <a href="https://www.thelocal.de/category/germany-explained">Germany explained</a>
+    <a href="https://www.thelocal.de/topics">All topics</a>
+</nav>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="footer-column footer-column__subscribe">
+                    <h4>Get daily news straight in your inbox</h4>
+                    <div class="footer-newsletter">
+                        <div class="tl-newsletter-form">
+    <div class="tl-newsletter-form__inner">
+                            <form class="tl-newsletter-form__form" method="POST" action="https://www.thelocal.de/beehiiv/footer-subscribe" data-beehiiv-signup-form>
+                <input type="hidden" name="_token" value="jLLVpbSLRmCTJceRn3zQM4jwQbdJLoI9SX5RbLGB" autocomplete="off">                                                            <input type="hidden" name="custom_fields[]" value="Daily">
+                                                    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+                                    <input class="tl-newsletter-form__input" type="email" name="email" placeholder="Your email address" value="" required>
+                                <button class="tl-newsletter-form__button" type="submit">Sign up</button>
+            </form>
+            <p class="tl-newsletter-form__message" data-beehiiv-signup-message role="status" aria-live="polite" hidden></p>
+                    </div>
+</div>
+
+                    </div>
+                    <p class="footer-terms">
+                        By signing up you agree to our <a href="https://www.thelocal.de/terms-of-use">Terms of Use</a> and <a href="https://www.thelocal.de/privacy-policy">Privacy Policy.</a> We will use your email address to send you newsletters as well as information and offers related to your account.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="footer-copyright">
+    <div class="container">
+        <p>2026 The Local, All Rights Reserved.</p>
+        <div class="dp-links">
+                            <a href="javascript:void(0);" class="cmp-manage-cookies" role="button" tabindex="0">Manage Cookies</a>
+                        <a href="https://www.thelocal.de/privacy-policy">Privacy Policy</a>
+            <a href="https://www.thelocal.de/terms-of-use">Terms & Conditions</a>
+        </div>
+    </div>
+</div>
+        </footer>
+            </div>
+        <script src="/js/manifest.js?id=d606fc1c7b3d29129a01d8365b325db8"></script>
+    <script src="/js/js/vendor-utils.1cd4678413e6ef15.js?id=3386e19637a4657e3f311ed9221431ad"></script>
+    <script src="/js/vendor.js?id=9f4833b40453c6f04949adc25a2635d2"></script>
+    <script src="/js/vue.js?id=31a3093f90e1a46ac1171699c4e46f8b"></script>
+    <script src="/js/js/bootstrap.8c0aa6d31d7d2b59.js?id=1ee00102a9731642dc805b8e3f873d11"></script>
+    <script src="/js/app.js?id=837f921659e7981d5958dae52bbe1153"></script>
+        
+            <script type='application/javascript'>
+    loadAds();
+</script>
+        <script type="tl-js">
+            function makeid(length) {
+                var result           = "";
+                var characters       = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+                var charactersLength = characters.length;
+                for ( var i = 0; i < length; i++ ) {
+                    result += characters.charAt(Math.floor(Math.random() *
+                    charactersLength));
+                }
+                return result;
+            }
+            + new Date()
+            let timestampMS = new Date().getTime();
+            let timestamp = Math.floor(timestampMS / 1000);
+            let g4_location_hostname = encodeURIComponent(window.location.hostname)
+            let g4_location_path;
+            if(encodeURIComponent(window.location.pathname) !== "" || encodeURIComponent(window.location.pathname) !== null || encodeURIComponent(window.location.pathname) !== undefined){
+                g4_location_path = encodeURIComponent(window.location.pathname)
+            } else {
+                g4_location_path = "path_not_exist";
+            }
+            let g4_location = encodeURIComponent(window.location)
+            let referrer = encodeURIComponent(document.referrer);
+            let siteTitle = encodeURIComponent(document.title);
+            let cid = makeid(9) + "." + Math.floor(Math.random() * (999999 - 100000 + 1)) + 100000
+            var queryString = window.location.search
+            var queryParams = new URLSearchParams(queryString);
+            let utm_campaign = queryParams.has("utm_campaign") ? queryParams.get("utm_campaign") : "";
+            let utm_source = queryParams.has("utm_source") ? queryParams.get("utm_source") : "";
+            let utm_term = queryParams.has("utm_term") ? queryParams.get("utm_term") : "";
+            let utm_medium = queryParams.has("utm_medium") ? queryParams.get("utm_medium") : "";
+            let domain = "de";
+            let country = "";
+            var req = new XMLHttpRequest();
+            req.open("GET", document.location, true);
+            req.send(null);
+            var headers = req.getAllResponseHeaders().toLowerCase();
+            let headersArr = headers.split("\r\n")
+
+            for (let index = 0; index < headersArr.length; index++) {
+                const element = headersArr[index];
+                if(element.includes("visitor-country")){
+                    country = element.split(":").pop();
+                }
+            }
+
+            function sendToAllNewsEvent() {
+                    if(referrer.includes("thelocal.")){
+                        referrer = "";
+                    }
+
+                    fetch(`https://ss.thelocal.com/g/collect?v=2&en=total_page_view_ga4&tid=G-XFSR2700S9&cid=${cid}&dt=${siteTitle}&dr=${referrer}&dl=${g4_location}&ep.measurement_model=consent_independent_volume_estimate&ep.country_c=${country}&ep.hostname_c=${g4_location_hostname}&ep.path_c=${g4_location_path}&ep.utm_campaign_c=${utm_campaign}&ep.utm_source_c=${utm_source}&ep.utm_term_c=${utm_term}&ep.utm_medium_c=${utm_medium}`,
+                    {
+                    method: "POST",
+                    mode: "no-cors",
+                },).then((response) => {
+                    // console.log(response)
+                });
+
+            }
+
+            function sendEvent() {
+
+                let measurement_id = "";
+                const measurement_ids = {
+                    "at":"G-M0QF2J98ZG",
+                    "ch":"G-RKPPBTRQGN",
+                    "com":"G-PXG8C23QQX",
+                    "de":"G-68EFP8XFKZ",
+                    "dk":"G-87R3SHFK20",
+                    "es":"G-XZ791ZL201",
+                    "fr":"G-1LX6T78HZR",
+                    "it":"G-FYSRWRX4T3",
+                    "no":"G-B6VF16B85K",
+                    "se":"G-S57KNFL4T3"
+                }
+
+                if(referrer.includes("thelocal.")){
+                    referrer = "";
+                }
+
+                if(measurement_ids.hasOwnProperty(domain)){
+                    measurement_id = measurement_ids[domain];
+                }
+
+                fetch(`https://ss.thelocal.com/g/collect?v=2&en=total_page_view_ga4&tid=${measurement_id}&cid=${cid}&dt=${siteTitle}&dr=${referrer}&dl=${g4_location}&ep.measurement_model=consent_independent_volume_estimate&ep.country_c=${country}&ep.hostname_c=${g4_location_hostname}&ep.path_c=${g4_location_path}&ep.utm_campaign_c=${utm_campaign}&ep.utm_source_c=${utm_source}&ep.utm_term_c=${utm_term}&ep.utm_medium_c=${utm_medium}`,
+                {
+                    method: "POST",
+                    mode: "no-cors",
+                },).then((response) => {
+                    // console.log(response)
+                });
+
+            }
+
+            function runAnalyticsEvents() {
+                sendEvent();
+                sendToAllNewsEvent();
+            }
+
+            if ("requestIdleCallback" in window) {
+                window.requestIdleCallback(runAnalyticsEvents, { timeout: 2500 });
+            } else {
+                setTimeout(runAnalyticsEvents, 1200);
+            }
+        </script>
+    
+                <script type="tl-js">
+                    window._taboola = window._taboola || [];
+                    _taboola.push({flush: true});
+                </script>
+                
+    <script>
+        Defer.all('script[type="tl-js"]', 0, true);
+    </script>
+    <script>
+        Defer.all('script[type="tl-chunk-js"]', 0, false);
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+claim_id,claim,label,related_qid
+v01,Non-EU students may work 140 full days or 280 half days per year.,supported,q22
+v02,Non-EU students may work 200 full days per year.,not_supported,q22
+v03,"The blocked account amount in 2026 is €11,904 per year.",supported,q19
+v04,"The blocked account amount in 2026 is €9,000 per year.",not_supported,q19
+v05,The German minimum wage has been 13.90 EUR per hour since January 2026.,supported,q21
+v06,The German minimum wage has been 15.50 EUR per hour since January 2026.,not_supported,q21
+v07,Students can earn up to 556 EUR per month in a minijob without paying taxes.,supported,q25
+v08,"Students can earn up to 1,000 EUR per month in a minijob without paying taxes.",not_supported,q25
+v09,Statutory health insurance for students costs about €110 per month.,supported,q11
+v10,Health insurance is free for students in Germany.,not_supported,q11
+v11,"During the lecture period, students may work up to 20 hours per week.",supported,q32
+v12,"During the lecture period, students may work up to 35 hours per week.",not_supported,q32
+v13,Students must register their address within 2 weeks after moving.,supported,q39
+v14,Students must register their address within 6 months after moving.,not_supported,q39
+v15,With a residence permit you can stay in other Schengen states for up to 90 days within 180 days as a tourist.,supported,q16
+v16,With a residence permit you can work in other Schengen states for up to 180 days.,not_supported,q16
+v17,Self-employed work requires approval from the foreigners authority.,supported,q41
+v18,Non-EU students can freelance without any permission.,not_supported,q41
+v19,SRH charges non-EU exchange students 5500€ per semester.,supported,q28
+v20,SRH charges non-EU exchange students 3000€ per semester.,not_supported,q28
+v21,Student assistant jobs at the university can be done in addition to the 140-day rule.,supported,q36
+v22,The Federal Employment Agency must approve every student job of non-EU students.,not_supported,q35
+v23,Doctors charge the insurer directly for medical treatment.,supported,q09
+v24,Students must pay their doctors in cash and cannot be reimbursed.,not_supported,q09
+v25,A voluntary internship counts towards the 140 working days.,supported,q37
+v26,SRH University was founded in 1850 by the King of Bavaria.,not_supported,q52
+v27,The TOEFL iBT score required for the SRH International Management master is 87.,supported,q05
+v28,The TOEFL iBT score required for the SRH International Management master is 110.,not_supported,q05
+v29,A German residence permit generally becomes invalid after more than six months outside Germany.,supported,q17
+v30,Students get free train tickets for all of Germany when they enrol at SRH.,not_supported,q12

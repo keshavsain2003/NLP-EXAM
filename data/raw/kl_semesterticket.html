@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+<meta charset="utf-8">
+<!-- 
+	This website is powered by TYPO3 - inspiring people to share!
+	TYPO3 is a free open source Content Management Framework initially created by Kasper Skaarhoj and licensed under GNU/GPL.
+	TYPO3 is copyright 1998-2026 of Kasper Skaarhoj. Extensions are copyright of their respective owners.
+	Information and contribution at https://typo3.org/
+-->
+
+<base href="/">
+<link rel="icon" href="https://www.asta.uni-kl.de/fileadmin/private/img/favicon.ico" type="image/png">
+<title>AStA TUK: Deutschland-Semesterticket</title>
+<meta name="generator" content="TYPO3 CMS" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="twitter:card" content="summary" />
+
+
+<link rel="stylesheet" href="/fileadmin/T3SB/Resources/Public/CSS/bootstrap.min.css?1786027148" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3temp/assets/css/415c72dbe6b3d54a000551e948b8cdc6.css?1791216412" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/powermail/Resources/Public/Css/Basic.css?1647595521" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/slick/Resources/Public/JavaScript/slick-1.9.0/slick/slick.min.css?1752842986" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/slick/Resources/Public/JavaScript/slick-1.9.0/slick/slick-theme.min.css?1752842986" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/slick/Resources/Public/CSS/default.min.css?1752842986" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/rx_shariff/Resources/Public/Css/shariff.complete.css?1635837049" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/femanager/Resources/Public/Css/Main.min.css?1731327245" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/maps2/Resources/Public/Css/Leaflet/Leaflet.css?1709632865" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/cart/Resources/Public/Stylesheets/cart.css?1675373863" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/iconpack/Resources/Public/Css/Iconpack.min.css?1794478233" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/t3sbootstrap/Resources/Public/Styles/t3sbootstrap.css?1671121413" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/resource_booking/Resources/Public/Css/booking.css?1794899648" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/resource_booking/Resources/Public/Css/booking-layout.css?1794903510" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/page_cards/Resources/Public/Css/page-cards.css?1795626409" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3conf/ext/matri_hero/Resources/Public/Css/hero.css?1796020166" media="all">
+<link rel="stylesheet" href="fileadmin/T3SB/Resources/Public/CSS/bootstrap.min.css?1786027148" media="all">
+<link rel="stylesheet" href="fileadmin/T3SB/Resources/Public/CSS/animate.compat.css?1786027149" media="all">
+<link rel="stylesheet" href="fileadmin/T3SB/Resources/Public/CSS/cookieconsent.min.css?1786027150" media="all">
+<link rel="stylesheet" href="fileadmin/T3SB/Resources/Public/CSS/baguetteBox.min.css?1786027149" media="all">
+<link rel="stylesheet" href="fileadmin/T3SB/Resources/Public/CSS/glightbox.min.css?1786027149" media="all">
+<link rel="stylesheet" href="fileadmin/T3SB/Resources/Public/CSS/halkaBox.min.css?1786027149" media="all">
+<link rel="stylesheet" href="fileadmin/T3SB/Resources/Public/CSS/swiper-bundle.min.css?1786027150" media="all">
+<link rel="stylesheet" href="fileadmin/T3SB/Resources/Public/CSS/highlight.default.min.css?1786027148" media="all">
+<link rel="stylesheet" href="fileadmin/T3SB/Resources/Public/CSS/t3sbProject.css?1635234091" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/custom.css?1795681042" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/lists.css?1751484193" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/mobile.css?1635234090" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/nav.css?1795783990" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/tt_address.css?1635234090" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/tx_powermail.css?1771253727" media="all">
+<link rel="stylesheet" href="fileadmin/private/scripts/slick/slick-basic.css?1635234091" media="all">
+<link rel="stylesheet" href="fileadmin/private/scripts/slick/slick.css?1635234091" media="all">
+<link rel="stylesheet" href="fileadmin/private/scripts/slick/slick-theme.css?1635234091" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/ext_news.css?1795719590" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/tx_solr.css?1636055556" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/cookie.css?1635234090" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/ext_cart.css?1727420884" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/tt_content.css?1795638967" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/countdown-master.css?1635234090" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/ext_bookings.css?1635234090" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/ext_t3sbootstrap.css?1795681196" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/ext_seminars.css?1635234090" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/pressville.css?1793350104" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/ext_srfeuserregister.css?1635234090" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/ext_sf_event_mgt.css?1651476414" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/ext_kesearch.css?1727418269" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/ext_felogin.css?1767885600" media="all">
+<link rel="stylesheet" href="fileadmin/private/css/ext_maps.css?1774260948" media="all">
+<link rel="stylesheet" href="https://www.asta.uni-kl.de/typo3temp/assets/css/32f6eacc0e603977c36ebc5507291006.css?1791216412" media="all">
+<link media="all" href="/typo3conf/ext/iconpack/Resources/Public/Css/IconpackTransforms.min.css?1794478233" rel="stylesheet" >
+<link href="/typo3conf/ext/vehicle_driver_check/Resources/Public/Css/driver-compliance.css?1790617008" rel="stylesheet" >
+
+
+<script src="https://www.asta.uni-kl.de/typo3/sysext/core/Resources/Public/JavaScript/Contrib/jquery/jquery.min.js?1705395242"></script>
+
+
+
+
+      <script async="async" defer="defer" data-domain="asta.uni-kl.de" src="https://stats.asta.uni-kl.de/js/stats.js"></script>
+      <script defer data-domain="asta.uni-kl.de" src="https://stats.asta.uni-kl.de/js/script.file-downloads.hash.outbound-links.pageview-props.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+<script>
+window.FontAwesomeConfig = {
+    autoReplaceSvg: 'nest'
+};
+</script>
+<link rel="canonical" href="https://www.asta.uni-kl.de/en/ticket"/>
+
+<link rel="alternate" hreflang="de-De" href="https://www.asta.uni-kl.de/ticket-1"/>
+<link rel="alternate" hreflang="en-US" href="https://www.asta.uni-kl.de/en/ticket"/>
+<link rel="alternate" hreflang="x-default" href="https://www.asta.uni-kl.de/ticket-1"/>
+</head>
+<body id="page-2108" class="onecol layout-4 no" data-navbar-breakpoint="no" data-bs-no-jquery="true">
+
+
+		<div id="page-wrapper"><!----><nav id="main-navbar" class="navbar navbar-light navbar-expand-no bg-white"><div class="container"><div class="navbar-brand me-0 me-no-2"><a href="/en/"><img class="img-fluid" alt="Company Logo" src="https://www.asta.uni-kl.de/fileadmin/private/img/logo/asta_2017__logo__orange_light_bg.svg" width="30" height="24" /></a></div><button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarToggler" aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="extra ms-auto small"><div class="container"><div class="extra-row-left"><!--
+			<div class="nav-item"><a href="tel:+6312052228" class="nav-link py-0 pr-2" title="call me"><i class="fas fa-phone"></i> 0631 205-2228</a></div><div class="nav-item"><a href="mailto:sekretariat@asta.uni-kl.de?body=Hallo, wenn du eine allgemeine Anfrage hast, ist dies die richtige Mailadresse. Bei speziellen Anfragen findest du in der Regel auf der jeweiligen Seite auch noch einen E-Mail-Kontakt an den du dich direkt wenden kannst. Die Antwortzeit kann sich dadurch erheblich verkürzen." class="nav-link py-0 pr-2" title="mail me"><i class="fas fa-envelope"></i> sekretariat@asta.uni-kl.de</a></div>
+			--></div><div class="extra-row-right"><div class="language"><ul id="language_menu" class="language-menu"><li><a href="/ticket-1" hreflang="de-DE">DE</a></li><li class="active"><a href="/en/ticket" hreflang="en-EN">EN</a></li></ul></div><!--
+			<div class="social"><div class="nav-item"><a class="nav-link py-0 pr-3" href="https://www.facebook.com/asta.tu.k" title="facebook"><i class="fab fa-facebook"></i></a></div><div class="nav-item"><a class="nav-link py-0 pr-3" href="https://www.instagram.com/asta.tuk" title="instagram"><i class="fab fa-instagram"></i></a></div><div class="nav-item"><a class="nav-link py-0 pr-3" href="https://www.twitter.com/asta.tukl" title="twitter"><i class="fab fa-twitter"></i></a></div></div>
+--><!--
+			<div class="login"><a href="/intern"><i class="fas fa-user"></i>Mein AStA</a></div>
+			
+			--></div></div></div><div id="navbarToggler" class="offcanvas offcanvas-end flex-column" tabindex="-1" aria-labelledby="offcanvasNavbarLabel"><div class="offcanvas-header pb-0"><a href="/en/" class="navbar-brand me-0 me-no-2"><p class="offcanvas-title h5" id="offcanvasNavbarLabel" style="color:rgba(0, 0, 0, 0.75)"><img class="img-fluid" alt="Company Logo" src="https://www.asta.uni-kl.de/fileadmin/private/img/logo/asta_2017__logo__orange_light_bg.svg" width="30" height="24" /></p></a><button type="button" class="btn-close btn-close-dark text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body"><div class="navbar-nav main-navbarnav me-auto"><div id="nav-item-334" class="nav-item dropdown"><a class="nav-link dropdown-toggle dropdown-item-334"
+			id="dropdown-menu-334"
+			href="/en/asta/ueber-uns"
+			data-bs-toggle="dropdown"
+			role="button"
+			aria-expanded="false"
+			title="AStA"
+			>
+			
+ AStA
+
+		</a><div class="dropdown-menu" aria-labelledby="dropdown-menu-334"><a class="dropdown-item dropdown-item-1081"
+									href="/en/asta/ueber-uns"
+									title="Der AStA"
+									target="_self"
+									>
+									
+ Der AStA
+
+								</a><a class="dropdown-item dropdown-item-876"
+									href="/en/asta/arbeitsbereiche"
+									title="Arbeitsbereiche"
+									target="_self"
+									>
+									
+ Arbeitsbereiche
+
+								</a><a class="dropdown-item dropdown-item-1125"
+									href="/en/asta/sekretariat"
+									title="Sekretariat"
+									target="_self"
+									>
+									
+ Sekretariat
+
+								</a><a class="dropdown-item dropdown-item-1935"
+									href="/en/asta/meetings"
+									title="Sitzungen"
+									target="_self"
+									>
+									
+ Sitzungen
+
+								</a><hr class="dropdown-divider"><a class="dropdown-item dropdown-item-1891"
+									href="/en/mach-mit"
+									title="Mitmachen!"
+									target="_self"
+									><i class="fa-solid fa-face-smile"></i>  Mitmachen!
+
+								</a><hr class="dropdown-divider"><a class="dropdown-item dropdown-item-1707"
+									href="/en/surveys"
+									title="Surveys"
+									target="_self"
+									>
+									
+ Surveys
+
+								</a><a class="dropdown-item dropdown-item-480"
+									href="/en/news"
+									title="News"
+									target="_self"
+									>
+									
+ News
+
+								</a><a class="dropdown-item dropdown-item-1505"
+									href="/en/ais"
+									title="AStA Informationssystem"
+									target="_self"
+									>
+									
+ AStA Informationssystem
+
+								</a></div></div><div id="nav-item-664" class="nav-item dropdown"><a class="nav-link dropdown-toggle dropdown-item-664"
+			id="dropdown-menu-664"
+			href="/en/student-body"
+			data-bs-toggle="dropdown"
+			role="button"
+			aria-expanded="false"
+			title="Student Body"
+			>
+			
+ Student Body
+
+		</a><div class="dropdown-menu" aria-labelledby="dropdown-menu-664"><a class="dropdown-item dropdown-item-315"
+									href="/en/asta/ueber-uns"
+									title="AStA"
+									target="_self"
+									>
+									
+ AStA
+
+								</a><a class="dropdown-item dropdown-item-1775"
+									href="/en/first-years"
+									title="First-years"
+									target="_self"
+									>
+									
+ First-years
+
+								</a><a class="dropdown-item dropdown-item-1772"
+									href="/en/fachschaften"
+									title="Die Fachschaften"
+									target="_self"
+									>
+									
+ Die Fachschaften
+
+								</a><a class="dropdown-item dropdown-item-326"
+									href="/en/fsk"
+									title="Conference of Faculty Student Councils"
+									target="_self"
+									>
+									
+ Conference of Faculty Student Councils
+
+								</a><a class="dropdown-item dropdown-item-1646"
+									href="/en/lehramtskonferenz"
+									title="Lehramtskonferenz"
+									target="_self"
+									>
+									
+ Lehramtskonferenz
+
+								</a><a class="dropdown-item dropdown-item-490"
+									href="/en/studierendenschaft-menu/student-body/student-parliament"
+									title="Student Parliament"
+									target="_self"
+									>
+									
+ Student Parliament
+
+								</a><a class="dropdown-item dropdown-item-290"
+									href="/en/student-body"
+									title="Student Body"
+									target="_self"
+									>
+									
+ Student Body
+
+								</a><a class="dropdown-item dropdown-item-292"
+									href="/en/studierendenschaft/weitere-gremien"
+									title="Vertretung in weiteren Gremien"
+									target="_self"
+									>
+									
+ Vertretung in weiteren Gremien
+
+								</a><a class="dropdown-item dropdown-item-311"
+									href="/en/studierenenschaft/rechtlicher-rahmen"
+									title="Rechtlicher Rahmen"
+									target="_self"
+									>
+									
+ Rechtlicher Rahmen
+
+								</a><a class="dropdown-item dropdown-item-310"
+									href="/en/student-body/semester-contribution"
+									title="Semester contribution"
+									target="_self"
+									>
+									
+ Semester contribution
+
+								</a><a class="dropdown-item dropdown-item-119"
+									href="/en/studierendenschaft/dokumente"
+									title="Dokumente"
+									target="_self"
+									>
+									
+ Dokumente
+
+								</a></div></div><div id="nav-item-198" class="nav-item dropdown"><a class="nav-link dropdown-toggle dropdown-item-198  parent-active"
+			id="dropdown-menu-198"
+			href="/en/mobilitaet/uebersicht"
+			data-bs-toggle="dropdown"
+			role="button"
+			aria-expanded="false"
+			title="Mobilität"
+			>
+			
+ Mobilität
+
+		</a><div class="dropdown-menu" aria-labelledby="dropdown-menu-198"><a class="dropdown-item dropdown-item-2079  parent-active"
+									href="/en/ticket"
+									title="Deutschland-Semesterticket"
+									target="_self"
+									>
+									
+ Deutschland-Semesterticket
+
+								</a><a class="dropdown-item dropdown-item-1839"
+									href="/en/mobilitaet/emil"
+									title="Emil eCarSharing"
+									target="_self"
+									>
+									
+ Emil eCarSharing
+
+								</a><a class="dropdown-item dropdown-item-495"
+									href="/en/nextbike"
+									title="VRNnextbike"
+									target="_self"
+									>
+									
+ VRNnextbike
+
+								</a></div></div><div id="nav-item-192" class="nav-item dropdown"><a class="nav-link dropdown-toggle dropdown-item-192"
+			id="dropdown-menu-192"
+			href="/en/beratung"
+			data-bs-toggle="dropdown"
+			role="button"
+			aria-expanded="false"
+			title="Beratung"
+			>
+			
+ Beratung
+
+		</a><div class="dropdown-menu" aria-labelledby="dropdown-menu-192"><a class="dropdown-item dropdown-item-1553"
+									href="/en/beratung/diskriminierung"
+									title="Hilfe bei Diskriminierung und Gewalt an der Universität"
+									target="_self"
+									>
+									
+ Hilfe bei Diskriminierung und Gewalt an der Universität
+
+								</a><a class="dropdown-item dropdown-item-187"
+									href="/en/beratung/psychologische-beratungsstelle"
+									title="Psychologische Beratungsstelle"
+									target="_self"
+									>
+									
+ Psychologische Beratungsstelle
+
+								</a><a class="dropdown-item dropdown-item-188"
+									href="/en/pruefungsberatung"
+									title="Prüfungsberatung"
+									target="_self"
+									>
+									
+ Prüfungsberatung
+
+								</a><a class="dropdown-item dropdown-item-181"
+									href="/en/beratung/rechtsberatung"
+									title="Rechtsberatung"
+									target="_self"
+									>
+									
+ Rechtsberatung
+
+								</a><a class="dropdown-item dropdown-item-1945"
+									href="/en/beratung/selbsthilfegruppen"
+									title="Selbsthilfegruppen"
+									target="_self"
+									>
+									
+ Selbsthilfegruppen
+
+								</a><a class="dropdown-item dropdown-item-1892"
+									href="/en/sozialberatung"
+									title="Sozialberatung"
+									target="_self"
+									>
+									
+ Sozialberatung
+
+								</a><a class="dropdown-item dropdown-item-148"
+									href="/en/studieren-mit-kind"
+									title="Studieren mit Kind"
+									target="_self"
+									>
+									
+ Studieren mit Kind
+
+								</a><a class="dropdown-item dropdown-item-1946"
+									href="/en/beratung/universitaere-anlaufstellen"
+									title="Universitäre Anlaufstellen"
+									target="_self"
+									>
+									
+ Universitäre Anlaufstellen
+
+								</a></div></div><div id="nav-item-108" class="nav-item dropdown"><a class="nav-link dropdown-toggle dropdown-item-108"
+			id="dropdown-menu-108"
+			href="/en/angebote/uebersicht"
+			data-bs-toggle="dropdown"
+			role="button"
+			aria-expanded="false"
+			title="Angebote"
+			>
+			
+ Angebote
+
+		</a><div class="dropdown-menu" aria-labelledby="dropdown-menu-108"><a class="dropdown-item dropdown-item-797"
+									href="/en/kultur/asta-cinema"
+									title="AStA-Kino"
+									target="_self"
+									>
+									
+ AStA-Kino
+
+								</a><a class="dropdown-item dropdown-item-118"
+									href="/en/druckerei"
+									title="Printshop"
+									target="_self"
+									>
+									
+ Printshop
+
+								</a><a class="dropdown-item dropdown-item-833"
+									href="/en/hochschulgruppen"
+									title="Hochschulgruppen"
+									target="_self"
+									>
+									
+ Hochschulgruppen
+
+								</a><a class="dropdown-item dropdown-item-1901"
+									href="/en/angebote/japanischer-garten-kaiserslautern"
+									title="Japanischer Garten"
+									target="_self"
+									>
+									
+ Japanischer Garten
+
+								</a><a class="dropdown-item dropdown-item-136"
+									href="/en/angebote/jugendherbergen"
+									title="Jugendherbergen"
+									target="_self"
+									>
+									
+ Jugendherbergen
+
+								</a><a class="dropdown-item dropdown-item-1941"
+									href="/en/kramladenvorplatz"
+									title="Kramladenvorplatz buchen"
+									target="_self"
+									><i class="fa-solid fa-fire-burner"></i>  Kramladenvorplatz buchen
+
+								</a><a class="dropdown-item dropdown-item-1908"
+									href="/en/asta/arbeitsbereiche/referat-sport/angebote/translate-to-english-outdoor-spiele"
+									title="Outdoor-Spiele"
+									target="_self"
+									><i class="fa-solid fa-table-tennis-paddle-ball"></i>  Outdoor-Spiele
+
+								</a><a class="dropdown-item dropdown-item-2152  parent-active"
+									href="/en/ticket"
+									title="Semesterticket"
+									target="_self"
+									>
+									
+ Semesterticket
+
+								</a><a class="dropdown-item dropdown-item-2153"
+									href="/en/socialfund"
+									title="Sozialfonds"
+									target="_self"
+									>
+									
+ Sozialfonds
+
+								</a><a class="dropdown-item dropdown-item-1827"
+									href="/en/sportfoerderung"
+									title="Sportförderung"
+									target="_self"
+									>
+									
+ Sportförderung
+
+								</a><a class="dropdown-item dropdown-item-1894"
+									href="/en/tandem"
+									title="Sprachtandem"
+									target="_self"
+									>
+									
+ Sprachtandem
+
+								</a><a class="dropdown-item dropdown-item-1920"
+									href="/en/garten"
+									title="Studierendengarten"
+									target="_self"
+									>
+									
+ Studierendengarten
+
+								</a><a class="dropdown-item dropdown-item-1921"
+									href="/en/angebote/tauschbibliothek"
+									title="Tauschbibliothek"
+									target="_self"
+									>
+									
+ Tauschbibliothek
+
+								</a><a class="dropdown-item dropdown-item-112"
+									href="/en/verleih"
+									title="Verleih"
+									target="_self"
+									><i class="fas fa-cart-shopping"></i>  Verleih
+
+								</a></div></div><div id="nav-item-1918" class="nav-item"><a class="nav-link"
+									href="/en/mach-mit"
+										target="_self"
+											title="Mitmachen"><i class="fa-solid fa-hand-back-fist"></i>  Mitmachen
+
+								</a></div><div id="nav-item-118" class="nav-item"><a class="nav-link"
+									href="/en/druckerei"
+										target="_self"
+											title="Printshop">
+									
+ Printshop
+
+								</a></div><div id="nav-item-112" class="nav-item"><a class="nav-link"
+									href="/en/verleih"
+										target="_self"
+											title="Verleih"><i class="fas fa-cart-shopping"></i>  Verleih
+
+								</a></div></div></div></div></div></nav><div class="jumbotron 0"><div class="jumbotron-content w-100"><!--TYPO3SEARCH_begin--><!--TYPO3SEARCH_end--></div></div><nav aria-label="breadcrumb" class="breadcrumb-nav"><div class="container"><ol class="breadcrumb rounded-0"><li class="breadcrumb-item"><a href="/en/" title="Home"
+								 >
+								
+	
+			Home
+		
+
+							</a></li><li class="breadcrumb-item"><a href="/en/mobilitaet/uebersicht" title="Mobilität"
+								 >
+								
+	
+			Mobilität
+		
+
+							</a></li><li class="breadcrumb-item"><a href="/en/ticket" title="Deutschland-Semesterticket"
+								 >
+								
+	
+			Deutschland-Semesterticket
+		
+
+							</a></li><li class="breadcrumb-item active" aria-current="page">
+					
+	
+			Deutschland-Semesterticket
+		
+
+				</li></ol></div></nav><div id="page-content" ><main class="main-content"><!--TYPO3SEARCH_begin--><!--TYPO3SEARCH_end--></main></div></div><footer id="page-footer" class=""><div class="footer"><div class="container"><!--TYPO3SEARCH_begin--><!--TYPO3SEARCH_end--><div id="c3088"><!--TYPO3SEARCH_end--></div><div class="container"><div id="c11221"><div class="row"><div class="column col-md-3 col-12"><div id="c11222"><header class="header-11222 h-4"><h4>
+			
+	
+			Gremien
+		
+
+		</h4></header><div id="submenu"><ul class="nav menupages flex-column"><li class="nav-item"><a href="/en/asta/ueber-uns" title="AStA" class="nav-link dropdown-item-315">
+					
+							AStA
+						
+				</a></li><li class="nav-item"><a href="/en/fachschaften/fachschaftsraete" title="Fachschaftsräte" class="nav-link dropdown-item-1773">
+					
+							Fachschaftsräte
+						
+				</a></li><li class="nav-item"><a href="/en/fsk" title="Conference of Faculty Student Councils" class="nav-link dropdown-item-326">
+					
+							Conference of Faculty Student Councils
+						
+				</a></li><li class="nav-item"><a href="/en/lehramtskonferenz" title="Lehramtskonferenz" class="nav-link dropdown-item-1646">
+					
+							Lehramtskonferenz
+						
+				</a></li><li class="nav-item"><a href="/en/studierendenschaft-menu/student-body/student-parliament" title="Student Parliament" class="nav-link dropdown-item-490">
+					
+							Student Parliament
+						
+				</a></li></ul></div></div></div><div class="column col-md-3 col-12"><div id="c11224"><header class="header-11224 h-4"><h4>
+			
+	
+			Beratung und Hilfe
+		
+
+		</h4></header><div class="submenu"><ul class="nav menusubpages flex-column"><li class="nav-item"><a href="/en/beratung/diskriminierung" title="Hilfe bei Diskriminierung und Gewalt an der Universität" class="nav-link">
+					
+							
+							Hilfe bei Diskriminierung und Gewalt an der Universität
+						
+				</a></li><li class="nav-item"><a href="/en/beratung/psychologische-beratungsstelle" title="Psychologische Beratungsstelle" class="nav-link">
+					
+							
+							Psychologische Beratungsstelle
+						
+				</a></li><li class="nav-item"><a href="/en/pruefungsberatung" title="Prüfungsberatung" class="nav-link">
+					
+							
+							Prüfungsberatung
+						
+				</a></li><li class="nav-item"><a href="/en/beratung/rechtsberatung" title="Rechtsberatung" class="nav-link">
+					
+							
+							Rechtsberatung
+						
+				</a></li><li class="nav-item"><a href="/en/beratung/selbsthilfegruppen" title="Selbsthilfegruppen" class="nav-link">
+					
+							
+							Selbsthilfegruppen
+						
+				</a></li><li class="nav-item"><a href="/en/sozialberatung" title="Sozialberatung" class="nav-link">
+					
+							
+							Sozialberatung
+						
+				</a></li><li class="nav-item"><a href="/en/studieren-mit-kind" title="Studieren mit Kind" class="nav-link">
+					
+							
+							Studieren mit Kind
+						
+				</a></li><li class="nav-item"><a href="/en/beratung/universitaere-anlaufstellen" title="Universitäre Anlaufstellen" class="nav-link">
+					
+							
+							Universitäre Anlaufstellen
+						
+				</a></li></ul></div></div></div><div class="column col-md-3 col-12"><div id="c10389" class="pb-5"><header class="header-10389 h-4"><h4>
+			
+	
+			Angebote
+		
+
+		</h4></header><div class="submenu"><ul class="nav menusubpages flex-column"><li class="nav-item"><a href="/en/kultur/asta-cinema" title="AStA-Kino" class="nav-link">
+					
+							
+							AStA-Kino
+						
+				</a></li><li class="nav-item"><a href="/en/druckerei" title="Printshop" class="nav-link">
+					
+							
+							Printshop
+						
+				</a></li><li class="nav-item"><a href="/en/hochschulgruppen" title="Hochschulgruppen" class="nav-link">
+					
+							
+							Hochschulgruppen
+						
+				</a></li><li class="nav-item"><a href="/en/angebote/japanischer-garten-kaiserslautern" title="Japanischer Garten" class="nav-link">
+					
+							
+							Japanischer Garten
+						
+				</a></li><li class="nav-item"><a href="/en/angebote/jugendherbergen" title="Jugendherbergen" class="nav-link">
+					
+							
+							Jugendherbergen
+						
+				</a></li><li class="nav-item"><a href="/en/kramladenvorplatz" title="Kramladenvorplatz buchen" class="nav-link">
+					
+							
+							Kramladenvorplatz buchen
+						
+				</a></li><li class="nav-item"><a href="/en/asta/arbeitsbereiche/referat-sport/angebote/translate-to-english-outdoor-spiele" title="Outdoor-Spiele" class="nav-link">
+					
+							
+							Outdoor-Spiele
+						
+				</a></li><li class="nav-item"><a href="/en/ticket" title="Semesterticket" class="nav-link">
+					
+							
+							Semesterticket
+						
+				</a></li><li class="nav-item"><a href="/en/socialfund" title="Sozialfonds" class="nav-link">
+					
+							
+							Sozialfonds
+						
+				</a></li><li class="nav-item"><a href="/en/sportfoerderung" title="Sportförderung" class="nav-link">
+					
+							
+							Sportförderung
+						
+				</a></li><li class="nav-item"><a href="/en/tandem" title="Sprachtandem" class="nav-link">
+					
+							
+							Sprachtandem
+						
+				</a></li><li class="nav-item"><a href="/en/garten" title="Studierendengarten" class="nav-link">
+					
+							
+							Studierendengarten
+						
+				</a></li><li class="nav-item"><a href="/en/angebote/tauschbibliothek" title="Tauschbibliothek" class="nav-link">
+					
+							
+							Tauschbibliothek
+						
+				</a></li><li class="nav-item"><a href="/en/verleih" title="Verleih" class="nav-link">
+					
+							
+							Verleih
+						
+				</a></li></ul></div></div></div><div class="column col-md-3 col-12"><div id="c11223"><div class="gallery imageorient-0 clearfix" data-ce-columns="1" data-ce-images="1"><div class="0 text-center mx-auto"><div class="row"><div class="col-sm text-center first-figure last-figure"><figure class="image"><img class="img-fluid lazy" alt="asta_2017__logo__white" data-src="https://www.asta.uni-kl.de/fileadmin/private/img/logo/asta_2017__logo__white.svg" width="306" height="142" /></figure></div></div></div></div></div><div id="c10129" class="py-3"><div id="submenu"><ul class="nav menupages flex-column"><li class="nav-item"><a href="/en/contact" title="Contact" class="nav-link dropdown-item-98">
+					
+							Contact
+						
+				</a></li><li class="nav-item"><a href="/en/privacy" title="Privacy" class="nav-link dropdown-item-106">
+					
+							Privacy
+						
+				</a></li><li class="nav-item"><a href="/en/impressum" title="Imprint" class="nav-link dropdown-item-97">
+					
+							Imprint
+						
+				</a></li></ul></div></div><div id="c2463" class="mt-5 footer__socialmedia"><a class="fab fa-facebook-f" aria-hidden="true" href="https://www.facebook.com/asta.tu.k" target="_blank"></a><a class="fab fa-twitter" aria-hidden="true" href="https://www.twitter.com/astatukl" target="_blank"></a><a class="fab fa-instagram" aria-hidden="true" href="https://www.instagram.com/asta.tuk" target="_blank"></a></div></div></div></div></div><div class="container"><div id="c10383"><div class="row pt-5"><div id="s10383-1" class="col-md-6 col-12"><div id="c11651"><p class="small">© <span id="year"></span> AStA TU Kaiserslautern</p><script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script></div></div><div id="s10383-2" class="col-md-6 col-12"></div></div></div></div></div></div></footer><p class="back-to-top st-none" title="to top" style="cursor: pointer;"><i class="fa fa-chevron-circle-up fa-4x"></i><span class="d-none">back-to-top</span></p>
+	
+
+
+
+
+
+
+<script id="powermail_conditions_container" data-condition-uri="https://www.asta.uni-kl.de/en/ticket?type=3132"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/maps2/Resources/Public/JavaScript/jquery.min.js?1709632865"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/maps2/Resources/Public/JavaScript/Leaflet.js?1709632865"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/maps2/Resources/Public/JavaScript/OpenStreetMaps2.js?1709632865"></script>
+<script src="/fileadmin/T3SB/Resources/Public/JS/popper.js?1786027148"></script>
+<script src="/fileadmin/T3SB/Resources/Public/JS/bootstrap.min.js?1786027148"></script>
+
+<script src="fileadmin/T3SB/Resources/Public/JS/jquery.min.js?1786027148"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/powermail/Resources/Public/JavaScript/Libraries/jquery.datetimepicker.min.js?1647595521"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/powermail/Resources/Public/JavaScript/Libraries/parsley.min.js?1647595521"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/powermail/Resources/Public/JavaScript/Powermail/Tabs.min.js?1705945211"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/powermail/Resources/Public/JavaScript/Powermail/Form.min.js?1647595521"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/powermail_cond/Resources/Public/JavaScript/PowermailCondition.min.js?1665402945"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/slick/Resources/Public/JavaScript/slick-1.9.0/slick/slick.min.js?1752842986"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/slick/Resources/Public/JavaScript/randomize.js?1752842986"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/rx_shariff/Resources/Public/JavaScript/shariff.min.js?1635837049"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/femanager/Resources/Public/JavaScript/Validation.min.js?1731327245"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/femanager/Resources/Public/JavaScript/Femanager.min.js?1731327245"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/cart/Resources/Public/JavaScripts/cart.js?1675373863"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/contacts/Resources/Public/JavaScripts/map.js?1675376966"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/lazyload.min.js?1786027149"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/resource_booking/Resources/Public/JavaScript/restrictions.js?1794903578"></script>
+<script src="https://www.asta.uni-kl.de/typo3conf/ext/resource_booking/Resources/Public/JavaScript/review.js?1794899938"></script>
+<script src="fileadmin/private/scripts/stickyheader.js?1661494244"></script>
+<script src="fileadmin/private/scripts/slick/slick.js?1635234091"></script>
+<script src="fileadmin/private/scripts/searchbox.js?1635592570"></script>
+<script src="fileadmin/private/scripts/tagcloud/jquery.tagcloud.js?1635234091"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/jquery.easing.min.js?1786027148"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/baguetteBox.min.js?1786027149"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/glightbox.min.js?1786027149"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/halkaBox.min.js?1786027149"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/swiper-bundle.min.js?1786027150"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/masonry.pkgd.min.js?1786027150"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/jarallax.min.js?1786027150"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/jarallax-video.min.js?1786027150"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/cookieconsent.min.js?1786027150"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/highlight.min.js?1786027148"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/highlight.php.min.js?1786027149"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/bootstrap.bundle.min.js?1786027148"></script>
+<script src="fileadmin/T3SB/Resources/Public/JS/dropdown-fix.js?1786039707"></script>
+<script src="fileadmin/private/scripts/fontawesome/6.2.1/js/all.min.js?1786028080"></script>
+<script src="https://www.asta.uni-kl.de/typo3temp/assets/js/0537b384bec04d8be56427006bfe8709.js?1791216412"></script>
+<script src="/typo3conf/ext/t3sbootstrap/Resources/Public/Contrib/Modernizr/modernizr.js?1671121413"></script>
+<script src="/fileadmin/T3SB/Resources/Public/JS/fontawesome.min.js?1786027149"></script>
+<script src="/typo3conf/ext/t3sbootstrap/Resources/Public/Scripts/bootstrap5-dropdown-ml-hack.js?1671121413"></script>
+<script src="/typo3conf/ext/vehicle_driver_check/Resources/Public/JavaScript/driver-compliance.js?1787304602"></script>
+<script src="/typo3temp/assets/t3sbootstrap_dfe0489f87.js?1786549899"></script>
+
+<script type="application/json" id="resource-booking-restrictions">[{"configurationUid":1,"formUid":176,"startMarker":"abholung","endMarker":"rueckgabe","emailMarker":"e_mail","verificationMode":"none","allowedEmailPatterns":"@*.uni-kl.de,@*.rptu.de","currentIpAllowed":false,"closedWeekdays":[6,7],"minAdvanceDays":7,"earliestBookingDate":"20.12.2026","stock":1,"bookings":[{"start":"2026-12-11T13:00:00+01:00","end":"2026-12-14T13:00:00+01:00"},{"start":"2026-12-15T14:15:00+01:00","end":"2026-12-18T11:15:00+01:00"},{"start":"2027-01-25T10:00:00+01:00","end":"2027-02-01T10:00:00+01:00"},{"start":"2027-04-30T10:00:00+02:00","end":"2027-05-11T14:00:00+02:00"}],"blackouts":[{"title":"Neujahr","mode":"handover_only","start":"2026-01-01","end":"2026-01-01"},{"title":"Karfreitag","mode":"handover_only","start":"2026-04-03","end":"2026-04-03"},{"title":"Ostermontag","mode":"handover_only","start":"2026-04-06","end":"2026-04-06"},{"title":"Tag der Arbeit","mode":"handover_only","start":"2026-05-01","end":"2026-05-01"},{"title":"Christi Himmelfahrt","mode":"handover_only","start":"2026-05-14","end":"2026-05-14"},{"title":"Pfingstmontag","mode":"handover_only","start":"2026-05-25","end":"2026-05-25"},{"title":"Fronleichnam","mode":"handover_only","start":"2026-06-04","end":"2026-06-04"},{"title":"Tag der Deutschen Einheit","mode":"handover_only","start":"2026-10-03","end":"2026-10-03"},{"title":"Allerheiligen","mode":"handover_only","start":"2026-11-01","end":"2026-11-01"},{"title":"1. Weihnachtstag","mode":"handover_only","start":"2026-12-25","end":"2026-12-25"},{"title":"2. Weihnachtstag","mode":"handover_only","start":"2026-12-26","end":"2026-12-26"}],"messages":{"weekdayBlocked":"Pickup or return is not possible on this weekday.","conflict":"Not enough units available in the selected period. Choose a different period.","stockRemaining":"%1$d of %2$d units available","fullBlackout":"Selected period is fully blocked.","summary":"Check the entries:","invalidPickup":"Select a valid pickup date or time.","invalidReturn":"Select a valid return date or time.","past":"Booking requests in the past are not possible.","advance":"Booking request requires at least {0} day(s) advance notice.","bookableFrom":"Bookable from","pickupBlocked":"Pickup is not possible on this day.","returnBlocked":"Return is not possible on this day.","returnAfterPickup":"Return must be after pickup.","emailNotAllowed":"Email address is not approved for booking requests."}},{"configurationUid":2,"formUid":175,"startMarker":"abholung","endMarker":"rueckgabe","emailMarker":"e_mail","verificationMode":"none","allowedEmailPatterns":"@*uni-kl.de,@*rptu.de","currentIpAllowed":false,"closedWeekdays":[6,7],"minAdvanceDays":0,"earliestBookingDate":"13.12.2026","stock":1,"bookings":[],"blackouts":[{"title":"Neujahr","mode":"handover_only","start":"2026-01-01","end":"2026-01-01"},{"title":"Karfreitag","mode":"handover_only","start":"2026-04-03","end":"2026-04-03"},{"title":"Ostermontag","mode":"handover_only","start":"2026-04-06","end":"2026-04-06"},{"title":"Tag der Arbeit","mode":"handover_only","start":"2026-05-01","end":"2026-05-01"},{"title":"Christi Himmelfahrt","mode":"handover_only","start":"2026-05-14","end":"2026-05-14"},{"title":"Pfingstmontag","mode":"handover_only","start":"2026-05-25","end":"2026-05-25"},{"title":"Fronleichnam","mode":"handover_only","start":"2026-06-04","end":"2026-06-04"},{"title":"Tag der Deutschen Einheit","mode":"handover_only","start":"2026-10-03","end":"2026-10-03"},{"title":"Allerheiligen","mode":"handover_only","start":"2026-11-01","end":"2026-11-01"},{"title":"1. Weihnachtstag","mode":"handover_only","start":"2026-12-25","end":"2026-12-25"},{"title":"2. Weihnachtstag","mode":"handover_only","start":"2026-12-26","end":"2026-12-26"},{"title":"Neujahr","mode":"handover_only","start":"2027-01-01","end":"2027-01-01"},{"title":"Karfreitag","mode":"handover_only","start":"2027-03-26","end":"2027-03-26"},{"title":"Ostermontag","mode":"handover_only","start":"2027-03-29","end":"2027-03-29"},{"title":"Tag der Arbeit","mode":"handover_only","start":"2027-05-01","end":"2027-05-01"},{"title":"Christi Himmelfahrt","mode":"handover_only","start":"2027-05-06","end":"2027-05-06"},{"title":"Pfingstmontag","mode":"handover_only","start":"2027-05-17","end":"2027-05-17"},{"title":"Fronleichnam","mode":"handover_only","start":"2027-05-27","end":"2027-05-27"},{"title":"Tag der Deutschen Einheit","mode":"handover_only","start":"2027-10-03","end":"2027-10-03"},{"title":"Allerheiligen","mode":"handover_only","start":"2027-11-01","end":"2027-11-01"},{"title":"1. Weihnachtstag","mode":"handover_only","start":"2027-12-25","end":"2027-12-25"},{"title":"2. Weihnachtstag","mode":"handover_only","start":"2027-12-26","end":"2027-12-26"}],"messages":{"weekdayBlocked":"Pickup or return is not possible on this weekday.","conflict":"Not enough units available in the selected period. Choose a different period.","stockRemaining":"%1$d of %2$d units available","fullBlackout":"Selected period is fully blocked.","summary":"Check the entries:","invalidPickup":"Select a valid pickup date or time.","invalidReturn":"Select a valid return date or time.","past":"Booking requests in the past are not possible.","advance":"Booking request requires at least {0} day(s) advance notice.","bookableFrom":"Bookable from","pickupBlocked":"Pickup is not possible on this day.","returnBlocked":"Return is not possible on this day.","returnAfterPickup":"Return must be after pickup.","emailNotAllowed":"Email address is not approved for booking requests."}}]</script>
+
+</body>
+</html>

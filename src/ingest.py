@@ -107,6 +107,9 @@ def clean_text(text):
         line = re.sub(r"(\s;\s)+", " ; ", line).strip(" ;")
         if len(line) < 3 or (len(line) < 80 and BOILERPLATE.search(line)):
             continue
+        # browser "Save as PDF" header/footer: "12/13/26, 1:27 PM <title>" and the page URL
+        if re.match(r"^\d{1,2}/\d{1,2}/\d{2}, \d{1,2}:\d{2}\s?(AM|PM)", line) or re.match(r"^https?://\S+$", line):
+            continue
         lines.append(line)
     return "\n".join(lines)
 
@@ -153,11 +156,12 @@ def make_chunks(sentences, chunk_words=config.CHUNK_WORDS, overlap=config.CHUNK_
 # STEP 5: regex NER (domain entities that spaCy misses or labels wrongly)
 # ---------------------------------------------------------------------------
 
-NUM = r"\d{1,3}(?:[.,]\d{3})+(?:,\d{2})?|\d+(?:[.,]\d{1,2})?"
+NUM = r"\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d+(?:[.,]\d{1,2})?"
 REGEX_ENTITIES = {
     "MONEY_EUR": re.compile(rf"€\s?(?:{NUM})|(?:{NUM})\s?(?:€|euros?\b|EUR\b)|EUR\s?(?:{NUM})", re.I),
     "DAYS": re.compile(r"(?<![\d.])\d+(?:\.\d+)?\s+(?:full\s+|working\s+|half[- ])?(?:working\s+)?days?\b|(?<![\d.])\d+\s+full\b(?=\s+or)", re.I),
     "HOURS_PER_WEEK": re.compile(r"\b\d+\s+hours?\s+(?:per|a|each)\s+week\b", re.I),
+    "DEADLINE": re.compile(r"\bwithin (?:the first |a |one )?(?:(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|fourteen)\s+)?(?:working )?(?:days?|weeks?)\b", re.I),
     "YEAR": re.compile(r"\b(?:19|20)\d{2}(?:/\d{2,4})?\b"),
     "SEMESTER": re.compile(r"\b(?:winter|summer)\s+semester(?:\s+\d{4}(?:/\d{2,4})?)?\b", re.I),
     "LAW": re.compile(r"(?:Section|§)\s?\d+[a-z]?(?:\s?(?:AufenthG|of the Residence Act))?", re.I),
@@ -167,9 +171,26 @@ REGEX_ENTITIES = {
                                 r"\bEEA\b|\bSwiss nationals\b|\bSwitzerland\b)", re.I),
 }
 
+WORD_NUMBERS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+                "nine": 9, "ten": 10, "fourteen": 14}
+
+def deadline_days(text):
+    """'within two weeks' -> 14 ; 'within the first ten days' -> 10 ; 'within a week' -> 7"""
+    t = text.lower()
+    m = re.search(r"(\d+|one|two|three|four|five|six|seven|eight|nine|ten|fourteen)\s+(?:working )?(day|week)", t)
+    if m:
+        n = int(m.group(1)) if m.group(1).isdigit() else WORD_NUMBERS[m.group(1)]
+        return float(n * (7 if m.group(2) == "week" else 1))
+    if re.search(r"within (?:a|one) week", t):
+        return 7.0
+    return None
+
+
 def to_number(s):
     """'11,904' -> 11904 ; '208,80' -> 208.8 ; '11.904' -> 11904 ; '13.90' -> 13.9"""
     s = re.sub(r"[^\d.,]", "", s)
+    if re.fullmatch(r"\d{1,3}(,\d{3})+\.\d{2}", s):          # 1,500.00
+        return float(s.replace(",", ""))
     if re.fullmatch(r"\d{1,3}(,\d{3})+", s):
         return float(s.replace(",", ""))
     if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d{2})?", s):
@@ -224,6 +245,15 @@ ATTRIBUTES = {
     "minimum_wage":           (r"minimum wage", "MONEY_EUR"),
     "minijob_limit":          (r"minijob|mini-job", "MONEY_EUR"),
     "residence_permit_deadline": (r"residence permit", "DAYS"),
+    # added with the dataset extension (housing, registration, visa, costs)
+    "registration_deadline":  (r"regist(?:er|ration)|anmeldung|b(?:ü|ue)rgeramt|citizens?['’]? (?:office|centre)|place of residence", "DEADLINE"),
+    "visa_fee":               (r"visa (?:application )?fees?|pay the visa fees", "MONEY_EUR"),
+    "residence_permit_fee":   (r"fees may add up|new residence permit|extension of a residence permit|residence ordinance", "MONEY_EUR"),
+    "living_costs":           (r"living (?:costs|expenses)|cost of living|need €?\d|budget", "MONEY_EUR"),
+    "rent":                   (r"\brent\b|rental|accommodation|room|flat|housing", "MONEY_EUR"),
+    "semester_contribution":  (r"semester (?:contribution|fee)|administration fee|student services|social fee|studierendenwerk|studentenwerk", "MONEY_EUR"),
+    # not facts we track: a value next to one of these labels is NOT linked to a tracked attribute
+    "_other":                 (r"groceries|food|broadcasting|gez|mobile|phone|internet|income|earn|deposit|excess|leisure|gym|books|materials|\bprivate (?:health )?insurance", "MONEY_EUR"),
 }
 
 def value_unit(entity_text, sentence, end_pos):
@@ -261,9 +291,13 @@ def _nearest_attribute(text, ent, value_type):
                 d = ent["start"] - m.end()
                 if d > MAX_KEYWORD_BEFORE:
                     continue
+                if re.search(r"[A-Za-z]{3,}[A-Za-z ()/-]{0,30}:\s", text[m.end():ent["start"]]) and attr != "_other":
+                    continue                                   # another "Label:" stands between keyword and value
             elif m.start() >= ent["end"]:
                 d = (m.start() - ent["end"]) * 3 + 1      # +1: on a tie the keyword BEFORE wins
-                if d > MAX_KEYWORD_AFTER * 3:
+                # deadlines are often written first: "Within the first ten days ..., you have to register"
+                limit = 120 * 3 if value_type == "DEADLINE" else MAX_KEYWORD_AFTER * 3
+                if d > limit:
                     continue
             else:
                 d = 0
@@ -282,14 +316,31 @@ def extract_relations(sentence, doc_year, context=""):
     groups = [e for e in ents if e["label"] == "STUDENT_GROUP"]
     sentence_groups = sorted({normalise_group(g["text"]) for g in groups} - {None})
     rels = []
+    money = sorted([e for e in ents if e["label"] == "MONEY_EUR"], key=lambda e: e["start"])
+    in_range = set()
+    for a, b in zip(money, money[1:]):
+        if re.fullmatch(r"\s*(?:-|–|to|and)\s*", text[a["end"]:b["start"]], re.I):
+            in_range.update({a["start"], b["start"]})
+    # "€141-146" (second number without currency sign) and "between 125 and 150 euros"
+    for m in re.finditer(r"(?:€\s?(\d[\d.,]*)\s*(?:-|–)\s*€?\s?(\d[\d.,]*))|(?:(\d[\d.,]*)\s*(?:-|–|to|and)\s*(?:€\s?)?(\d[\d.,]*)\s*(?:€|euros?|EUR))", text, re.I):
+        for e in money:
+            if e["start"] <= m.start(1) < e["end"] or e["start"] <= m.start(2) < e["end"] or m.start() <= e["start"] < m.end():
+                in_range.add(e["start"])
     for e in ents:
-        if e["label"] not in ("MONEY_EUR", "DAYS", "HOURS_PER_WEEK"):
+        if e["label"] not in ("MONEY_EUR", "DAYS", "HOURS_PER_WEEK", "DEADLINE"):
             continue
         attr = _nearest_attribute(text, e, e["label"])
-        if attr is None:
+        if attr is None or attr == "_other":
             continue
-        value = to_number(re.search(r"\d[\d.,]*", e["text"]).group(0))
-        unit = value_unit(e["text"], text, e["end"])
+        if e["label"] == "DEADLINE":
+            value, unit = deadline_days(e["text"]), "days_deadline"
+            if value is None:
+                continue
+        else:
+            value = to_number(re.search(r"\d[\d.,]*", e["text"]).group(0))
+            unit = value_unit(e["text"], text, e["end"])
+        if attr == "tuition_fee" and value and value < 400 and unit in ("eur", "eur_per_semester"):
+            attr = "semester_contribution"      # small "semester fees" (≈ 150-350 €) are administration / student-services fees, not tuition
         if attr == "residence_permit_deadline" and "within" not in text[max(0, e["start"] - 20):e["start"]].lower():
             continue
         if attr == "work_days_limit" and (unit not in ("days", "half_days")
@@ -308,6 +359,7 @@ def extract_relations(sentence, doc_year, context=""):
             "year_in_sentence": year,
             "reference_year": year or doc_year,
             "student_group": group or "unspecified",
+            "is_range": e["start"] in in_range,
             "sentence": sentence,
         })
     return rels
@@ -376,10 +428,10 @@ def classify_document(clf, chunk_texts):
 # Processing one document (used for the initial build and for uploads)
 # ---------------------------------------------------------------------------
 
-def process_document(doc_id, text, meta):
+def process_document(doc_id, text, meta, chunk_words=None):
     text = clean_text(text)
     sentences = split_sentences(text)
-    chunks = make_chunks(sentences)
+    chunks = make_chunks(sentences, chunk_words or config.CHUNK_WORDS)
     ref_year = reference_year(text)
     doc = {
         "doc_id": doc_id, **meta,
@@ -473,7 +525,7 @@ def append_csv(path, rows, fieldnames):
 
 
 RELATION_FIELDS = ["chunk_id", "doc_id", "organisation", "doc_type", "url", "attribute", "value", "unit",
-                   "value_text", "year_in_sentence", "reference_year", "student_group", "sentence"]
+                   "value_text", "year_in_sentence", "reference_year", "student_group", "is_range", "sentence"]
 
 
 def add_document(path, organisation="Uploaded by user", url=None, doc_type=None):
@@ -536,6 +588,17 @@ def collection_inputs():
             "url": f"file://data/structured/{csv_path.name}", "organisation": "Curated facts table (sources per row)",
             "source_type": "curated", "topic_hint": "mixed", "fetched_at": "curated 2026-12-13",
             "doc_type": "official", "format": "csv", "collection": "curated_csv"}
+
+
+def build_in_memory(chunk_words, overlap=config.CHUNK_OVERLAP_SENTENCES):
+    """Same processing as build_all() but nothing is written to disk (used for the chunk-size experiment)."""
+    old = config.CHUNK_OVERLAP_SENTENCES
+    all_chunks, all_rels = [], []
+    for doc_id, text, meta in collection_inputs():
+        _, chunks, rels = process_document(doc_id, text, meta, chunk_words=chunk_words)
+        all_chunks.extend(chunks); all_rels.extend(rels)
+    mark_duplicates(all_chunks)
+    return all_chunks, all_rels
 
 
 def build_all(verbose=True):

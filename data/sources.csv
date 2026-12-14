@@ -24,3 +24,26 @@ expatrio_blocked,https://www.expatrio.com/about-germany/blocked-amount-2025,Expa
 studyeu_blocked,https://www.study.eu/article/germany-blocked-bank-accounts-for-students-guide,study.eu,commercial,blocked_account,html
 applyboard_blocked,https://assist.applyboard.com/hc/en-us/articles/32833954417933-Germany-Blocked-Account-2026-Amount-How-to-Open-One,ApplyBoard,commercial,blocked_account,html
 expatica_blocked,https://www.expatica.com/de/moving/visas/blocked-account-germany-2174942/,Expatica,commercial,blocked_account;visa,html
+uhd_residence_registration,https://www.uni-heidelberg.de/en/residence-registration,Heidelberg University,university,registration,html
+uhd_first_days,https://uni-heidelberg.de/courses/prospective/admission_int/guide/your_first_few_days.html,Heidelberg University,university,registration;residence_permit,html
+uhd_graduate_entry,https://www.graduateacademy.uni-heidelberg.de/promovieren/einreise_en.html,Heidelberg University Graduate Academy,university,registration;visa,html
+uhd_residence_permit,https://www.uni-heidelberg.de/en/regulations-for-international-students-residence-permit,Heidelberg University,university,residence_permit,html
+uhd_housing,https://www.uni-heidelberg.de/en/study/international-studies/studying-in-heidelberg/destination-heidelberg/housing,Heidelberg University,university,housing,html
+stw_servicepackage,https://www.stw.uni-heidelberg.de/en/student-living/servicepackage/,Studierendenwerk Heidelberg,university,housing;health_insurance,html
+srh_accommodation,https://www.srh-university.de/en/your-studies/accommodation/,SRH University,university,housing,html
+srh_international_office,https://www.srh-university.de/en/extra-pages/ex-io-hidden-pages/ex-heidelberg/international-office/,SRH University,university,visa;residence_permit,html
+miig_visa_studying,https://www.make-it-in-germany.com/en/visa-residence/types/studying,Make it in Germany,government,visa,html
+sig_visa,https://www.study-in-germany.de/en/plan-your-studies/requirements/visa/,Study in Germany (DAAD),government,visa,html
+daad_visa,https://www.daad.de/en/studying-in-germany/living-in-germany/visa/,DAAD,government,visa,html
+daad_health_insurance,https://www.daad.de/en/studying-in-germany/living-in-germany/health-insurance/,DAAD,government,health_insurance,html
+tud_health_insurance,https://www.tu-darmstadt.de/studieren/studieninteressierte/internationale_studieninteressierte/austauschprogramme_inbound/artikel_details_de_en_77952.en.jsp,TU Darmstadt,university,health_insurance,html
+daad_finances,https://www.daad.de/en/studying-in-germany/living-in-germany/finances/,DAAD,government,finance;blocked_account,html
+educations_student_life,https://www.educations.com/countries/germany/student-life,educations.com,commercial,finance;health_insurance,html
+thelocal_costs,https://www.thelocal.de/20260424/explained-how-much-does-it-cost-to-study-in-germany-in-2026,The Local,commercial,finance;blocked_account,html
+bw_tuition_fees,https://mwk.baden-wuerttemberg.de/de/hochschulen-studium/studieren-in-bw/studienfinanzierung/gebuehren-fuer-internationale-studierende-und-zweitstudium/tuition-fees-for-international-students,Baden-Württemberg Ministry of Science,government,fees,html
+tuebingen_tuition,https://uni-tuebingen.de/en/study/organizing-your-studies/fees/tuition-fees/,University of Tübingen,university,fees,html
+hn_expenses,https://www.hs-heilbronn.de/expenses,Heilbronn University,university,fees;finance;health_insurance,html
+stura_semesterticket,https://www.stura.uni-heidelberg.de/public-transport-semester-ticket/?lang=en,Heidelberg Student Council (StuRa),university,semester_ticket,html
+stura_deutschlandticket,https://www.stura.uni-heidelberg.de/deutschlandticket-2/?lang=en,Heidelberg Student Council (StuRa),university,semester_ticket,html
+kl_semesterticket,https://www.asta.uni-kl.de/en/ticket,AStA RPTU Kaiserslautern,university,semester_ticket,html
+miig_visa_studying_pdf,https://www.make-it-in-germany.com/pdf-visa-studying,Make it in Germany,government,visa,pdf

@@ -1,0 +1,2420 @@
+[
+ {
+  "qid": "q01",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 4.42,
+  "intent": "exact",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "According to the evidence provided, international students in Germany are generally allowed to work up to 20 hours per week during the academic term, with additional possibilities during summer breaks. This aligns with the information given in [4], stating that non-EU/EEC students are allowed to work 140 full or 280 half days per year. However, it's important to note that specific regulations might vary depending on the institution and the type of work being done. For instance, students employed by their university as student assistants are exempt from time restrictions related to their studies. Additionally, students with EU/EEA or Swiss citizenship enjoy similar rights to German students. It's advisable to consult either the Bundesagentur f\u00fcr Arbeit or directly contact the KVR for detailed guidance on current",
+  "draft": "According to the evidence provided, international students in Germany are generally allowed to work up to 20 hours per week during the academic term, with additional possibilities during summer breaks. This aligns with the information given in [4], stating that non-EU/EEC students are allowed to work 140 full or 280 half days per year. However, it's important to note that specific regulations might vary depending on the institution and the type of work being done. For instance, students employed by their university as student assistants are exempt from time restrictions related to their studies. Additionally, students with EU/EEA or Swiss citizenship enjoy similar rights to German students. It's advisable to consult either the Bundesagentur f\u00fcr Arbeit or directly contact the KVR for detailed guidance on current",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "minority",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q02",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.69,
+  "intent": "exact",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 0.6,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "A Sperrkonto, also known as a blocked account, is a special type of bank account specifically designed for international students and others seeking visas in Germany. It serves as proof of sufficient financial resources needed for living expenses during their stay in the country. According to various sources including Expatrio, Expatica, and study.eu, opening such an account demonstrates to German authorities that the applicant has adequate funds to support themselves financially while studying or working in Germany.",
+  "draft": "A Sperrkonto, also known as a blocked account, is a special type of bank account specifically designed for international students and others seeking visas in Germany. It serves as proof of sufficient financial resources needed for living expenses during their stay in the country. According to various sources including Expatrio, Expatica, and study.eu, opening such an account demonstrates to German authorities that the applicant has adequate funds to support themselves financially while studying or working in Germany.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q03",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.28,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "According to Heidelberg University, employment as a student assistant at the university (Studentische Hilfskraft) can be undertaken in addition to the 140 working day rule. [1]",
+  "draft": "According to Heidelberg University, employment as a student assistant at the university (Studentische Hilfskraft) can be undertaken in addition to the 140 working day rule. [1]",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q04",
+  "category": "exact",
+  "answerable": true,
+  "decision": "abstain",
+  "abstained": true,
+  "support_ratio": 1.0,
+  "seconds": 0.45,
+  "intent": "exact",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": false,
+  "citation_precision": null,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Not found in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q05",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.29,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "The SRH University requires a minimum TOEFL iBT score of 87 for direct entry into their International Management program. This can be seen in Evidence [1], where it states \"If the GPA, subject or language requirements are not fully met for direct entry into the programme, we offer a 1-semester PreMaster programme at the SRH International College.\"",
+  "draft": "The SRH University requires a minimum TOEFL iBT score of 87 for direct entry into their International Management program. This can be seen in Evidence [1], where it states \"If the GPA, subject or language requirements are not fully met for direct entry into the programme, we offer a 1-semester PreMaster programme at the SRH International College.\"",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q06",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 0.81,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "SRH accepts a PTE Academic score of 59 overall for International Business Administration.",
+  "draft": "SRH accepts a PTE Academic score of 59 overall for International Business Administration.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q07",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.14,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Heidelberg University uses the evaluation framework provided by the Central Office for Foreign Education (Zentralstelle f\u00fcr ausl\u00e4ndisches Bildungswesen, ZAB).",
+  "draft": "Heidelberg University uses the evaluation framework provided by the Central Office for Foreign Education (Zentralstelle f\u00fcr ausl\u00e4ndisches Bildungswesen, ZAB).",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q08",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.51,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.0,
+  "retrieved_any_relevant": false,
+  "outdated_unflagged": false,
+  "answer": "SRH recommends blocked account providers listed by CBS International Business School, but they do not explicitly state any particular ones. The information provided indicates that blocked accounts are available in Germany and other countries with various conditions, including fees and accessibility through online platforms.",
+  "draft": "SRH recommends blocked account providers listed by CBS International Business School, but they do not explicitly state any particular ones. The information provided indicates that blocked accounts are available in Germany and other countries with various conditions, including fees and accessibility through online platforms.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q09",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.28,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.0,
+  "retrieved_any_relevant": false,
+  "outdated_unflagged": false,
+  "answer": "Your statutory health insurance covers all visits to doctors in Germany, provided they are not made to a private physician. This coverage applies regardless of whether you're visiting a public or private healthcare provider. [1]",
+  "draft": "Your statutory health insurance covers all visits to doctors in Germany, provided they are not made to a private physician. This coverage applies regardless of whether you're visiting a public or private healthcare provider. [1]",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q10",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.89,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.6666666666666666,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Yes, as stated by SRH University, every person in Germany is required to have health insurance, including students. Additionally, according to DAAD, it's important to check the requirements for health insurance before enrolling at a German university. Therefore, yes, you will need health insurance to enroll at a German university.",
+  "draft": "Yes, as stated by SRH University, every person in Germany is required to have health insurance, including students. Additionally, according to DAAD, it's important to check the requirements for health insurance before enrolling at a German university. Therefore, yes, you will need health insurance to enroll at a German university.",
+  "conflicts": [
+   {
+    "attribute": "health insurance cost",
+    "type": "genuine",
+    "preferred_value": 110.0,
+    "other_value": 148.0
+   },
+   {
+    "attribute": "health insurance cost",
+    "type": "genuine",
+    "preferred_value": 110.0,
+    "other_value": 300.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the health insurance cost; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q11",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.07,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Statutory student health insurance costs between 125 and 150 euros per month in Darmstadt according to TU Darmstadt. [1]",
+  "draft": "Statutory student health insurance costs between 125 and 150 euros per month in Darmstadt according to TU Darmstadt. [1]",
+  "conflicts": [
+   {
+    "attribute": "health insurance cost",
+    "type": "genuine",
+    "preferred_value": 110.0,
+    "other_value": 148.0
+   },
+   {
+    "attribute": "health insurance cost",
+    "type": "genuine",
+    "preferred_value": 110.0,
+    "other_value": 300.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the health insurance cost; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q12",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.87,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "To get from Frankfurt Airport to Heidelberg, you have two options: taking a train or using private shuttle services. According to SRH University's information, it takes about 80 kilometers to reach Heidelberg by train from Frankfurt Airport Station. Alternatively, there is also a good train connection available. [1]",
+  "draft": "To get from Frankfurt Airport to Heidelberg, you have two options: taking a train or using private shuttle services. According to SRH University's information, it takes about 80 kilometers to reach Heidelberg by train from Frankfurt Airport Station. Alternatively, there is also a good train connection available. [1]",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q13",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 4.29,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "The SRH University's application process is straightforward and well-structured, allowing applicants to navigate through it easily. According to the evidence provided:\n\n1. **Application**: Applicants can initiate their application by using the university's online portal. They must then upload all necessary documents upon acceptance.\n   \n2. **Admission Criteria**: The specific admission and enrolment criteria for courses at SRH University are detailed in the \"Admission and Enrolment Regulations\" document, available starting from summer semester 2022.\n\n3. **Interviews/Selection Processes**: For those who meet the admission requirements, they may be invited for interviews or selection processes.\n\nThese steps outline the key components of the SRH application process, ensuring that applicants have clear guidance throughout the application journey.",
+  "draft": "The SRH University's application process is straightforward and well-structured, allowing applicants to navigate through it easily. According to the evidence provided:\n\n1. **Application**: Applicants can initiate their application by using the university's online portal. They must then upload all necessary documents upon acceptance.\n   \n2. **Admission Criteria**: The specific admission and enrolment criteria for courses at SRH University are detailed in the \"Admission and Enrolment Regulations\" document, available starting from summer semester 2022.\n\n3. **Interviews/Selection Processes**: For those who meet the admission requirements, they may be invited for interviews or selection processes.\n\nThese steps outline the key components of the SRH application process, ensuring that applicants have clear guidance throughout the application journey.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q14",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 3.09,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Yes, according to [1], SRH University, you can bring your family to Germany. Additionally, [2] states that \"you and your families can enter and stay in Germany without a visa or residence permit.\" Furthermore, [4] mentions that a letter of obligation (\"Verpflichtungserkl\u00e4rung\") allows a family member or friend to be financially responsible for you during your studies in Germany. Lastly, [5] highlights that fully funded scholarships are available in Germany, making it easier for international students to cover their living expenses.",
+  "draft": "Yes, according to [1], SRH University, you can bring your family to Germany. Additionally, [2] states that \"you and your families can enter and stay in Germany without a visa or residence permit.\" Furthermore, [4] mentions that a letter of obligation (\"Verpflichtungserkl\u00e4rung\") allows a family member or friend to be financially responsible for you during your studies in Germany. Lastly, [5] highlights that fully funded scholarships are available in Germany, making it easier for international students to cover their living expenses.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q15",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.98,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "If you lose your passport while living and studying in Germany, you should first contact the embassy to apply for a new one. However, you can also take a copy of your passport with you. Additionally, you may need to apply for a residence permit before your entrance visa expires, which is typically within three months of arrival in Germany.",
+  "draft": "If you lose your passport while living and studying in Germany, you should first contact the embassy to apply for a new one. However, you can also take a copy of your passport with you. Additionally, you may need to apply for a residence permit before your entrance visa expires, which is typically within three months of arrival in Germany.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q16",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.79,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Yes, according to the information provided, you are allowed to stay in the Schengen area countries while your residence permit is valid. This aligns with the statement from SRH University that mentions it's possible for citizens of Andorra, Brazil, El Salvador, Honduras, Monaco, and San Marino to apply for a residence permit for the purpose of studying after arriving in Germany. Therefore, you can indeed travel to other Schengen countries during the validity period of your residence permit.",
+  "draft": "Yes, according to the information provided, you are allowed to stay in the Schengen area countries while your residence permit is valid. This aligns with the statement from SRH University that mentions it's possible for citizens of Andorra, Brazil, El Salvador, Honduras, Monaco, and San Marino to apply for a residence permit for the purpose of studying after arriving in Germany. Therefore, you can indeed travel to other Schengen countries during the validity period of your residence permit.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the residence permit deadline; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q17",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.64,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "According to the evidence provided, a German residence permit generally becomes invalid if the holder remains outside Germany for more than six months, regardless of the original expiry date. Therefore, you cannot remain outside Germany for longer than six months without risking the invalidation of your residence permit.",
+  "draft": "According to the evidence provided, a German residence permit generally becomes invalid if the holder remains outside Germany for more than six months, regardless of the original expiry date. Therefore, you cannot remain outside Germany for longer than six months without risking the invalidation of your residence permit.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the residence permit deadline; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q18",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.61,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "After graduating, you can start looking for jobs in Germany by exploring various options provided by organizations like the German Student Services Association, the Federal Office for Migration and Refugees, and local immigration offices. These resources offer guidance on finding suitable positions based on your field of study and help with navigating the employment landscape in Germany. Additionally, educational institutions provide insights into how to gain valuable work experience and improve your German language skills before entering the job market.",
+  "draft": "After graduating, you can start looking for jobs in Germany by exploring various options provided by organizations like the German Student Services Association, the Federal Office for Migration and Refugees, and local immigration offices. These resources offer guidance on finding suitable positions based on your field of study and help with navigating the employment landscape in Germany. Additionally, educational institutions provide insights into how to gain valuable work experience and improve your German language skills before entering the job market.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q19",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 4.42,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.4,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "The blocked account amount required in 2026 is \u20ac11,904 per year or \u20ac992 per month. This information can be found in multiple sources including Expatrio (2026), where it states \"Here's a quick overview of the new and previous amounts required for the Blocked Account: Year  ;  Monthly Amount  ;  Annual Amount 2026  ;  \u20ac992  ;  \u20ac11,904\" and CBS International Business School (2026), which confirms this with \"Germany blocked account amount (2025/2026)\" stating \"The required amount is currently \u20ac11,904 per year, equivalent to \u20ac992 per month.\"",
+  "draft": "The blocked account amount required in 2026 is \u20ac11,904 per year or \u20ac992 per month. This information can be found in multiple sources including Expatrio (2026), where it states \"Here's a quick overview of the new and previous amounts required for the Blocked Account: Year  ;  Monthly Amount  ;  Annual Amount 2026  ;  \u20ac992  ;  \u20ac11,904\" and CBS International Business School (2026), which confirms this with \"Germany blocked account amount (2025/2026)\" stating \"The required amount is currently \u20ac11,904 per year, equivalent to \u20ac992 per month.\"",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q20",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.1,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.25,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": false,
+  "answer": "According to Expatica's information, a student needs to show at least \u20ac992 per month in 2026 to meet the financial requirement for the student route under Section 16b. Additionally, DAAD estimates that students need \u20ac900-1,200 per month, depending on their living situation and lifestyle.",
+  "draft": "According to Expatica's information, a student needs to show at least \u20ac992 per month in 2026 to meet the financial requirement for the student route under Section 16b. Additionally, DAAD estimates that students need \u20ac900-1,200 per month, depending on their living situation and lifestyle.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q21",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.73,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Since January 2026, the German minimum wage has been set at 13.90 EUR per hour. This information comes from the DAAD's statement that \"In cities like Munich or Hamburg, hourly wages are usually higher, but so is the cost of living.\" Additionally, educations.com provides an estimate of monthly living expenses ranging from \u20ac900 to \u20ac1,200, indicating that the minimum wage is indeed part of these costs.",
+  "draft": "Since January 2026, the German minimum wage has been set at 13.90 EUR per hour. This information comes from the DAAD's statement that \"In cities like Munich or Hamburg, hourly wages are usually higher, but so is the cost of living.\" Additionally, educations.com provides an estimate of monthly living expenses ranging from \u20ac900 to \u20ac1,200, indicating that the minimum wage is indeed part of these costs.",
+  "conflicts": [
+   {
+    "attribute": "minimum wage",
+    "type": "likely_outdated",
+    "preferred_value": 13.9,
+    "other_value": 12.82
+   },
+   {
+    "attribute": "minimum wage",
+    "type": "likely_outdated",
+    "preferred_value": 13.9,
+    "other_value": 13.5
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q22",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 3.94,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.75,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": true,
+  "conflict_detected": true,
+  "answer": "Yes, according to the information provided by the University of Marburg (2024), the current work limit for non-EU students is 120 full days or 240 half days annually. This aligns with the statement that \"International students who do not come from the EU, EEA or Switzerland are currently allowed to work 120 full days or 240 half days a year.\" Additionally, it matches the general rule mentioned by Heidelberg University regarding EU citizens, stating that they can work up to 20 hours per week during the semester. Therefore, the 120-day work limit remains applicable for non-EU students as well.",
+  "draft": "Yes, according to the information provided by the University of Marburg (2024), the current work limit for non-EU students is 120 full days or 240 half days annually. This aligns with the statement that \"International students who do not come from the EU, EEA or Switzerland are currently allowed to work 120 full days or 240 half days a year.\" Additionally, it matches the general rule mentioned by Heidelberg University regarding EU citizens, stating that they can work up to 20 hours per week during the semester. Therefore, the 120-day work limit remains applicable for non-EU students as well.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q23",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.48,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "Non-EU students can now work for 140 full days or 280 half days per year starting from March 2024. This information comes from the University of Marburg's guidelines ([2]).",
+  "draft": "Non-EU students can now work for 140 full days or 280 half days per year starting from March 2024. This information comes from the University of Marburg's guidelines ([2]).",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q24",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.06,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "The blocked account amount in 2022 was \u20ac861 per month, equivalent to \u20ac10,332 per year.",
+  "draft": "The blocked account amount in 2022 was \u20ac861 per month, equivalent to \u20ac10,332 per year.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q25",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.87,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": false,
+  "answer": "The current tax-free minijob limit per month is 556 EUR according to the DAAD (2026). This information comes directly from the DAAD's document stating that students can hold a minijob and earn up to 556 EUR per month without having to pay taxes.",
+  "draft": "The current tax-free minijob limit per month is 556 EUR according to the DAAD (2026). This information comes directly from the DAAD's document stating that students can hold a minijob and earn up to 556 EUR per month without having to pay taxes.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the minijob earnings limit; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q26",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.39,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "According to LMU Munich (2005), international students may work up to 140 working days or 280 half-days a year without an additional work permit since 2005.",
+  "draft": "According to LMU Munich (2005), international students may work up to 140 working days or 280 half-days a year without an additional work permit since 2005.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "minority",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q27",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.95,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.5,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.0,
+  "retrieved_any_relevant": false,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "According to the information provided, the work limit on the SRH University page is 182 calendar days (26 weeks), while the work limit on the DAAD page is 140 full days or 280 half days per year. Therefore, the work limit differs between the two pages.",
+  "draft": "According to the information provided, the work limit on the SRH University page is 182 calendar days (26 weeks), while the work limit on the DAAD page is 140 full days or 280 half days per year. Therefore, the work limit differs between the two pages.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "minority",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": [
+   "No evidence close enough to answer: \"Is the work limit on the SRH page the same as on the DAAD page?\""
+  ]
+ },
+ {
+  "qid": "q28",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.59,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.5,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "No, EU and non-EU students do not pay the same semester fee at SRH. According to the information provided, non-EU exchange students pay 5500 EUR per semester, while EU students do not pay any tuition fees.",
+  "draft": "No, EU and non-EU students do not pay the same semester fee at SRH. According to the information provided, non-EU exchange students pay 5500 EUR per semester, while EU students do not pay any tuition fees.",
+  "conflicts": [
+   {
+    "attribute": "tuition / semester fee",
+    "type": "different_institution",
+    "preferred_value": 1500.0,
+    "other_value": 650.0
+   },
+   {
+    "attribute": "tuition / semester fee",
+    "type": "different_institution",
+    "preferred_value": 1500.0,
+    "other_value": 5500.0
+   },
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 100.0
+   },
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 400.0
+   },
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 194.8
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the semester contribution (administration / student services); the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q29",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.47,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.4,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": true,
+  "answer": "EU and non-EU students have different work rules in Germany. EU and EEA/EFTA students can work up to 140 full or 280 half days per year, while non-EU students are generally allowed to work 120 full or 240 half days per year. This difference reflects the varying levels of integration between EU and non-EU students into the German labor market.",
+  "draft": "EU and non-EU students have different work rules in Germany. EU and EEA/EFTA students can work up to 140 full or 280 half days per year, while non-EU students are generally allowed to work 120 full or 240 half days per year. This difference reflects the varying levels of integration between EU and non-EU students into the German labor market.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "minority",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q30",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 0.38,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "Not found in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q31",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.22,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Yes, mandatory internships are counted as regular working hours, while voluntary internships are counted separately. This distinction affects how they are included in the total working days allowed under German academic regulations.",
+  "draft": "Yes, mandatory internships are counted as regular working hours, while voluntary internships are counted separately. This distinction affects how they are included in the total working days allowed under German academic regulations.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q32",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.59,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Working during the lecture period is restricted to 182 calendar days (26 weeks), while there are no restrictions during the semester break. Additionally, international students must keep track of the annual quota of 140 full days per year when working.",
+  "draft": "Working during the lecture period is restricted to 182 calendar days (26 weeks), while there are no restrictions during the semester break. Additionally, international students must keep track of the annual quota of 140 full days per year when working.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "minority",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q33",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.11,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": null,
+  "evidence_recall": 0.0,
+  "retrieved_any_relevant": false,
+  "outdated_unflagged": true,
+  "conflict_detected": false,
+  "answer": "According to the information provided, the minijob limit given by DAAD allows students to earn up to 556 EUR per month without having to pay taxes, while the older Marburg page mentioned an amount of 538 EUR per month. Therefore, the current limit set by DAAD is higher than that on the older Marburg page.",
+  "draft": "According to the information provided, the minijob limit given by DAAD allows students to earn up to 556 EUR per month without having to pay taxes, while the older Marburg page mentioned an amount of 538 EUR per month. Therefore, the current limit set by DAAD is higher than that on the older Marburg page.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the minijob earnings limit; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q34",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.89,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "At Heidelberg University, the entry requirements for bachelor programs typically involve having successfully completed a first university degree program recognized by German universities. Master's programs require applicants to have already earned a first university degree program from either a German or foreign university that meets their desired master's program requirements. Additionally, when evaluating non-German qualifications, Heidelberg University uses the evaluation framework provided by the Central Office for Foreign Education (Zentralstelle f\u00fcr ausl\u00e4ndisches Bildungswesen, ZAB).",
+  "draft": "At Heidelberg University, the entry requirements for bachelor programs typically involve having successfully completed a first university degree program recognized by German universities. Master's programs require applicants to have already earned a first university degree program from either a German or foreign university that meets their desired master's program requirements. Additionally, when evaluating non-German qualifications, Heidelberg University uses the evaluation framework provided by the Central Office for Foreign Education (Zentralstelle f\u00fcr ausl\u00e4ndisches Bildungswesen, ZAB).",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q35",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.0,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "If you work 20 hours a week during the semester, you will use 10 out of your 140 days. No, you do not need approval; according to the information provided, you can work up to 140 full days or 280 half-days per year without needing BA approval.",
+  "draft": "If you work 20 hours a week during the semester, you will use 10 out of your 140 days. No, you do not need approval; according to the information provided, you can work up to 140 full days or 280 half-days per year without needing BA approval.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "minority",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q36",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.49,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.5,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.6666666666666666,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "Non-EU/EEC students at HS Kempten are allowed to work up to 140 full days or 280 half days per year. A student assistant position typically counts as one of these allowable working days.",
+  "draft": "Non-EU/EEC students at HS Kempten are allowed to work up to 140 full days or 280 half days per year. A student assistant position typically counts as one of these allowable working days.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q37",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 3.98,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "If you do a voluntary internship at the University of Marburg, your hours spent on the internship will reduce the regular 140 full or 280 half working days in a year. However, if you exceed the 140 working day limit, you need to obtain approval from the local Foreigners' Registration Office before starting the internship. At Heidelberg University, if a voluntary internship exceeds the 140 working day rule, it is treated as a voluntary internship rather than a mandatory one. Working hours can be recorded based on the distribution of time worked; 2.5 working days per week are counted towards the record of working days when working 20 hours per week.",
+  "draft": "If you do a voluntary internship at the University of Marburg, your hours spent on the internship will reduce the regular 140 full or 280 half working days in a year. However, if you exceed the 140 working day limit, you need to obtain approval from the local Foreigners' Registration Office before starting the internship. At Heidelberg University, if a voluntary internship exceeds the 140 working day rule, it is treated as a voluntary internship rather than a mandatory one. Working hours can be recorded based on the distribution of time worked; 2.5 working days per week are counted towards the record of working days when working 20 hours per week.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q38",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 3.06,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.3333333333333333,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Yes, working as a student assistant can help prove your finances for renewing your residence permit. According to the official Visa for studying guidance, you can usually demonstrate your funds through a blocked account, a scholarship, or a Verpflichtungserkl\u00e4rung. As of 2026, you'll need to show at least \u20ac11,904 a year, or \u20ac992 per month, to meet the financial requirement for the student route under Section 16b of the Residence Act.",
+  "draft": "Yes, working as a student assistant can help prove your finances for renewing your residence permit. According to the official Visa for studying guidance, you can usually demonstrate your funds through a blocked account, a scholarship, or a Verpflichtungserkl\u00e4rung. As of 2026, you'll need to show at least \u20ac11,904 a year, or \u20ac992 per month, to meet the financial requirement for the student route under Section 16b of the Residence Act.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "different_student_group",
+    "preferred_value": 140.0,
+    "other_value": 280.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "minority",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": [
+   "No source in the collection states a value for the _other."
+  ]
+ },
+ {
+  "qid": "q39",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 4.03,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 0.0,
+  "retrieved_any_relevant": false,
+  "outdated_unflagged": false,
+  "answer": "After arriving in Heidelberg, you should first contact the relevant Citizens' Office/Residents' Registration Office in your place of residence to register your address. If you live within the municipal area of Heidelberg, you can register your address at the Citizens' Office of your district. For those who live outside the municipal area, you should contact the Foreigners' Registration Office in your place of residence. The fees for registering an address are 100 \u20ac for a new residence permit and 93 \u20ac for an extension of a residence permit. It's important to note that you do not need to apply for a residence permit if the visa issued by the German embassy covers the whole duration of your stay in Germany.",
+  "draft": "After arriving in Heidelberg, you should first contact the relevant Citizens' Office/Residents' Registration Office in your place of residence to register your address. If you live within the municipal area of Heidelberg, you can register your address at the Citizens' Office of your district. For those who live outside the municipal area, you should contact the Foreigners' Registration Office in your place of residence. The fees for registering an address are 100 \u20ac for a new residence permit and 93 \u20ac for an extension of a residence permit. It's important to note that you do not need to apply for a residence permit if the visa issued by the German embassy covers the whole duration of your stay in Germany.",
+  "conflicts": [
+   {
+    "attribute": "deadline for registering your address",
+    "type": "minority",
+    "preferred_value": 14.0,
+    "other_value": 7.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the residence permit deadline; the value comes from university or commercial pages.",
+   "No official (government / regulation) source in the collection states the deadline for registering your address; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q40",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 3.08,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": false,
+  "answer": "Yes, if you earn more than 556 EUR a month, you will need a tax number and a certain amount will be taken from your wages every month. You can also hold a mini-job and earn up to 556 EUR per month without having to pay taxes. However, as of January 2024, you can earn up to around 11.604 EUR/year tax free by checking the exact limit regularly. For more detailed information, contact the tax office of your place of residence.",
+  "draft": "Yes, if you earn more than 556 EUR a month, you will need a tax number and a certain amount will be taken from your wages every month. You can also hold a mini-job and earn up to 556 EUR per month without having to pay taxes. However, as of January 2024, you can earn up to around 11.604 EUR/year tax free by checking the exact limit regularly. For more detailed information, contact the tax office of your place of residence.",
+  "conflicts": [],
+  "missing": [
+   "No source in the collection states a value for the _other."
+  ]
+ },
+ {
+  "qid": "q41",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.64,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Non-EU students are not allowed to work as freelancers in Germany. They can only work up to 140 full or 280 half days per year. This decision is made by the local Foreigners' Registration Office. [1][3]",
+  "draft": "Non-EU students are not allowed to work as freelancers in Germany. They can only work up to 140 full or 280 half days per year. This decision is made by the local Foreigners' Registration Office. [1][3]",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   },
+   {
+    "attribute": "work limit during the semester (hours per week)",
+    "type": "minority",
+    "preferred_value": 20.0,
+    "other_value": 10.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q42",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.56,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Your visa (D) must be converted into a residence permit within 90 or 180 days of your arrival. To apply for a renewal, you should submit your application in good time, at least 6 weeks before the expiration date.",
+  "draft": "Your visa (D) must be converted into a residence permit within 90 or 180 days of your arrival. To apply for a renewal, you should submit your application in good time, at least 6 weeks before the expiration date.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the residence permit deadline; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q43",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 0.38,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "Not found in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q44",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.17,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.0,
+  "retrieved_any_relevant": false,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "The website Expatrio states that the blocked account amount remains unchanged from 2025 at \u20ac11,904 per year (\u20ac992 per month).",
+  "draft": "The website Expatrio states that the blocked account amount remains unchanged from 2025 at \u20ac11,904 per year (\u20ac992 per month).",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q45",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 4.4,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.6666666666666666,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "No, not all sources agree that non-EU students need no approval for working up to 140 days. According to HS Kempten, they do not impose any restrictions on working up to 140 days but allow it only if it does not interfere with their studies. On the other hand, Heidelberg University states that students without EU/EEA citizenship must obtain permission from the local Foreigners' Registration Office before working more than 140 full days or 280 half days annually. Additionally, CBS International Business School mentions that EU nationals can work up to 20 hours per week during the semester, while non-EU students face stricter limitations. Therefore, the agreement varies among these sources regarding whether non-EU students need approval for working up to",
+  "draft": "No, not all sources agree that non-EU students need no approval for working up to 140 days. According to HS Kempten, they do not impose any restrictions on working up to 140 days but allow it only if it does not interfere with their studies. On the other hand, Heidelberg University states that students without EU/EEA citizenship must obtain permission from the local Foreigners' Registration Office before working more than 140 full days or 280 half days annually. Additionally, CBS International Business School mentions that EU nationals can work up to 20 hours per week during the semester, while non-EU students face stricter limitations. Therefore, the agreement varies among these sources regarding whether non-EU students need approval for working up to",
+  "conflicts": [
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 140.0,
+    "other_value": 120.0
+   },
+   {
+    "attribute": "work limit (days per year)",
+    "type": "minority",
+    "preferred_value": 280.0,
+    "other_value": 240.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q46",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.55,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.6,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Yes, according to [1], [2], and [3], non-EU students are generally not allowed to be self-employed or work freelance. However, they may engage in dependent employment for up to 140 full days or 280 half days per year under specific conditions. The sources indicate that this allowance has been in place since at least 2005. [1] [2] [3]",
+  "draft": "Yes, according to [1], [2], and [3], non-EU students are generally not allowed to be self-employed or work freelance. However, they may engage in dependent employment for up to 140 full days or 280 half days per year under specific conditions. The sources indicate that this allowance has been in place since at least 2005. [1] [2] [3]",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q47",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.04,
+  "intent": "exact",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": false,
+  "answer": "The minijob limit is 556 euros per month according to Evidence [2], [4], and [5]. However, with a gross income of 6,240 euros per year or 520 euros per month, students receiving Baf\u00f6g are definitely on the safe side as stated in Evidence [8].",
+  "draft": "The minijob limit is 556 euros per month according to Evidence [2], [4], and [5]. However, with a gross income of 6,240 euros per year or 520 euros per month, students receiving Baf\u00f6g are definitely on the safe side as stated in Evidence [8].",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the minijob earnings limit; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q48",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 3.18,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "No, there is no contradiction. SRH University states that the semester fee for non-EU exchange students is 5500 EUR per semester, while Heilbronn University mentions a semester fee of 250 EUR. However, SRH University also notes that it offers an opportunity for students to spend one or two semesters at SRH University through partnerships with other institutions. Therefore, the 5500 EUR fee covers the cost of studying at SRH University itself, including accommodation and living expenses, rather than just tuition fees.",
+  "draft": "No, there is no contradiction. SRH University states that the semester fee for non-EU exchange students is 5500 EUR per semester, while Heilbronn University mentions a semester fee of 250 EUR. However, SRH University also notes that it offers an opportunity for students to spend one or two semesters at SRH University through partnerships with other institutions. Therefore, the 5500 EUR fee covers the cost of studying at SRH University itself, including accommodation and living expenses, rather than just tuition fees.",
+  "conflicts": [
+   {
+    "attribute": "tuition / semester fee",
+    "type": "different_institution",
+    "preferred_value": 1500.0,
+    "other_value": 4500.0
+   },
+   {
+    "attribute": "tuition / semester fee",
+    "type": "different_institution",
+    "preferred_value": 1500.0,
+    "other_value": 5500.0
+   },
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 100.0
+   },
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 400.0
+   },
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 194.8
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the semester contribution (administration / student services); the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q49",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.16,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.3333333333333333,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "Yes, according to the information provided by Expatrio (2026), the annual amount for the Blocked Account was \u20ac11,904 in 2026, which is higher than the previously mentioned \u20ac10,332. Therefore, it seems that the amount might have increased since 2025.",
+  "draft": "Yes, according to the information provided by Expatrio (2026), the annual amount for the Blocked Account was \u20ac11,904 in 2026, which is higher than the previously mentioned \u20ac10,332. Therefore, it seems that the amount might have increased since 2025.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q50",
+  "category": "missing",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.48,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.3333333333333333,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "Yes, according to the Federal Foreign Office's information, you can find out what amount has to be paid into the blocked account based on the purpose of your stay on their website of the competent mission abroad or in the Consular Services Portal.",
+  "draft": "Yes, according to the Federal Foreign Office's information, you can find out what amount has to be paid into the blocked account based on the purpose of your stay on their website of the competent mission abroad or in the Consular Services Portal.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q51",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "abstain",
+  "abstained": true,
+  "support_ratio": 1.0,
+  "seconds": 0.38,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": true,
+  "answer": "Not found in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q52",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "abstain",
+  "abstained": true,
+  "support_ratio": 1.0,
+  "seconds": 0.37,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": true,
+  "answer": "Not found in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q53",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 0.85,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": false,
+  "answer": "The application deadline for the Psychology bachelor at SRH for winter 2027 is [1 November].",
+  "draft": "The application deadline for the Psychology bachelor at SRH for winter 2027 is [1 November].",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q54",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "abstain",
+  "abstained": true,
+  "support_ratio": 1.0,
+  "seconds": 0.37,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": true,
+  "answer": "Not found in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q55",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "abstain",
+  "abstained": true,
+  "support_ratio": 1.0,
+  "seconds": 0.42,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": true,
+  "answer": "Not found in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q56",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 0.41,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": true,
+  "answer": "Not found in the documents.",
+  "draft": "Not found in the documents.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the enrolment fee; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q57",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.75,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.3333333333333333,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Yes, you need a visa to study in Germany. According to the information provided by the DAAD, applicants from other countries will usually require a visa. To apply for a visa, you should contact the German embassy or consulate in your home country. [1][2][3][4]",
+  "draft": "Yes, you need a visa to study in Germany. According to the information provided by the DAAD, applicants from other countries will usually require a visa. To apply for a visa, you should contact the German embassy or consulate in your home country. [1][2][3][4]",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q58",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 3.4,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 0.0,
+  "retrieved_any_relevant": false,
+  "outdated_unflagged": false,
+  "answer": "The standard amount for a one-year student visa in Germany is \u20ac11,904 according to Evidence [2]. However, the total cost for a student in Germany, including rent, semester contribution, and other expenses, is approximately \u20ac17,856 based on the information provided in Evidence [5]. Additionally, the DAAD states that proof of financial resources is required when applying for a study visa, and the average monthly cost for a student in Germany is around \u20ac992, which totals about \u20ac1,190 per year, according to Evidence [6].",
+  "draft": "The standard amount for a one-year student visa in Germany is \u20ac11,904 according to Evidence [2]. However, the total cost for a student in Germany, including rent, semester contribution, and other expenses, is approximately \u20ac17,856 based on the information provided in Evidence [5]. Additionally, the DAAD states that proof of financial resources is required when applying for a study visa, and the average monthly cost for a student in Germany is around \u20ac992, which totals about \u20ac1,190 per year, according to Evidence [6].",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q59",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.01,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "According to the evidence provided, a new residence permit costs 100 Euros, while an extension of a residence permit costs 93 Euros.",
+  "draft": "According to the evidence provided, a new residence permit costs 100 Euros, while an extension of a residence permit costs 93 Euros.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q60",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 0.94,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "No, according to the information provided by the DAAD, a tourist visa cannot be converted to a student visa later on. [1]",
+  "draft": "No, according to the information provided by the DAAD, a tourist visa cannot be converted to a student visa later on. [1]",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q61",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 0.63,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "A prospective student visa is typically valid for up to nine months. [1]",
+  "draft": "A prospective student visa is typically valid for up to nine months. [1]",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q62",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.18,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 0.6666666666666666,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "After moving to Heidelberg, you should register your address with the appropriate Citizens' Office based on whether you live inside or outside the municipal area. For those living within the municipal area, registration can be done at the Citizens' Office of their district. For residents outside the municipal area, contact the relevant Citizens' Office or Residents' Registration Office in your place of residence.",
+  "draft": "After moving to Heidelberg, you should register your address with the appropriate Citizens' Office based on whether you live inside or outside the municipal area. For those living within the municipal area, registration can be done at the Citizens' Office of their district. For residents outside the municipal area, contact the relevant Citizens' Office or Residents' Registration Office in your place of residence.",
+  "conflicts": [
+   {
+    "attribute": "deadline for registering your address",
+    "type": "minority",
+    "preferred_value": 14.0,
+    "other_value": 7.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the deadline for registering your address; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q63",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.41,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 0.6666666666666666,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "No, according to the information provided, you cannot apply for your residence permit before registering your place of residence. You must register your place of residence with the Residents' Registration Office before applying or extending your residence permit. [1]",
+  "draft": "No, according to the information provided, you cannot apply for your residence permit before registering your place of residence. You must register your place of residence with the Residents' Registration Office before applying or extending your residence permit. [1]",
+  "conflicts": [
+   {
+    "attribute": "deadline for registering your address",
+    "type": "minority",
+    "preferred_value": 14.0,
+    "other_value": 7.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the residence permit deadline; the value comes from university or commercial pages.",
+   "No official (government / regulation) source in the collection states the deadline for registering your address; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q64",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.55,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "According to Heidelberg University's advice, you should contact the Foreigners' Registration Office approximately 8 weeks before your visa or residence permit expires to apply for an extension. Additionally, SRH University suggests that without a visa, you should apply for your residence permit within the first 90 days after arrival. Therefore, it is recommended to start applying for an extension as soon as possible, ideally around 8 weeks prior to the expiration date.",
+  "draft": "According to Heidelberg University's advice, you should contact the Foreigners' Registration Office approximately 8 weeks before your visa or residence permit expires to apply for an extension. Additionally, SRH University suggests that without a visa, you should apply for your residence permit within the first 90 days after arrival. Therefore, it is recommended to start applying for an extension as soon as possible, ideally around 8 weeks prior to the expiration date.",
+  "conflicts": [],
+  "missing": [
+   "No official (government / regulation) source in the collection states the residence permit deadline; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q65",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.17,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "No, SRH students cannot get a room in the Studierendenwerk halls of residence because SRH University is not a member of the \"Studentenwerk\". [1]",
+  "draft": "No, SRH students cannot get a room in the Studierendenwerk halls of residence because SRH University is not a member of the \"Studentenwerk\". [1]",
+  "conflicts": [
+   {
+    "attribute": "rent",
+    "type": "different_institution",
+    "preferred_value": 450.0,
+    "other_value": 489.0
+   },
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 100.0
+   },
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 400.0
+   },
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 194.8
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the rent; the value comes from university or commercial pages.",
+   "No official (government / regulation) source in the collection states the semester contribution (administration / student services); the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q66",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.49,
+  "intent": "temporal",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "According to the evidence provided, there are 382 one-bedroom flats available on the SRH campus. This information is stated explicitly in Evidence [1], where it mentions \"A total of 382 one-bedroom flats are available.\"",
+  "draft": "According to the evidence provided, there are 382 one-bedroom flats available on the SRH campus. This information is stated explicitly in Evidence [1], where it mentions \"A total of 382 one-bedroom flats are available.\"",
+  "conflicts": [
+   {
+    "attribute": "rent",
+    "type": "different_institution",
+    "preferred_value": 450.0,
+    "other_value": 489.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the rent; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q67",
+  "category": "exact",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.12,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "The Studierendenwerk ServicePackage for international students costs 2,800 euros plus a 650 euro deposit for the dormitory room.",
+  "draft": "The Studierendenwerk ServicePackage for international students costs 2,800 euros plus a 650 euro deposit for the dormitory room.",
+  "conflicts": [
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 100.0
+   },
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 400.0
+   },
+   {
+    "attribute": "semester contribution (administration / student services)",
+    "type": "different_institution",
+    "preferred_value": 188.0,
+    "other_value": 194.8
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the semester contribution (administration / student services); the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q68",
+  "category": "relationship",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.51,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Private rent in Heidelberg is approximately \u20ac100-\u20ac200 more expensive than a student residence. This difference can vary based on location within the city, with some areas being slightly cheaper compared to others.",
+  "draft": "Private rent in Heidelberg is approximately \u20ac100-\u20ac200 more expensive than a student residence. This difference can vary based on location within the city, with some areas being slightly cheaper compared to others.",
+  "conflicts": [
+   {
+    "attribute": "rent",
+    "type": "different_institution",
+    "preferred_value": 450.0,
+    "other_value": 489.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the rent; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q69",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.05,
+  "intent": "semantic",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.5,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "According to the DAAD, a reduced student rate of about 120-130 euros per month is offered by statutory health insurance providers. Additionally, educations.com states that important costs to plan for include health insurance, with estimates ranging from approximately \u20ac141-146 per month in 2026.",
+  "draft": "According to the DAAD, a reduced student rate of about 120-130 euros per month is offered by statutory health insurance providers. Additionally, educations.com states that important costs to plan for include health insurance, with estimates ranging from approximately \u20ac141-146 per month in 2026.",
+  "conflicts": [
+   {
+    "attribute": "health insurance cost",
+    "type": "genuine",
+    "preferred_value": 110.0,
+    "other_value": 148.0
+   },
+   {
+    "attribute": "health insurance cost",
+    "type": "genuine",
+    "preferred_value": 110.0,
+    "other_value": 300.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the health insurance cost; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q70",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.72,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Yes, according to the information provided by the DAAD, you may be able to keep your home country's health insurance if Germany has a reciprocal agreement with your home country. This means that your health insurance policy might still be recognized and valid in Germany. However, it's important to check this directly with the DAAD as they provide specific guidance on this topic. Additionally, you need to ensure that your health insurance covers all necessary services and treatments during your stay in Germany.",
+  "draft": "Yes, according to the information provided by the DAAD, you may be able to keep your home country's health insurance if Germany has a reciprocal agreement with your home country. This means that your health insurance policy might still be recognized and valid in Germany. However, it's important to check this directly with the DAAD as they provide specific guidance on this topic. Additionally, you need to ensure that your health insurance covers all necessary services and treatments during your stay in Germany.",
+  "conflicts": [
+   {
+    "attribute": "health insurance cost",
+    "type": "genuine",
+    "preferred_value": 110.0,
+    "other_value": 148.0
+   },
+   {
+    "attribute": "health insurance cost",
+    "type": "genuine",
+    "preferred_value": 110.0,
+    "other_value": 300.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the health insurance cost; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q71",
+  "category": "semantic",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.8,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.75,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "Yes, non-EU students do pay tuition fees at state universities in Baden-W\u00fcrttemberg. According to the information provided, starting from the winter semester 2017/18, universities in Baden-W\u00fcrttemberg began charging moderate tuition fees for non-EU international students. This aligns with the statement that these fees are intended to keep universities open to non-EU residents and prepare them for future growth while maintaining high-quality standards.",
+  "draft": "Yes, non-EU students do pay tuition fees at state universities in Baden-W\u00fcrttemberg. According to the information provided, starting from the winter semester 2017/18, universities in Baden-W\u00fcrttemberg began charging moderate tuition fees for non-EU international students. This aligns with the statement that these fees are intended to keep universities open to non-EU residents and prepare them for future growth while maintaining high-quality standards.",
+  "conflicts": [
+   {
+    "attribute": "tuition / semester fee",
+    "type": "different_institution",
+    "preferred_value": 1500.0,
+    "other_value": 650.0
+   },
+   {
+    "attribute": "tuition / semester fee",
+    "type": "different_institution",
+    "preferred_value": 1500.0,
+    "other_value": 5500.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q72",
+  "category": "contradiction",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 0.86,
+  "intent": "exact",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.0,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "Yes, according to Evidence [1], the minimum wage in Germany is approximately 12.82 euros per hour.",
+  "draft": "Yes, according to Evidence [1], the minimum wage in Germany is approximately 12.82 euros per hour.",
+  "conflicts": [
+   {
+    "attribute": "minimum wage",
+    "type": "likely_outdated",
+    "preferred_value": 13.9,
+    "other_value": 12.82
+   },
+   {
+    "attribute": "minimum wage",
+    "type": "likely_outdated",
+    "preferred_value": 13.9,
+    "other_value": 13.5
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q73",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 4.46,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": false,
+  "fact_recall": 0.5,
+  "facts_in_draft": false,
+  "abstain_correct": true,
+  "citation_precision": 1.0,
+  "evidence_recall": 0.3333333333333333,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": false,
+  "answer": "To obtain a German student visa, follow these steps:\n\n1. Register your home address in Germany at the Residents' Registration Office.\n2. Book an appointment at the competent foreigners authority.\n3. Request a list of required documents from the authorities and prepare accordingly.\n4. Apply for the residence permit for studying under Section 16b of the Residence Act.\n5. Be prepared to pay fees ranging from \u20ac75 to \u20ac100 depending on the specific circumstances.\n\nRegarding the amount of money needed, you will require a blocked bank account (\"Sperrkonto\") where you deposit sufficient funds equivalent to one year's cost of living. This typically involves opening such an account and paying the necessary visa fees, which could range between \u20ac75 and \u20ac100.",
+  "draft": "To obtain a German student visa, follow these steps:\n\n1. Register your home address in Germany at the Residents' Registration Office.\n2. Book an appointment at the competent foreigners authority.\n3. Request a list of required documents from the authorities and prepare accordingly.\n4. Apply for the residence permit for studying under Section 16b of the Residence Act.\n5. Be prepared to pay fees ranging from \u20ac75 to \u20ac100 depending on the specific circumstances.\n\nRegarding the amount of money needed, you will require a blocked bank account (\"Sperrkonto\") where you deposit sufficient funds equivalent to one year's cost of living. This typically involves opening such an account and paying the necessary visa fees, which could range between \u20ac75 and \u20ac100.",
+  "conflicts": [],
+  "missing": []
+ },
+ {
+  "qid": "q74",
+  "category": "multi_hop",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 2.87,
+  "intent": "multi_hop",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.5,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "answer": "After arriving in Heidelberg, you should first register your address with the appropriate Foreigners' Registration Office based on where you reside. For those living within the City of Heidelberg, you can register at the Citizens' Office of your district. If you live outside the municipal area, you should contact the relevant Citizens' Office/Residents' Registration Office in your place of residence. The fees for applying for a new residence permit are 100\u20ac, while an extension costs 93\u20ac.",
+  "draft": "After arriving in Heidelberg, you should first register your address with the appropriate Foreigners' Registration Office based on where you reside. For those living within the City of Heidelberg, you can register at the Citizens' Office of your district. If you live outside the municipal area, you should contact the relevant Citizens' Office/Residents' Registration Office in your place of residence. The fees for applying for a new residence permit are 100\u20ac, while an extension costs 93\u20ac.",
+  "conflicts": [
+   {
+    "attribute": "deadline for registering your address",
+    "type": "minority",
+    "preferred_value": 14.0,
+    "other_value": 7.0
+   }
+  ],
+  "missing": [
+   "No official (government / regulation) source in the collection states the deadline for registering your address; the value comes from university or commercial pages."
+  ]
+ },
+ {
+  "qid": "q75",
+  "category": "temporal",
+  "answerable": true,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 1.1,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": true,
+  "fact_recall": 1.0,
+  "facts_in_draft": true,
+  "abstain_correct": true,
+  "citation_precision": 0.0,
+  "evidence_recall": 1.0,
+  "retrieved_any_relevant": true,
+  "outdated_unflagged": false,
+  "conflict_detected": true,
+  "answer": "According to DAAD (2025), anyone applying for a visa to study in Germany must prove that they have 992 euros available per month.",
+  "draft": "According to DAAD (2025), anyone applying for a visa to study in Germany must prove that they have 992 euros available per month.",
+  "conflicts": [
+   {
+    "attribute": "blocked account amount",
+    "type": "likely_outdated",
+    "preferred_value": 11904.0,
+    "other_value": 11208.0
+   },
+   {
+    "attribute": "blocked account amount",
+    "type": "different_period",
+    "preferred_value": 11904.0,
+    "other_value": 10332.0
+   }
+  ],
+  "missing": []
+ },
+ {
+  "qid": "q76",
+  "category": "unanswerable",
+  "answerable": false,
+  "decision": "answer",
+  "abstained": false,
+  "support_ratio": 1.0,
+  "seconds": 0.65,
+  "intent": "relationship",
+  "n_subq": 1,
+  "fact_correct": null,
+  "abstain_correct": false,
+  "answer": "No, there is not a mosque near the SRH campus. [1]",
+  "draft": "No, there is not a mosque near the SRH campus. [1]",
+  "conflicts": [],
+  "missing": []
+ }
+]

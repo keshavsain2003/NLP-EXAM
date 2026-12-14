@@ -208,10 +208,26 @@ class StructuredIndex:
     def analyse_query(query):
         q = query.lower()
         attrs = [a for a, (kw, _) in ingest.ATTRIBUTES.items() if re.search(kw, q, re.I)]
+        # in a QUESTION, "semester" alone does not mean the weekly work limit (it does in documents next to an hours value)
+        if "work_hours_per_week" in attrs and not re.search(r"\bwork|\bjob|\bhours?\b", q):
+            attrs.remove("work_hours_per_week")
+        if "work_days_limit" in attrs and not re.search(r"\bwork|\bjob|\bdays?\b|internship", q):
+            attrs.remove("work_days_limit")
         if re.search(r"how (?:many|long).*work|work.*(?:days|hours|limit)|allowed to work", q) and "work_days_limit" not in attrs:
             attrs.append("work_days_limit")
         if re.search(r"how much money|amount|proof of (?:funds|finan)", q) and "blocked_account_amount" not in attrs and "block" in q:
             attrs.append("blocked_account_amount")
+        if "work_hours_per_week" in attrs and "work_days_limit" in attrs:     # a question asks about days OR hours
+            if re.search(r"\bdays?\b", q) and not re.search(r"\bhours?\b", q):
+                attrs.remove("work_hours_per_week")
+            elif re.search(r"\bhours?\b", q) and not re.search(r"\bdays?\b", q):
+                attrs.remove("work_days_limit")
+        asks_cost = re.search(r"\bcost|\bfees?\b|how much|price|pay\b", q)
+        if "residence permit" in q and asks_cost:          # "how much does a residence permit cost" asks the fee, not the deadline
+            attrs = [a for a in attrs if a != "residence_permit_deadline"] + ["residence_permit_fee"]
+        if re.search(r"\bvisa\b", q) and asks_cost and "visa_fee" not in attrs and "residence permit" not in q:
+            attrs.append("visa_fee")
+        attrs = list(dict.fromkeys(attrs))
         years = [int(y) for y in re.findall(r"\b(20\d{2})\b", q)]
         groups = [g for g, p in GROUP_WORDS.items() if re.search(p, q)]
         temporal = bool(years) or bool(re.search(TEMPORAL_WORDS, q))
@@ -276,6 +292,9 @@ def to_ranks(scores):
     ranks = np.empty(len(scores), dtype=int)
     ranks[order] = np.arange(1, len(scores) + 1)
     return ranks
+
+
+WEAK_STRUCTURED_FACTOR = 0.3
 
 
 def weighted_rrf(score_dict, weights, k=60):
@@ -359,7 +378,12 @@ class SearchEngine:
         intent = self.intent_fn(query) if strategy == "adaptive" else None
 
         if strategy == "adaptive":
-            weights = ROUTER_WEIGHTS[intent]
+            weights = dict(ROUTER_WEIGHTS[intent])
+            # The structured index is only precise when the question names an attribute (fee, work limit, ...)
+            # or a year. Without one it only knows recency / organisation / group, which ranks many chunks
+            # equally, so its vote is scaled down (found in the failure analysis after the corpus expansion).
+            if not analysis["attributes"] and not analysis["years"]:
+                weights["structured"] *= WEAK_STRUCTURED_FACTOR
             final = weighted_rrf(scores, weights)
         elif strategy == "hybrid_rrf":                      # fixed, equal weights (baseline for the router)
             weights = {"bm25": 1, "dense": 1, "structured": 0}
