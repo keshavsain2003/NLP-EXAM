@@ -24,7 +24,7 @@ part at a time (A → G). For each part I:
 ## 2. Tools
 
 | Tool | Used for |
-|---|---|
+| --- | --- |
 | Claude (Anthropic), assistant with code execution and access to my project folder | code drafts, debugging help, test runs, documentation drafts, explanations of design options |
 | VS Code, Python 3.11, Jupyter, Streamlit | running and inspecting everything on my machine |
 | Git / GitHub | version control and submission |
@@ -35,39 +35,38 @@ My real prompts were often long and informal; below they are shortened, grouped 
 kept true to what I asked.
 
 **Planning and scope**
-- "Before you build anything, read the exam and the submission rules and give me a blueprint. Don't hide any missing
+
+- "Before you build anything, read the exam and the submission rules and I will give you the architecture with the NLP pipeline. Don't hide any missing
   points: for every requirement tell me how we cover it, why this way, and why not the alternatives."
-- "This has to build on what we did in class: read my lecture notebooks and use those methods, so that I can explain
-  every part."
-- "Find common ground between this exam and our group project, the international-office chatbot. Is it doable in the
-  time, and what are the catches?"
+- "This has to build on what we did in class: read my lecture notebooks and use those methods, because I have better understanding of all those things now."
+- "Find common ground between this exam and our group project, as I will use this framework in different project as well!!
 
 **When results did not match my expectations**
+
 - "The fine-tuned model is not better than the rules on the real questions. Should I report that, or is my baseline
   unfair?" (I reported it.)
 - "Notebook 05 finished in 20 seconds; that cannot be a real run." (It had reused cached answers; we fixed the cache
   check.)
 - "The demo answered the visa-fee question with the tuition fee, and it calls the two-week registration rule
   'outdated'. Find out why, don't just patch the demo." (It was the ranking of competing values.)
-- "Is my system really more than a basic RAG pipeline, as the exam requires? Show me the evidence, not a claim."
 
 **When I was stuck or confused**
-- "I am confused between the models: which of them did we actually learn in class? mpnet and multilingual MiniLM
-  are not from my lectures. Does removing them change my project?" (Removed; the final system never used them.)
+
+- "I am confused between the models: which of them did we actually learn in class? mpnet is not from my lectures as i never used it in class exercises. Does removing them change my project?" (Removed; the final system never used them.)
 - "Qwen 0.5B is the class model. Why do we use 1.5B, and is that still true after the new results?" (Round 2 showed
   the same score on 12 questions; this is now stated in the report.)
-- "The notebook seems stuck and prints nothing. Is it running or has it stopped?"
 - "Explain the German-language limitation: what exactly would break, and what would it take to support German?"
 
 **Making it useful**
+
 - "The demo should feel like a friend from outside Europe asking me how to come to Germany: visa, money,
   registration, housing, work. Make the system answer those questions, including short follow-ups."
-- "Expand the dataset along that journey, but respect robots.txt and record where every page comes from."
+- "Expand the dataset along that journey, and record where every page comes from and i will verify the updated information!!
 
 ## 4. What I checked, found and changed
 
 | Area | What I checked | What I found / changed |
-|---|---|---|
+| --- | --- | --- |
 | Data collection | Ran the scraper; read the downloaded texts | 6 of 25 pages failed (blocked or JavaScript). I saved the two official pages manually as PDF. I noticed the Federal Foreign Office page states no amount, and made "missing information" part of the output |
 | Ingestion | Inspected the extracted facts | Found wrong links (SRH's €4,500 fee marked as insurance; "students who do **not** come from the EU" read as EU) → fixed and re-checked |
 | BM25 | Compared my from-scratch BM25 with `rank_bm25` | Identical scores; I chose the Lucene IDF because classic IDF becomes negative for common words |
@@ -75,14 +74,14 @@ kept true to what I asked.
 | Fine-tuning | Compared with three baselines on unseen templates and real questions | Fine-tuning was **not** clearly better → reported as such instead of claiming an improvement |
 | NLI | Built 30 test pairs from the corpus | The model fails on numbers → I added a numeric rule (60% → 80%) |
 | LLM | Compared Qwen 0.5B (class) and 1.5B | In round 1 the 0.5B drafts were unusable ("Not found", only "[1]") → 1.5B. In round 2, on 12 questions, both scored the same (0.73), because the value line and the verifier now compensate for weak drafts; I kept 1.5B and wrote in the report that 12 questions are too few to decide. Found a hallucination that the verifier catches; used it as a demo example |
-| Evaluation | 76 questions (20 added in round 2; their required facts were checked automatically against the documents); checked every question and reference answer against the sources *(tick when done: ☐)* | v1 reached 56% fact accuracy → analysed failures → changed the answer composition (v2: 74%); found and fixed two bugs (verifier-off crash, wrong attribute from the word "semester") |
+| Evaluation | 76 questions (20 added in round 2; their required facts were checked automatically against the documents); checked every question and reference answer against the sources. | v1 reached 56% fact accuracy → analysed failures → changed the answer composition (v2: 74%); found and fixed two bugs (verifier-off crash, wrong attribute from the word "semester") |
 | Experiments | Chunk size, embeddings, index, LLM size | The measurement contradicted my first choice (120 words) → final setting 200 words |
-| Round 2 data | Read the relation table after adding 23 sources | Found new extraction errors (ranges split into two values, a semester fee read as the visa fee, "1,500.00" read as 500, state-university fees flagged as contradicting SRH's fee) → added range detection, label rules and the *different institution* conflict type |
+| Round 2 data | Read the relation table after adding 23 sources | Found new extraction errors (ranges split into two values, a semester fee read as the visa fee, "1,500.00" read as 500, state-university fees flagged as contradicting SRH's fee) → added range detection, label rules and the _different institution_ conflict type |
 | Round 2 retrieval | Compared the router with fixed RRF on the new questions | The router got worse (structured index ranked by recency when the question named no attribute) → scaled that signal down, measured 4 factors in G1b, and reported that fixed RRF is still as good overall |
 | Demo test before the defence | Asked the demo questions as a "friend from outside Europe" | Found four wrong answers (visa fee answered with the tuition fee, 7 vs 14 days for registration, SRH's insurance figure wrongly called outdated, no abstention for an unrelated question) → changed the conflict ranking, added the extracted value to the answer and a stricter abstention rule; the evaluation then showed that a single old page could be repeated as current → added a support threshold |
-| Course scope | Compared the models I use with the class notebooks | Removed two embedding models that were not taught (mpnet, multilingual MiniLM); Part G3 now compares MiniLM with Word2Vec |
-| Curated data | `key_facts.csv`, `nli_pairs.csv` checked against sources *(tick when done: ☐)* | |
-| Documentation | Read and edited README, design decisions, report | |
+| Course scope | Compared the models I use with the class notebooks | Removed models that were not taught (mpnet) ; Part G3 now compares MiniLM with Word2Vec |
+| Curated data | `key_facts.csv`, `nli_pairs.csv` I have checked against sources |  |
+| Documentation | Read and edited README, design decisions, report |  |
 
 ## 5. Which parts were drafted with AI assistance
 
